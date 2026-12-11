@@ -7,57 +7,70 @@
 <title>KAAM SET | All India Work • Category Match • ID Scanner • Live GPS</title>
 <style>
 :root{
- --green:#064e3b;--primary:#15803d;--accent:#ea580c;
- --white:#ffffff;--bg:#eef2f6;--dark:#0f172a;--gray:#475569;
- --red:#dc2626;--blue:#0284c7;--border:#cbd5e1;
+ --green:#064e3b;
+ --primary:#15803d;
+ --primary-soft:#f0fdf4;
+ --accent:#ea580c;
+ --white:#ffffff;
+ --bg:#f1f5f9;
+ --dark:#0f172a;
+ --gray:#475569;
+ --red:#dc2626;
+ --blue:#0284c7;
+ --border:#e2e8f0;
+ --shadow:0 4px 16px rgba(15,23,42,0.06);
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--dark);
+ margin:0;
+ background:var(--bg);
+ color:var(--dark);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
- padding-bottom:148px;
+ padding-bottom:136px;
+ -webkit-font-smoothing:antialiased;
 }
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;touch-action:manipulation;white-space:normal}
+button{cursor:pointer;border:0;touch-action:manipulation;white-space:normal;transition:transform .12s ease,opacity .15s ease,background-color .15s ease}
+button:active:not(:disabled){transform:scale(0.985)}
 button:disabled{opacity:.55;cursor:not-allowed}
 .hidden{display:none!important}
-.muted{color:var(--gray);font-size:12px}
+.muted{color:var(--gray);font-size:12px;line-height:1.45}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .mono{
  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
- font-size:11px;background:#e0f2fe;color:#0c4a6e;padding:3px 8px;border-radius:7px;font-weight:700;
+ font-size:11px;background:#e0f2fe;color:#075985;padding:3px 9px;border-radius:8px;font-weight:700;
 }
 
 header{
- background:linear-gradient(90deg,#064e3b 0%,#15803d 100%);
- color:#fff;padding:11px 14px;
+ background:linear-gradient(135deg,#064e3b 0%,#15803d 100%);
+ color:#fff;padding:12px 16px;
  display:flex;align-items:center;justify-content:space-between;gap:8px;
- position:sticky;top:0;z-index:45;box-shadow:0 3px 12px rgba(6,78,59,0.22);
+ position:sticky;top:0;z-index:45;box-shadow:0 4px 16px rgba(6,78,59,0.2);
 }
-.logo{font-size:17px;font-weight:900;letter-spacing:.4px;display:flex;align-items:center;gap:6px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
 .logo span{color:#86efac}
 
 .ks-banner-top{
- background:#ffffff;color:#0f172a;padding:7px 12px;
+ background:#ffffff;color:var(--dark);padding:8px 14px;
  display:flex;align-items:center;justify-content:space-between;gap:8px;
- border-bottom:2px solid #15803d;font-size:11.5px;
+ border-bottom:1px solid var(--border);font-size:12px;
 }
 .ks-banner-bottom{
- position:fixed;bottom:68px;left:10px;right:10px;max-width:660px;margin:auto;
- background:#ffffff;color:#0f172a;padding:7px 12px;border-radius:14px;
- border:1.5px solid #15803d;z-index:48;
+ position:fixed;bottom:74px;left:12px;right:12px;max-width:660px;margin:auto;
+ background:#ffffff;color:var(--dark);padding:8px 14px;border-radius:14px;
+ border:1px solid #cbd5e1;z-index:48;
  display:flex;align-items:center;justify-content:space-between;gap:8px;
- font-size:11px;box-shadow:0 6px 18px rgba(15,23,42,0.2);
+ font-size:11.5px;box-shadow:0 8px 22px rgba(15,23,42,0.14);
 }
 .ks-badge{
- background:#dcfce7;color:#166534;font-size:10px;font-weight:900;
- padding:2px 7px;border-radius:999px;flex-shrink:0;
+ background:#dcfce7;color:#166534;font-size:10.5px;font-weight:900;
+ padding:3px 8px;border-radius:999px;flex-shrink:0;
 }
 
 .hdr-notif-btn{
- position:relative;background:rgba(255,255,255,0.18);color:#fff;
- padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;
- display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,0.35);
+ position:relative;background:rgba(255,255,255,0.16);color:#fff;
+ padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;
+ display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,0.28);
 }
 .notif-count-pill{
  background:#ef4444;color:#fff;border-radius:999px;padding:1px 7px;
@@ -65,15 +78,15 @@ header{
 }
 
 #toast{
- position:fixed;top:112px;left:50%;transform:translateX(-50%);
- background:#0f172a;color:#fff;padding:10px 16px;border-radius:16px;
- font-size:12.5px;font-weight:700;z-index:3000;max-width:92%;text-align:center;line-height:1.35;
- box-shadow:0 8px 22px rgba(0,0,0,0.28);
+ position:fixed;top:110px;left:50%;transform:translateX(-50%);
+ background:#0f172a;color:#fff;padding:10px 18px;border-radius:14px;
+ font-size:12.5px;font-weight:700;z-index:3000;max-width:92%;text-align:center;line-height:1.4;
+ box-shadow:0 10px 26px rgba(15,23,42,0.28);
 }
 
 @keyframes ringPulseAnim {
- 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0.65); }
- 50% { transform: scale(1.015); box-shadow: 0 0 0 10px rgba(220,38,38,0); }
+ 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0.55); }
+ 50% { transform: scale(1.01); box-shadow: 0 0 0 8px rgba(220,38,38,0); }
  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0); }
 }
 
@@ -83,24 +96,22 @@ header{
 }
 
 @keyframes radarPingWave {
- 0% { transform: scale(0.5); opacity: 0.9; }
- 100% { transform: scale(1.85); opacity: 0; }
+ 0% { transform: scale(0.5); opacity: 0.85; }
+ 100% { transform: scale(1.8); opacity: 0; }
 }
 
 .satellite-radar-card{
- background:radial-gradient(circle at center,#064e3b 0%,#022c22 65%,#0f172a 100%);
- color:#fff;border-radius:18px;padding:14px;margin-bottom:12px;
- border:2px solid #22c55e;box-shadow:0 10px 26px rgba(6,78,59,0.28);
+ background:linear-gradient(135deg,#064e3b 0%,#0f172a 100%);
+ color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;
+ border:1px solid rgba(134,239,172,0.45);box-shadow:var(--shadow);
 }
-.radar-stage{
- display:flex;align-items:center;gap:14px;margin-top:8px;
-}
+.radar-stage{display:flex;align-items:center;gap:14px;margin-top:10px}
 .radar-dish{
- position:relative;width:86px;height:86px;border-radius:50%;flex-shrink:0;
+ position:relative;width:82px;height:82px;border-radius:50%;flex-shrink:0;
  border:2px solid rgba(74,222,128,0.65);
  background:
   radial-gradient(circle,rgba(34,197,94,0.25) 0%,transparent 70%),
-  repeating-radial-gradient(circle,transparent 0 13px,rgba(74,222,128,0.22) 14px);
+  repeating-radial-gradient(circle,transparent 0 12px,rgba(74,222,128,0.2) 13px);
  display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 .radar-sweep{
@@ -109,7 +120,7 @@ header{
  animation:radarSweepSpin 2.4s linear infinite;
 }
 .radar-ping-ring{
- position:absolute;width:44px;height:44px;border-radius:50%;
+ position:absolute;width:42px;height:42px;border-radius:50%;
  border:2px solid #86efac;animation:radarPingWave 2s ease-out infinite;
 }
 .radar-core-icon{
@@ -118,152 +129,137 @@ header{
  display:flex;align-items:center;justify-content:center;font-size:17px;
 }
 
-.emergency-strip{
- display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;
-}
+.emergency-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .emg-btn{
- border-radius:14px;padding:10px 6px;font-weight:900;font-size:11.5px;
+ border-radius:14px;padding:12px 8px;font-weight:800;font-size:12px;
  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
- gap:4px;text-align:center;box-shadow:0 4px 12px rgba(15,23,42,0.18);
+ gap:5px;text-align:center;box-shadow:0 4px 12px rgba(15,23,42,0.12);
 }
-.emg-police{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
-.emg-ambulance{background:linear-gradient(135deg,#dc2626,#991b1b)}
-.emg-kaamset{background:linear-gradient(135deg,#ea580c,#b45309)}
+.emg-police{background:linear-gradient(135deg,#1d4ed8,#1e40af)}
+.emg-ambulance{background:linear-gradient(135deg,#dc2626,#b91c1c)}
+.emg-kaamset{background:linear-gradient(135deg,#ea580c,#c2410c)}
 
 .ring-banner{
- background:#fef2f2;border:2.5px solid #dc2626;border-radius:16px;
- padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(220,38,38,0.24);
- animation:ringPulseAnim 1.4s infinite;
+ background:#fef2f2;border:2px solid #dc2626;border-radius:18px;
+ padding:16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(220,38,38,0.18);
+ animation:ringPulseAnim 1.5s infinite;
 }
-.ring-banner h3{color:#991b1b;margin:4px 0}
+.ring-banner h3{color:#991b1b;margin:6px 0}
 
 .urgent-screen-alert{
- background:linear-gradient(135deg,#7f1d1d 0%,#991b1b 55%,#0f172a 100%);
- color:#fff;border:2.5px solid #fca5a5;border-radius:18px;
- padding:14px;margin-bottom:12px;box-shadow:0 12px 28px rgba(127,29,29,0.35);
- animation:ringPulseAnim 1.5s infinite;
+ background:linear-gradient(135deg,#7f1d1d 0%,#0f172a 100%);
+ color:#fff;border:1.5px solid #fca5a5;border-radius:18px;
+ padding:16px;margin-bottom:14px;box-shadow:0 10px 26px rgba(15,23,42,0.22);
 }
 
 .call-overlay-card{
- background:#0f172a;color:#fff;border:2px solid #22c55e;border-radius:18px;
- padding:14px;margin-bottom:12px;box-shadow:0 12px 28px rgba(15,23,42,0.35);
+ background:#0f172a;color:#fff;border:1.5px solid #22c55e;border-radius:18px;
+ padding:16px;margin-bottom:14px;box-shadow:0 12px 28px rgba(15,23,42,0.28);
 }
 .call-overlay-card.incoming-ring{
  border-color:#ef4444;background:#1e1b4b;
 }
-.call-video-stage{
- display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;
-}
-.call-video-stage.audio-only{
- grid-template-columns:1fr;
-}
+.call-video-stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.call-video-stage.audio-only{grid-template-columns:1fr}
 .call-video-box{
  position:relative;background:#020617;border-radius:14px;overflow:hidden;
- min-height:150px;border:1px solid rgba(255,255,255,0.2);
+ min-height:150px;border:1px solid rgba(255,255,255,0.18);
  display:flex;align-items:center;justify-content:center;
 }
-.call-video-box video{
- width:100%;height:175px;object-fit:cover;display:block;
-}
+.call-video-box video{width:100%;height:175px;object-fit:cover;display:block}
 .call-video-label{
- position:absolute;bottom:6px;left:8px;background:rgba(15,23,42,0.78);
- color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+ position:absolute;bottom:8px;left:8px;background:rgba(15,23,42,0.82);
+ color:#fff;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;
 }
 
 .scanner-cam-box{
- background:#020617;color:#fff;border:2px solid #22c55e;border-radius:16px;
+ background:#020617;color:#fff;border:1.5px solid #22c55e;border-radius:16px;
  padding:12px;margin-top:10px;
 }
 .scanner-cam-video{
  width:100%;max-height:240px;border-radius:12px;object-fit:cover;background:#000;display:block;
 }
 .verified-worker-card{
- background:#ecfdf5;border:2px solid #16a34a;border-radius:15px;padding:12px;margin-top:10px;color:#052e16;
+ background:#f0fdf4;border:1.5px solid #16a34a;border-radius:15px;padding:12px;margin-top:12px;color:#052e16;
 }
 .mismatch-worker-card{
- background:#fef2f2;border:2px solid #dc2626;border-radius:15px;padding:12px;margin-top:10px;color:#7f1d1d;
+ background:#fef2f2;border:1.5px solid #dc2626;border-radius:15px;padding:12px;margin-top:12px;color:#7f1d1d;
 }
 .id-qr-badge-box{
- background:rgba(255,255,255,0.16);border:1px dashed rgba(255,255,255,0.55);
- border-radius:12px;padding:10px;margin-top:10px;text-align:center;
+ background:rgba(255,255,255,0.14);border:1px dashed rgba(255,255,255,0.5);
+ border-radius:14px;padding:12px;margin-top:12px;text-align:center;
 }
 .id-qr-canvas{
- background:#fff;padding:6px;border-radius:10px;display:inline-block;margin-top:6px;
+ background:#fff;padding:8px;border-radius:12px;display:inline-block;margin-top:8px;
 }
 
 .admin-chat-panel{
- background:#ffffff;border:2px solid #15803d;border-radius:18px;
- padding:14px;margin-bottom:12px;box-shadow:0 10px 26px rgba(15,23,42,0.14);
+ background:#ffffff;border:1.5px solid #15803d;border-radius:18px;
+ padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
 }
 .admin-chat-stream{
- max-height:260px;overflow-y:auto;background:#f8fafc;
- border:1px solid #cbd5e1;border-radius:14px;padding:10px;margin-top:10px;
+ max-height:250px;overflow-y:auto;background:#f8fafc;
+ border:1px solid var(--border);border-radius:14px;padding:10px;margin-top:10px;
 }
 
 .mic-recorder-box{
- background:#f0fdf4;border:1.5px solid #16a34a;border-radius:14px;
- padding:10px;margin-top:8px;
+ background:#f0fdf4;border:1px solid #86efac;border-radius:14px;
+ padding:12px;margin-top:10px;
 }
-.mic-recorder-box.recording{
- background:#fef2f2;border-color:#dc2626;
-}
-.voice-player{
- width:100%;height:36px;margin-top:6px;display:block;
-}
+.mic-recorder-box.recording{background:#fef2f2;border-color:#fca5a5}
+.voice-player{width:100%;height:36px;margin-top:6px;display:block}
 
-.container{max-width:680px;margin:auto;padding:12px;overflow:visible}
+.container{max-width:680px;margin:auto;padding:14px;overflow:visible}
 .card{
  background:var(--white);border-radius:18px;padding:16px;
- margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,0.06);border:1px solid #e2e8f0;
+ margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--border);
  overflow:visible;
 }
 .box{
- background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;
- padding:12px;margin-top:9px;
+ background:#f8fafc;border:1px solid var(--border);border-radius:14px;
+ padding:12px 14px;margin-top:10px;
 }
 
 .sub-lock-banner{
- background:#fff7ed;border:2px solid #ea580c;border-radius:15px;
- padding:12px;margin-bottom:10px;color:#7c2d12;
+ background:#fff7ed;border:1.5px solid #fdba74;border-radius:16px;
+ padding:12px 14px;margin-bottom:14px;color:#7c2d12;
 }
 
 .owner-hero{
- background:#fff;border-radius:18px;padding:14px;border:1px solid #e2e8f0;margin-bottom:12px;
+ background:#fff;border-radius:18px;padding:16px;border:1px solid var(--border);
+ margin-bottom:14px;box-shadow:var(--shadow);
 }
 .owner-loc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .owner-search-box{
  display:flex;align-items:center;gap:8px;background:#f8fafc;border:1.5px solid #cbd5e1;
- border-radius:14px;padding:6px 10px;margin-top:10px;
+ border-radius:14px;padding:6px 12px;margin-top:12px;
 }
 .owner-search-box input{border:0;background:transparent;margin:0;padding:4px;font-size:13.5px}
 .owner-promo-banner{
- margin-top:10px;background:linear-gradient(135deg,#064e3b 0%,#0f766e 65%,#0284c7 100%);
- color:#fff;border-radius:16px;padding:14px;
+ margin-top:12px;background:linear-gradient(135deg,#064e3b 0%,#0f766e 65%,#0284c7 100%);
+ color:#fff;border-radius:16px;padding:14px 16px;
 }
 .owner-rec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 .owner-rec-card{
- border:1px solid #e2e8f0;border-radius:15px;padding:10px;background:#fff;
+ border:1px solid var(--border);border-radius:15px;padding:12px;background:#f8fafc;
 }
 .owner-offer-tag{
  display:inline-block;background:#dcfce7;color:#166534;font-size:10.5px;font-weight:900;
- padding:2px 7px;border-radius:6px;margin-bottom:6px;
+ padding:2px 8px;border-radius:6px;margin-bottom:6px;
 }
 
 .partner-duty-bar{
- background:linear-gradient(135deg,#043927,#15803d);color:#fff;
- border-radius:16px;padding:14px;margin-bottom:12px;
+ background:linear-gradient(135deg,#064e3b 0%,#15803d 100%);color:#fff;
+ border-radius:18px;padding:16px;margin-bottom:14px;
  display:flex;align-items:center;justify-content:space-between;gap:10px;
+ box-shadow:var(--shadow);
 }
 
-.status-strip{
- display:flex;gap:10px;overflow-x:auto;padding:6px 2px;scrollbar-width:none;
-}
+.status-strip{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
 .status-strip::-webkit-scrollbar{display:none}
-.status-bubble{
- width:78px;flex-shrink:0;text-align:center;font-size:11px;font-weight:700;cursor:pointer;
-}
+.status-bubble{width:78px;flex-shrink:0;text-align:center;font-size:11px;font-weight:700;cursor:pointer}
 .status-ring{
- width:58px;height:58px;border-radius:50%;margin:0 auto 4px;padding:2.5px;
+ width:58px;height:58px;border-radius:50%;margin:0 auto 5px;padding:2.5px;
  background:linear-gradient(135deg,#16a34a,#ea580c);
  display:flex;align-items:center;justify-content:center;
 }
@@ -279,19 +275,17 @@ header{
 }
 .status-zoom-card{
  width:100%;max-width:460px;background:#0f172a;color:#fff;
- border:2px solid #22c55e;border-radius:20px;padding:16px;
+ border:1.5px solid #22c55e;border-radius:20px;padding:16px;
  box-shadow:0 20px 45px rgba(0,0,0,0.65);
 }
 .status-zoom-img{
  width:100%;max-height:58vh;object-fit:contain;border-radius:14px;
  background:#020617;margin-top:10px;transition:transform .2s ease;
 }
-.status-zoom-img.zoomed-in{
- transform:scale(1.45);cursor:zoom-out;
-}
+.status-zoom-img.zoomed-in{transform:scale(1.45);cursor:zoom-out}
 
 .video-feed-card{
- border:1px solid #e2e8f0;border-radius:14px;padding:10px;background:#f8fafc;margin-top:8px;
+ border:1px solid var(--border);border-radius:15px;padding:12px;background:#f8fafc;margin-top:10px;
 }
 .video-feed-card iframe,.video-feed-card video{
  width:100%;border-radius:12px;background:#1e293b;display:block;
@@ -299,10 +293,7 @@ header{
 .short-frame{height:240px}
 .long-frame{height:195px}
 
-.ref-profile-bar{
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
- position:relative;z-index:2;
-}
+.ref-profile-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ref-avatar{
  width:58px;height:58px;border-radius:50%;object-fit:cover;
  border:2.5px solid var(--primary);background:#dcfce7;flex-shrink:0;
@@ -313,14 +304,12 @@ header{
  font-size:21px;font-weight:900;flex-shrink:0;
 }
 .wallet-strip{
- background:#ecfdf5;border:1.5px solid #86efac;border-radius:16px;
+ background:#f0fdf4;border:1px solid #86efac;border-radius:16px;
  padding:12px 14px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.quick-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;
-}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .quick-tile{
- background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:15px;
+ background:#f8fafc;border:1px solid var(--border);border-radius:15px;
  padding:12px 6px;display:flex;flex-direction:column;align-items:center;
  justify-content:center;text-align:center;gap:6px;font-weight:800;font-size:11.5px;color:var(--dark);
  min-height:76px;
@@ -341,102 +330,100 @@ header{
 
 .job-row-card{
  display:flex;align-items:center;gap:12px;background:#f8fafc;
- border:1px solid #e2e8f0;border-radius:15px;padding:10px;margin-top:9px;
+ border:1px solid var(--border);border-radius:15px;padding:12px;margin-top:10px;
 }
 .job-thumb{
- width:66px;height:66px;border-radius:12px;object-fit:cover;background:#dcfce7;flex-shrink:0;
+ width:64px;height:64px;border-radius:12px;object-fit:cover;background:#dcfce7;flex-shrink:0;
 }
 
-.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .plan-card{
- border:1.5px solid #cbd5e1;border-radius:16px;padding:12px;background:#f8fafc;
+ border:1.5px solid #cbd5e1;border-radius:16px;padding:14px;background:#f8fafc;
 }
 .plan-card.popular{border-color:var(--accent);background:#fff7ed}
 
 .scanner-box{
- background:#ffffff;border:2px solid #064e3b;border-radius:16px;padding:14px;margin-top:12px;text-align:center;
+ background:#ffffff;border:1.5px solid #cbd5e1;border-radius:16px;padding:16px;margin-top:12px;text-align:center;
 }
 .qr-small-img{
- width:154px;height:154px;object-fit:contain;border:2px solid #cbd5e1;border-radius:12px;
- background:#fff;padding:6px;display:block;margin:8px auto;
+ width:154px;height:154px;object-fit:contain;border:1.5px solid #cbd5e1;border-radius:12px;
+ background:#fff;padding:6px;display:block;margin:10px auto;
 }
 .qr-large-img{
- width:270px;height:270px;max-width:100%;object-fit:contain;border:3px solid #064e3b;border-radius:14px;
+ width:260px;height:260px;max-width:100%;object-fit:contain;border:2px solid var(--green);border-radius:14px;
  background:#fff;padding:8px;display:block;margin:10px auto;
 }
 .upi-copy-pill{
- background:#ecfdf5;border:1.5px solid #10b981;color:#064e3b;
+ background:#f0fdf4;border:1px solid #86efac;color:#064e3b;
  border-radius:12px;padding:9px 12px;font-weight:900;font-size:13px;word-break:break-all;
  margin-top:8px;
 }
 
 .id-card{
  color:#fff;border-radius:20px;padding:18px;margin-top:10px;
- box-shadow:0 10px 24px rgba(15,23,42,0.2);
+ box-shadow:0 12px 26px rgba(15,23,42,0.18);
 }
 .id-card.owner-card{
- background:linear-gradient(135deg,#1e3a8a 0%,#0f766e 60%,#064e3b 100%);
- border:1.5px solid #60a5fa;
+ background:linear-gradient(135deg,#1e3a8a 0%,#0f766e 65%,#064e3b 100%);
+ border:1px solid rgba(147,197,253,0.55);
 }
 .id-card.worker-card{
- background:linear-gradient(135deg,#064e3b 0%,#15803d 65%,#047857 100%);
- border:1.5px solid #86efac;
+ background:linear-gradient(135deg,#064e3b 0%,#15803d 70%,#047857 100%);
+ border:1px solid rgba(134,239,172,0.55);
 }
 .id-card-top{
- display:flex;align-items:center;gap:12px;border-bottom:1px dashed rgba(255,255,255,0.35);
+ display:flex;align-items:center;gap:12px;border-bottom:1px dashed rgba(255,255,255,0.3);
  padding-bottom:12px;margin-bottom:12px;
 }
 .id-card-photo{
- width:70px;height:70px;border-radius:16px;object-fit:cover;
+ width:68px;height:68px;border-radius:16px;object-fit:cover;
  border:2px solid #86efac;background:#065f46;flex-shrink:0;
 }
 .id-card-ph{
- width:70px;height:70px;border-radius:16px;background:rgba(255,255,255,0.18);color:#fff;
+ width:68px;height:68px;border-radius:16px;background:rgba(255,255,255,0.18);color:#fff;
  border:2px solid #86efac;display:flex;align-items:center;justify-content:center;
- font-size:26px;font-weight:900;flex-shrink:0;
+ font-size:25px;font-weight:900;flex-shrink:0;
 }
 .id-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
-.id-field{background:rgba(255,255,255,0.15);border-radius:11px;padding:8px 10px}
+.id-field{background:rgba(255,255,255,0.14);border-radius:12px;padding:9px 11px}
 .id-field.full{grid-column:1 / -1}
 .id-label{font-size:10.5px;color:#d1fae5;font-weight:700;display:block}
 .id-val{font-size:13px;font-weight:800;color:#fff;margin-top:2px;word-break:break-word}
 
 .area-list-box{
- background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;
- padding:10px;margin-top:-4px;margin-bottom:10px;font-size:12.5px;color:#0f172a;
+ background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;
+ padding:10px 12px;margin-top:-2px;margin-bottom:10px;font-size:12.5px;color:#0f172a;
 }
 .area-chip{
- display:inline-block;background:#dbeafe;color:#1e3a8a;
- padding:3px 8px;border-radius:8px;margin:2px;font-size:11.5px;font-weight:700;
+ display:inline-block;background:#e0f2fe;color:#0369a1;
+ padding:4px 9px;border-radius:8px;margin:2px;font-size:11.5px;font-weight:800;
 }
 
 .worker-pick-card{
- background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;
- padding:11px;margin-top:8px;
+ background:#f8fafc;border:1px solid var(--border);border-radius:15px;
+ padding:12px;margin-top:10px;
 }
-.worker-pick-card.selected{
- background:#ecfdf5;border-color:#15803d;
-}
+.worker-pick-card.selected{background:#f0fdf4;border-color:#16a34a}
 
-h2{font-size:17px;margin:2px 0 8px;font-weight:800;color:var(--dark)}
-h3{font-size:15px;margin:2px 0;font-weight:700;color:var(--dark)}
+h2{font-size:16.5px;margin:0 0 6px;font-weight:900;color:var(--dark)}
+h3{font-size:14.5px;margin:2px 0;font-weight:800;color:var(--dark)}
 p{color:var(--gray);font-size:13px;line-height:1.45;margin:4px 0}
-label{font-size:12px;font-weight:700;color:var(--gray);display:block;margin-top:8px}
+label{font-size:12px;font-weight:800;color:var(--gray);display:block;margin-top:10px}
 
 input,select,textarea{
- width:100%;padding:11px 13px;border:1.5px solid var(--border);
- border-radius:13px;margin:4px 0 10px;background:#fff;color:var(--dark);outline:none;font-size:14px;
+ width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;
+ border-radius:13px;margin:5px 0 10px;background:#fff;color:var(--dark);outline:none;font-size:14px;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(21,128,61,0.1)}
 textarea{min-height:68px}
 
-.pwd-wrap{position:relative;display:flex;align-items:center;margin:4px 0 10px}
-.pwd-wrap input{margin:0;padding-right:76px}
-.pwd-toggle{position:absolute;right:6px;background:#e2e8f0;color:var(--dark);padding:6px 10px;border-radius:10px;font-size:12px;font-weight:800}
+.pwd-wrap{position:relative;display:flex;align-items:center;margin:5px 0 10px}
+.pwd-wrap input{margin:0;padding-right:78px}
+.pwd-toggle{position:absolute;right:6px;background:#e2e8f0;color:var(--dark);padding:6px 11px;border-radius:10px;font-size:12px;font-weight:800}
 
 .dp-row{display:flex;align-items:center;gap:12px;margin-top:8px}
-.dp-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2.5px solid var(--primary);background:#dcfce7;flex-shrink:0}
-.dp-placeholder{width:68px;height:68px;border-radius:50%;background:#dcfce7;color:#166534;border:2.5px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0}
+.dp-avatar{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2.5px solid var(--primary);background:#dcfce7;flex-shrink:0}
+.dp-placeholder{width:66px;height:66px;border-radius:50%;background:#dcfce7;color:#166534;border:2.5px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0}
 
 .btn{
  padding:10px 14px;border-radius:13px;background:var(--primary);color:#fff;
@@ -450,39 +437,39 @@ textarea{min-height:68px}
 .btn.full{width:100%;margin:6px 0}
 .btn.small{padding:8px 12px;font-size:12px;border-radius:11px}
 
-.tag{display:inline-block;background:#dcfce7;color:#166534;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.tag{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
 .tag.info{background:#e0f2fe;color:#075985}
 .tag.warn{background:#fef3c7;color:#92400e}
 .tag.danger{background:#fee2e2;color:#991b1b}
 
-.order-chat-header{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:12px;margin-top:8px}
+.order-chat-header{background:#f0fdf4;border:1px solid #86efac;border-radius:15px;padding:12px 14px;margin-top:8px}
 .chat-list{
- height:240px;max-height:240px;overflow-y:auto;overflow-anchor:none;
- background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:10px;margin-top:8px;
+ height:235px;max-height:235px;overflow-y:auto;overflow-anchor:none;
+ background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:10px;margin-top:10px;
 }
-.msg-item{padding:8px 11px;border-radius:12px;margin-bottom:7px;max-width:85%;font-size:13px;word-break:break-word}
+.msg-item{padding:9px 12px;border-radius:13px;margin-bottom:8px;max-width:85%;font-size:13px;word-break:break-word}
 .msg-mine{background:#dcfce7;color:#052e16;margin-left:auto;border:1px solid #86efac}
-.msg-other{background:#fff;color:#0f172a;margin-right:auto;border:1px solid #cbd5e1}
+.msg-other{background:#fff;color:#0f172a;margin-right:auto;border:1px solid var(--border)}
 .msg-del-btn{
- background:rgba(220,38,38,0.12);color:#b91c1c;border-radius:7px;
- padding:2px 6px;font-size:10px;font-weight:800;margin-left:6px;
+ background:rgba(220,38,38,0.1);color:#b91c1c;border-radius:8px;
+ padding:3px 7px;font-size:10.5px;font-weight:800;margin-left:6px;
 }
 
 .bottom-nav{
- position:fixed;bottom:8px;left:10px;right:10px;max-width:660px;margin:auto;
- background:#ffffff;border:1.5px solid #cbd5e1;border-radius:22px;
+ position:fixed;bottom:10px;left:12px;right:12px;max-width:660px;margin:auto;
+ background:#ffffff;border:1px solid #cbd5e1;border-radius:20px;
  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px;z-index:50;
- box-shadow:0 8px 24px rgba(15,23,42,0.16);
+ box-shadow:0 10px 26px rgba(15,23,42,0.16);
 }
 .nav-btn{
- position:relative;background:transparent;color:var(--gray);padding:6px 2px;border-radius:15px;
- font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ position:relative;background:transparent;color:var(--gray);padding:6px 2px;border-radius:14px;
+ font-size:10.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
  min-width:0;line-height:1.15;
 }
 .nav-btn span:not(.nav-dot){
  display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.nav-btn.active{background:var(--dark);color:#fff;transform:translateY(-2px);box-shadow:0 4px 10px rgba(15,23,42,0.25)}
+.nav-btn.active{background:var(--dark);color:#fff}
 .nav-dot{
  position:absolute;top:2px;right:6px;background:#ef4444;color:#fff;
  font-size:9px;font-weight:900;padding:1px 5px;border-radius:999px;
@@ -543,7 +530,6 @@ const LOCAL_VOICE_STORAGE_KEY = "kaamset_local_mobile_voice_records_v1";
 const LOCAL_VOICE_DB_NAME = "KaamSetMobileAudioDB";
 const LOCAL_VOICE_STORE_NAME = "voice_clips";
 
-/* भारत में होने वाले सभी प्रमुख कामों की श्रेणियाँ (All India Work Categories) */
 const WORK_CATEGORIES = [
  "माली / घास कटाई व किसानी कामगार (Mali / Grass Cutting & Farming)",
  "प्लंबर (Plumber)",
@@ -721,7 +707,7 @@ function canPerformPaidWorkAction() {
 let idScannerActive = false;
 let idScannerStream = null;
 let idScannerRafId = null;
-let idScanResultState = null; // { ok: boolean, worker: object|null, codeScanned: string, message: string, scannedAt: string }
+let idScanResultState = null;
 let expectedWorkerIdForScan = "";
 
 function generateQrMatrixData(payloadStr, gridSize = 19) {
@@ -791,7 +777,6 @@ function findWorkerByScannedCode(rawCode) {
  if (!clean) return null;
  const norm = clean.toLowerCase();
 
- // यदि QR में JSON या "ID:KS-XXXX|NAME:..." हो तो मुख्य ID निकालें
  let extractedId = clean;
  if (clean.startsWith("{") && clean.endsWith("}")) {
   try {
@@ -1003,7 +988,7 @@ function captureSnapshotFromScannerCamera() {
 function renderWorkerIdScannerCard(expectedWorkerId = "", expectedWorkerName = "") {
  const res = idScanResultState;
  return `
-  <div class="card" style="border:2px solid #0284c7;background:#f8fafc">
+  <div class="card" style="border:1.5px solid #0284c7">
    <div class="row">
     <h2>📷 कैमरा ऑन • लेबर/कारीगर ID स्कैनर</h2>
     <span class="tag info">गलत बंदे से बचाव</span>
@@ -1635,7 +1620,6 @@ function isTargetedToCurrentUser(v) {
  return true;
 }
 
-/* मालिक जिस श्रेणी (Category) को चुनता है, केवल उसी श्रेणी वाले लेबर/कारीगर को ऑर्डर व रिंग अलर्ट जाता है */
 function isTargetedForJobAlert(job) {
  if (!job || !hasRealLoggedInUser()) return false;
  const myUid = String(authUid || currentUser?.uid || "");
@@ -1742,7 +1726,7 @@ async function triggerKaamSetEmergencyAlert() {
 
 function renderThreeEmergencyButtonsCard() {
  return `
-  <div class="card" style="border:2px solid #fca5a5;background:#fffafa">
+  <div class="card" style="border:1.5px solid #fecaca">
    <div class="row">
     <h2>🆘 आपातकालीन सहायता (3 Emergency Buttons)</h2>
     <span class="tag danger">24×7 SOS</span>
@@ -2447,10 +2431,6 @@ function isOwner() {
  return sub === "owner" || sub === "malik" || sub.includes("owner") || sub.includes("मालिक");
 }
 
-function isTargetedForJobAlertCheck(job) {
- return isTargetedForJobAlert(job);
-}
-
 function copyTextToClipboard(txt, label = "UPI ID") {
  try {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2624,7 +2604,7 @@ function renderSubscriptionAndFreePaidSection() {
    <div class="row"><h2>⭐ 1-महीने का सब्सक्रिप्शन (30 Days Plan)</h2><span class="tag ${subSt.active ? "" : "danger"}">${esc(subSt.active ? `Active (${subSt.daysLeft} दिन शेष)` : "Inactive / Expired")}</span></div>
    <p class="muted"><b>${esc(curRoleText)}</b> — बिना सक्रिय 1-महीने के सब्सक्रिप्शन के न मालिक नया काम डाल सकता है और न लेबर/कारीगर काम उठा सकता है। रेट Admin Panel द्वारा तय किया जाता है:</p>
 
-   <div class="box" style="background:${subSt.active ? "#ecfdf5" : "#fef2f2"};border-color:${subSt.active ? "#86efac" : "#fca5a5"}">
+   <div class="box" style="background:${subSt.active ? "#f0fdf4" : "#fef2f2"};border-color:${subSt.active ? "#86efac" : "#fca5a5"}">
     <div class="row">
      <b>सब्सक्रिप्शन स्थिति: ${esc(subSt.plan)}</b>
      <span class="mono">वैधता: ${esc(subSt.expiresAtStr)}</span>
@@ -2654,7 +2634,7 @@ function renderSubscriptionAndFreePaidSection() {
      <span class="tag">💳 30-दिन सब्सक्रिप्शन भुगतान</span>
      <span class="mono">${esc(selectedSubForPay.name)} • ${money(currentSelectedPrice)}</span>
     </div>
-    <div style="margin-top:8px;font-weight:900;font-size:14px;color:#0f172a">
+    <div style="margin-top:8px;font-weight:900;font-size:14px;color:var(--dark)">
      प्राप्तकर्ता: ${esc(PAYMENT_RECEIVER_NAME)}
     </div>
     <div class="upi-copy-pill">
@@ -3548,7 +3528,7 @@ function renderHomeTab() {
    <div class="owner-hero">
     <div class="owner-loc-row">
      <div>
-      <div style="font-size:14px;font-weight:900;color:#0f172a">📍 ${esc(locLabel)}</div>
+      <div style="font-size:14px;font-weight:900;color:var(--dark)">📍 ${esc(locLabel)}</div>
       <div class="muted">मालिक (Owner) पैनल • ID: ${esc(memberId)}</div>
      </div>
      <span class="tag info">OWNER MODE</span>
@@ -3728,7 +3708,7 @@ function renderJobsTab() {
     ${WORK_CATEGORIES.map(c => `<option value="${esc(c)}" ${categoryFilterQuery === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
    </select>
    ${liveOpenJobs.length ? liveOpenJobs.map(w => `
-    <div class="job-row-card" style="border-color:#16a34a;background:#f0fdf4">
+    <div class="job-row-card" style="border-color:#86efac;background:#f0fdf4">
      ${isSafeMediaSrc(w.photo) ? `<img class="job-thumb" src="${esc(w.photo)}" alt="${esc(w.title)}" onerror="this.style.display='none'">` : `<div class="job-thumb" style="display:flex;align-items:center;justify-content:center;font-size:22px">🛠️</div>`}
      <div style="flex:1;min-width:0">
       <div class="row"><div style="font-weight:800;font-size:14px">${esc(w.title)}</div><span class="tag">Open</span></div>
@@ -4200,7 +4180,6 @@ function bindEvents() {
 
  bindVoiceAndCommonButtons();
 
- /* Worker ID Scanner Buttons */
  const toggleScanCamBtn = document.getElementById("btnToggleIdScannerCam");
  if (toggleScanCamBtn) toggleScanCamBtn.onclick = () => startIdScannerCamera(expectedWorkerIdForScan);
 
@@ -4225,7 +4204,6 @@ function bindEvents() {
   };
  });
 
- /* Category Filters */
  const ownerCatSel = document.getElementById("ownerCategoryFilterSel");
  if (ownerCatSel) {
   ownerCatSel.onchange = () => {
@@ -5002,112 +4980,97 @@ if (openNotifDrawerBtn) {
    markAllCurrentAdminMessagesAsRead();
   }
   renderClickTriggeredNotificationDrawer();
-  if (adminChatBoxOpen) {
-   setTimeout(() => document.getElementById("adminReplyChatInp")?.focus(), 60);
-  }
  };
 }
 
-let latestRawNotifs = [];
-let latestRawReplies = [];
+let latestRawNotifs = {};
+let latestRawReplies = {};
 
-function rebuildAdminChatThread(rawNotifs, rawReplies) {
- if (!hasRealLoggedInUser()) {
-  adminChatMessages = [];
-  unreadNotifIds.clear();
-  updateNotificationBadges();
-  renderClickTriggeredNotificationDrawer();
-  return;
- }
+function rebuildAdminChatThread(notifsMap, repliesMap) {
+ const nObj = notifsMap || {};
+ const rObj = repliesMap || {};
+ const merged = [];
 
  const myUid = String(authUid || currentUser?.uid || "");
  const myFullId = String(currentUser?.fullUserId || ("KS-" + myUid.slice(0, 8))).trim().toUpperCase();
  const myPhone = String(currentUser?.phone || "").replace(/\D/g, "");
  const myEmail = String(currentUser?.email || "").trim().toLowerCase();
 
- const myNotifs = rawNotifs.filter(n => isTargetedToCurrentUser(n));
- const myReplies = rawReplies.filter(r => {
-  const sid = String(r.userId || r.senderId || "").trim();
-  const sFullId = String(r.senderFullUserId || "").trim().toUpperCase();
-  const sPhone = String(r.senderPhone || "").replace(/\D/g, "");
-  const sEmail = String(r.senderEmail || "").trim().toLowerCase();
-  return (
-   (myUid && sid === myUid) ||
-   (myFullId && sFullId === myFullId) ||
-   (myPhone && sPhone && sPhone === myPhone) ||
-   (myEmail && sEmail && sEmail === myEmail)
-  );
- });
-
- const merged = [];
- myNotifs.forEach(n => {
-  const nid = String(n.id || "");
+ Object.entries(nObj).forEach(([k, v]) => {
+  if (!v || typeof v !== "object") return;
+  if (!isTargetedToCurrentUser(v)) return;
+  const msgId = String(v.id || k);
+  const txt = String(v.message || v.body || v.text || v.title || "").trim();
+  if (!txt) return;
+  const senderLabel = v.senderName || v.fromName || v.adminName || "Admin Panel";
   merged.push({
-   id: nid,
+   id: msgId,
    fromAdmin: true,
-   senderName: n.senderName || "Admin Panel",
-   title: n.title || "Admin Message",
-   text: n.title && n.message ? `${n.title}: ${n.message}` : (n.message || n.title || "नया संदेश"),
-   time: n.time || "",
-   ts: Number(n.ts || 0)
+   senderName: senderLabel,
+   title: String(v.title || "Admin Message"),
+   text: txt,
+   time: v.time || nowStr(),
+   ts: Number(v.ts || 0)
   });
+  if (!readAdminNotifIds.has(msgId)) {
+   unreadNotifIds.add(msgId);
+  }
  });
- myReplies.forEach(r => {
-  const rid = String(r.id || "");
+
+ Object.entries(rObj).forEach(([k, v]) => {
+  if (!v || typeof v !== "object") return;
+  const rUid = String(v.userId || v.senderId || "");
+  const rFullId = String(v.fullUserId || "").trim().toUpperCase();
+  const rPhone = String(v.senderPhone || v.phone || "").replace(/\D/g, "");
+  const rEmail = String(v.email || "").trim().toLowerCase();
+
+  const belongsToMe = hasRealLoggedInUser() && (
+   (myUid && rUid === myUid) ||
+   (myFullId && rFullId && rFullId === myFullId) ||
+   (myPhone && rPhone && rPhone === myPhone) ||
+   (myEmail && rEmail && rEmail === myEmail)
+  );
+  if (!belongsToMe) return;
+
+  const txt = String(v.text || v.replyText || v.message || "").trim();
+  if (!txt) return;
+  const roleLabel = v.senderRole ? ` (${v.senderRole})` : "";
   merged.push({
-   id: "rep_" + rid,
+   id: "rep_" + k,
    fromAdmin: false,
-   senderName: r.senderName || currentUser?.name || "आप",
-   text: r.text || r.replyText || "",
-   time: r.time || "",
-   ts: Number(r.ts || 0)
+   senderName: `${v.senderName || currentUser?.name || "आप"}${roleLabel}`,
+   text: txt,
+   time: v.time || nowStr(),
+   ts: Number(v.ts || 0)
   });
  });
 
- const localVoiceAdminClips = localVoiceClips.filter(c => c.channel === "admin" && String(c.senderId || "") === myUid);
- localVoiceAdminClips.forEach(vc => {
-  if (!merged.some(m => String(m.id) === String(vc.id))) {
-   merged.push({
-    id: vc.id,
-    fromAdmin: false,
-    senderName: vc.senderName || currentUser?.name || "आप",
-    text: `🎙️ वॉइस रिकॉर्डिंग (${vc.durationSec || 1}s • फ़ोन डेटा में सेव)${vc.spokenLine ? ` — "${vc.spokenLine}"` : ""}`,
-    voiceClipId: vc.id,
-    playUrl: vc.playUrl || vc.dataUrl || "",
-    time: vc.time || "",
-    ts: Number(vc.ts || 0)
-   });
-  }
- });
+ const seenKeys = new Set();
+ adminChatMessages = merged
+  .filter(m => {
+   const key = `${m.fromAdmin ? "A" : "U"}_${m.ts}_${m.text}`;
+   if (seenKeys.has(key)) return false;
+   seenKeys.add(key);
+   return true;
+  })
+  .sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
 
- merged.sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
- adminChatMessages = merged;
-
- const nextUnread = new Set();
- myNotifs.forEach(n => {
-  const nid = String(n.id || "");
-  if (nid && !readAdminNotifIds.has(nid)) {
-   nextUnread.add(nid);
-  }
- });
- unreadNotifIds = nextUnread;
-
- updateNotificationBadges();
  renderClickTriggeredNotificationDrawer();
 }
 
 function attachRealtimeListeners() {
  if (listenersAttached || !database) return;
  listenersAttached = true;
+ attachCallSignalingListener();
 
  database.ref("kaamset/subscription_rates").on("value", snap => {
-  const v = snap.val();
-  if (v && typeof v === "object") {
+  const valObj = snap.val();
+  if (valObj && typeof valObj === "object") {
    adminSubRates = {
-    basicPrice: Number(v.basicPrice || v.workerPrice || v.ownerPrice || 199),
-    proPrice: Number(v.proPrice || 399),
-    durationDays: Number(v.durationDays || 30),
-    requireSubscription: v.requireSubscription !== false
+    basicPrice: Number(valObj.basicPrice ?? 199),
+    proPrice: Number(valObj.proPrice ?? 399),
+    durationDays: Number(valObj.durationDays ?? 30),
+    requireSubscription: valObj.requireSubscription !== false
    };
    renderUserPanel(false);
   }
@@ -5115,280 +5078,243 @@ function attachRealtimeListeners() {
 
  database.ref("kaamset/users").on("value", snap => {
   const raw = snap.val();
-  if (!raw || typeof raw !== "object") return;
-  allUsersDirectory = Object.entries(raw).map(([k, v]) => ({ uid: k, id: k, ...(v || {}) }));
+  if (!raw) {
+   allUsersDirectory = [];
+   return;
+  }
+  allUsersDirectory = Object.entries(raw).map(([k, u]) => ({ uid: k, id: k, ...(u || {}) }));
   if (authUid && raw[authUid]) {
-   const u = raw[authUid];
+   const cloudUser = raw[authUid];
    currentUser = {
     ...(currentUser || {}),
+    ...cloudUser,
     uid: authUid,
     id: authUid,
-    ...u,
-    location: liveGpsLocationText || u.location || u.city || ""
+    fullUserId: cloudUser.fullUserId || ("KS-" + authUid.slice(0, 8).toUpperCase())
    };
-   walletBalance = Number(u.walletBalance ?? walletBalance);
-   if (Array.isArray(u.walletTxns)) walletTransactions = u.walletTxns;
-   if (u.subscriptionPlan) activeSubscriptionPlan = u.subscriptionPlan;
+   walletBalance = Number(currentUser.walletBalance ?? walletBalance);
+   walletTransactions = Array.isArray(currentUser.walletTxns) ? currentUser.walletTxns : walletTransactions;
+   activeSubscriptionPlan = currentUser.subscriptionPlan || activeSubscriptionPlan;
    saveSessionCache(authUid, currentUser);
-   renderUserPanel(false);
   }
+  renderUserPanel(false);
  });
 
  database.ref("kaamset/jobs").on("value", snap => {
   const raw = snap.val();
-  const prevJobsMap = new Map(jobsList.map(item => [String(item.id || item._key), item]));
-  jobsList = raw ? Object.entries(raw).map(([k, v]) => ({ _key: k, id: k, ...(v || {}) })) : [];
+  jobsList = raw ? Object.entries(raw).map(([k, v]) => ({ _key: k, ...(v || {}) })) : [];
 
   if (!initialJobsSnapshotLoaded) {
    initialJobsSnapshotLoaded = true;
    jobsList.forEach(j => {
-    const jid = String(j.id || j._key);
-    seenJobIds.add(jid);
-    if (j.lastEventTs) seenOrderEventKeys.add(`${jid}_${j.lastEventType || j.status}_${j.lastEventTs}`);
+    seenJobIds.add(String(j.id || j._key));
+    const evKey = `${j.id || j._key}_${j.status || "Open"}_${j.lastEventTs || ""}`;
+    seenOrderEventKeys.add(evKey);
    });
-   renderUserPanel(true);
-   return;
-  }
+   const existingRingJob = jobsList.find(j => isTargetedForJobAlert(j));
+   if (existingRingJob) {
+    startIncomingRingForJob(existingRingJob);
+   }
+  } else {
+   jobsList.forEach(j => {
+    const jid = String(j.id || j._key);
+    const st = String(j.status || "Open");
+    const evTs = Number(j.lastEventTs || j.ts || 0);
+    const evKey = `${jid}_${st}_${evTs}`;
+    const isFreshEvent = !seenOrderEventKeys.has(evKey) && (!evTs || (Date.now() - evTs) < 120000);
 
-  jobsList.forEach(j => {
-   const jid = String(j.id || j._key);
-   const isNewJob = !seenJobIds.has(jid);
-   const prevJob = prevJobsMap.get(jid);
-
-   if (isNewJob) {
-    seenJobIds.add(jid);
-    if (String(j.status || "Open") === "Open" && isTargetedForJobAlert(j)) {
+    if (!seenJobIds.has(jid)) {
+     seenJobIds.add(jid);
+     if (isTargetedForJobAlert(j)) {
+      startIncomingRingForJob(j);
+     }
+    } else if (st === "Open" && isTargetedForJobAlert(j) && isFreshEvent) {
+     seenOrderEventKeys.add(evKey);
      startIncomingRingForJob(j);
     }
-   }
 
-   const evTs = Number(j.lastEventTs || 0);
-   const evType = String(j.lastEventType || j.status || "");
-   const evKey = `${jid}_${evType}_${evTs}`;
-   if (evTs > 0 && !seenOrderEventKeys.has(evKey)) {
-    seenOrderEventKeys.add(evKey);
-    const isOrderOwner = hasRealLoggedInUser() && String(j.ownerId || "") === String(authUid);
-    const assignedList = Array.isArray(j.assignedWorkers) ? j.assignedWorkers : [];
-    const isAssignedWorker = hasRealLoggedInUser() && (assignedList.some(w => String(w.id || "") === String(authUid)) || String(j.acceptedById || "") === String(authUid));
+    if (isFreshEvent) {
+     seenOrderEventKeys.add(evKey);
+     const isMyOrder = hasRealLoggedInUser() && String(j.ownerId || "") === String(authUid);
+     const assignedList = Array.isArray(j.assignedWorkers) ? j.assignedWorkers : [];
+     const isAssignedToMe = hasRealLoggedInUser() && (
+      assignedList.some(w => String(w.id || "") === String(authUid)) ||
+      String(j.acceptedById || "") === String(authUid)
+     );
 
-    if (isOrderOwner && String(j.status || "") === "Accepted") {
-     const wNames = assignedList.map(w => `${w.name || "कारीगर"}${w.phone ? " (" + w.phone + ")" : ""}${w.experienceText ? " • अनुभव: " + w.experienceText : ""}`).join(", ") || j.acceptedByName || "कारीगर";
-     const msgTxt = `✅ "${j.title || "काम"}" ऑर्डर स्वीकार कर लिया गया! कारीगर/लेबर: ${wNames} • अब आप चैट/कॉल व ID स्कैनर से सत्यापित कर सकते हैं।`;
-     showUrgentScreenAlertCard("🎉 ऑर्डर स्वीकार (Accepted) हो गया!", msgTxt, "jobs", jid, false);
-     triggerSystemNotification("🎉 आपका काम स्वीकार हो गया!", msgTxt, "jobs", jid, true);
-    } else if ((isOrderOwner || isAssignedWorker) && evType === "COMPLETED") {
-     const msgTxt = `✓ काम पूर्ण हो गया: "${j.title || "काम"}" — राशि: ${money(j.salary)}`;
-     showUrgentScreenAlertCard("✓ काम पूर्ण (Completed)", msgTxt, "wallet", jid, false);
-     triggerSystemNotification("✓ काम पूर्ण (Completed)", msgTxt, "wallet", jid, true);
-    } else if ((isOrderOwner || isAssignedWorker) && evType === "CANCELLED") {
-     const msgTxt = `❌ ऑर्डर रद्द कर दिया गया: "${j.title || "काम"}"`;
-     showUrgentScreenAlertCard("❌ ऑर्डर रद्द (Cancelled)", msgTxt, "jobs", jid, true);
-     triggerSystemNotification("❌ ऑर्डर रद्द (Cancelled)", msgTxt, "jobs", jid, true);
+     if (isMyOrder && st === "Accepted") {
+      activeOrderId = jid;
+      const wNames = assignedList.map(w => `${w.name || "कारीगर"}${w.phone ? " (" + w.phone + ")" : ""}${w.experienceText ? " • अनुभव: " + w.experienceText : ""}`).join(", ") || j.acceptedByName || "कारीगर";
+      const alertText = `${wNames} ने आपका काम "${j.title || "काम"}" उठा लिया है!`;
+      playSwiggyZomatoBlinkitRing();
+      showUrgentScreenAlertCard("✅ आपका ऑर्डर उठा लिया गया है!", alertText, "jobs", jid, false);
+      triggerSystemNotification("✅ ऑर्डर स्वीकार हुआ!", alertText, "jobs", jid, true);
+     } else if ((isMyOrder || isAssignedToMe) && (st === "Completed" || st === "Cancelled")) {
+      const alertText = st === "Completed"
+       ? `काम "${j.title || "काम"}" पूर्ण (Completed) घोषित किया गया है!`
+       : `ऑर्डर "${j.title || "काम"}" रद्द (Cancelled) कर दिया गया है।`;
+      showUrgentScreenAlertCard(st === "Completed" ? "✓ काम पूर्ण हुआ!" : "⚠️ ऑर्डर रद्द हुआ", alertText, "jobs", jid, st === "Cancelled");
+      triggerSystemNotification(st === "Completed" ? "✓ काम पूर्ण हुआ!" : "⚠️ ऑर्डर रद्द हुआ", alertText, "jobs", jid, true);
+     }
     }
-   }
-
-   if (prevJob && String(prevJob.status || "Open") === "Open" && String(j.status || "") !== "Open") {
-    if (ringingJob && String(ringingJob.id || ringingJob._key) === jid) {
-     stopIncomingRing();
-    }
-   }
-  });
-
+   });
+  }
+  renderIncomingRingBanner();
   renderUserPanel(false);
  });
 
  database.ref("kaamset/chats").on("value", snap => {
   const raw = snap.val();
-  const nextChats = raw ? Object.entries(raw).map(([k, v]) => ({ _key: k, id: k, ...(v || {}) })) : [];
-  nextChats.sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
-  const prevLen = chatsList.length;
-  chatsList = nextChats;
-
+  chatsList = raw ? Object.values(raw) : [];
   if (!initialChatSnapshotLoaded) {
    initialChatSnapshotLoaded = true;
-   chatsList.forEach(c => seenChatIds.add(String(c.id || c._key)));
+   chatsList.forEach(m => { if (m && m.id) seenChatIds.add(String(m.id)); });
   } else {
-   const newOnes = chatsList.filter(c => !seenChatIds.has(String(c.id || c._key)));
-   newOnes.forEach(c => {
-    const cid = String(c.id || c._key);
-    seenChatIds.add(cid);
-    const isForMe = hasRealLoggedInUser() && (String(c.receiverId || "") === String(authUid) || String(c.senderId || "") === String(authUid));
-    if (isForMe && String(c.senderId || "") !== String(authUid)) {
-     unreadChatCount++;
-     showUrgentScreenAlertCard(
-      `💬 नया मैसेज — ${c.senderName || "यूज़र"}`,
-      c.text || "नया संदेश आया है",
-      "chat",
-      String(c.orderId || ""),
-      false
-     );
-     triggerSystemNotification(
-      `💬 नया मैसेज (${c.senderName || "यूज़र"})`,
-      c.text || "नया संदेश आया है",
-      "chat",
-      String(c.orderId || ""),
-      true
-     );
+   chatsList.forEach(m => {
+    if (!m || !m.id) return;
+    const mid = String(m.id);
+    if (!seenChatIds.has(mid)) {
+     seenChatIds.add(mid);
+     if (hasRealLoggedInUser() && String(m.senderId || "") !== String(authUid)) {
+      const isDirectToMe = String(m.receiverId || "") === String(authUid);
+      const isForMyOrder = jobsList.some(j =>
+       String(j.id || j._key) === String(m.orderId || "") &&
+       (String(j.ownerId || "") === String(authUid) ||
+        (Array.isArray(j.assignedWorkers) && j.assignedWorkers.some(w => String(w.id || "") === String(authUid))))
+      );
+      if (isDirectToMe || isForMyOrder) {
+       if (currentTab !== "chat") {
+        unreadChatCount++;
+        updateNotificationBadges();
+       }
+       playSwiggyZomatoBlinkitRing();
+       showUrgentScreenAlertCard(
+        `💬 नया मैसेज (${m.senderName || "यूज़र"})`,
+        String(m.text || ""),
+        "chat",
+        String(m.orderId || ""),
+        false
+       );
+       triggerSystemNotification(`💬 नया मैसेज: ${m.senderName || "यूज़र"}`, String(m.text || ""), "chat", String(m.orderId || ""), true);
+      }
+     }
     }
    });
   }
-
-  updateNotificationBadges();
-  if (currentTab === "chat" && chatsList.length !== prevLen) {
-   renderUserPanel(false);
-  }
- });
-
- database.ref("kaamset/notifications").on("value", snap => {
-  const raw = snap.val();
-  latestRawNotifs = raw ? Object.entries(raw).map(([k, v]) => ({ id: k, ...(v || {}) })) : [];
-  const prevUnreadCount = unreadNotifIds.size;
-  rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
-
-  if (hasRealLoggedInUser() && unreadNotifIds.size > prevUnreadCount) {
-   const newestUnread = adminChatMessages.filter(m => m.fromAdmin && !readAdminNotifIds.has(String(m.id))).slice(-1)[0];
-   if (newestUnread) {
-    showUrgentScreenAlertCard(
-     `🔔 ${newestUnread.title || "Admin Panel संदेश"}`,
-     newestUnread.text || "नया संदेश आया है",
-     "home",
-     "",
-     false
-    );
-    triggerSystemNotification(
-     `🔔 ${newestUnread.title || "Admin Panel संदेश"}`,
-     newestUnread.text || "नया संदेश आया है",
-     "home",
-     "",
-     true
-    );
-   }
-  }
- });
-
- database.ref("kaamset/admin_replies").on("value", snap => {
-  const raw = snap.val();
-  latestRawReplies = raw ? Object.entries(raw).map(([k, v]) => ({ id: k, ...(v || {}) })) : [];
-  rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
+  renderUserPanel(false);
  });
 
  database.ref("kaamset/complaints").on("value", snap => {
   const raw = snap.val();
-  complaintsList = raw ? Object.entries(raw).map(([k, v]) => ({ id: k, ...(v || {}) })) : [];
+  complaintsList = raw ? Object.values(raw) : [];
   renderUserPanel(false);
+ });
+
+ database.ref("kaamset/media").on("value", snap => {
+  const raw = snap.val();
+  adminMediaList = raw ? Object.values(raw) : [];
+  renderUserPanel(false);
+ });
+
+ database.ref("kaamset/banners").on("value", snap => {
+  const raw = snap.val();
+  adminTopBanner = raw?.top || null;
+  adminBottomBanner = raw?.bottom || null;
+  renderTopAndBottomAdminAds();
  });
 
  database.ref("kaamset/statuses").on("value", snap => {
   const raw = snap.val();
   statusesList = raw ? Object.entries(raw).map(([k, v]) => ({ id: k, ...(v || {}) })) : [];
-  if (zoomedStatusItem) {
-   const refreshed = statusesList.find(s => String(s.id || "") === String(zoomedStatusItem.id || ""));
-   if (refreshed) {
-    zoomedStatusItem = refreshed;
-    renderStatusZoomModal();
-   }
-  }
   renderUserPanel(false);
  });
 
- database.ref("kaamset/media_feed").on("value", snap => {
-  const raw = snap.val();
-  adminMediaList = raw ? Object.entries(raw).map(([k, v]) => ({ id: k, ...(v || {}) })) : [];
-  renderUserPanel(false);
+ database.ref("kaamset/notifications").on("value", snap => {
+  latestRawNotifs = snap.val() || {};
+  rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
  });
 
- database.ref("kaamset/banners/top").on("value", snap => {
-  adminTopBanner = snap.val() || null;
-  renderTopAndBottomAdminAds();
- });
-
- database.ref("kaamset/banners/bottom").on("value", snap => {
-  adminBottomBanner = snap.val() || null;
-  renderTopAndBottomAdminAds();
+ database.ref("kaamset/admin_replies").on("value", snap => {
+  latestRawReplies = snap.val() || {};
+  rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
  });
 }
 
 if (auth) {
  auth.onAuthStateChanged(async user => {
-  if (user && user.uid) {
+  if (user) {
    authUid = user.uid;
    let dbUser = null;
    if (database) {
     const snap = await database.ref("kaamset/users/" + authUid).get().catch(() => null);
     if (snap && snap.exists()) dbUser = snap.val();
    }
-   const cached = loadSavedSession()?.user || {};
    currentUser = {
-    ...cached,
+    ...(currentUser || {}),
+    ...(dbUser || {}),
     uid: authUid,
     id: authUid,
-    fullUserId: dbUser?.fullUserId || cached.fullUserId || ("KS-" + authUid.slice(0, 8).toUpperCase()),
-    email: user.email || dbUser?.email || cached.email || "",
-    name: dbUser?.name || cached.name || (user.email ? user.email.split("@")[0] : "User"),
-    phone: dbUser?.phone || cached.phone || "",
-    subType: dbUser?.subType || cached.subType || "worker",
-    role: dbUser?.role || dbUser?.subType || cached.role || "worker",
-    companyName: dbUser?.companyName || cached.companyName || "",
-    workCategory: dbUser?.workCategory || cached.workCategory || DEFAULT_WORK_CATEGORY,
-    experienceText: dbUser?.experienceText || cached.experienceText || "",
-    experiencePhotoUrl: dbUser?.experiencePhotoUrl || cached.experiencePhotoUrl || "",
-    city: dbUser?.city || cached.city || "",
-    pincode: dbUser?.pincode || cached.pincode || "",
-    location: liveGpsLocationText || dbUser?.location || cached.location || "",
-    walletBalance: Number(dbUser?.walletBalance ?? cached.walletBalance ?? 0),
-    walletTxns: Array.isArray(dbUser?.walletTxns) ? dbUser.walletTxns : (cached.walletTxns || []),
-    subscriptionPlan: dbUser?.subscriptionPlan || cached.subscriptionPlan || "Free",
-    subscriptionActive: Boolean(dbUser?.subscriptionActive ?? cached.subscriptionActive),
-    subscriptionExpiresAt: Number(dbUser?.subscriptionExpiresAt ?? cached.subscriptionExpiresAt ?? 0)
+    fullUserId: dbUser?.fullUserId || currentUser?.fullUserId || ("KS-" + authUid.slice(0, 8).toUpperCase()),
+    email: user.email || dbUser?.email || currentUser?.email || "",
+    name: dbUser?.name || currentUser?.name || (user.email ? user.email.split("@")[0] : "User"),
+    phone: dbUser?.phone || currentUser?.phone || "",
+    subType: dbUser?.subType || currentUser?.subType || "worker",
+    role: dbUser?.role || dbUser?.subType || currentUser?.role || "worker",
+    companyName: dbUser?.companyName || currentUser?.companyName || "",
+    workCategory: dbUser?.workCategory || currentUser?.workCategory || DEFAULT_WORK_CATEGORY,
+    experienceText: dbUser?.experienceText || currentUser?.experienceText || "",
+    experiencePhotoUrl: dbUser?.experiencePhotoUrl || currentUser?.experiencePhotoUrl || "",
+    city: dbUser?.city || currentUser?.city || "",
+    pincode: dbUser?.pincode || currentUser?.pincode || "",
+    location: liveGpsLocationText || dbUser?.location || currentUser?.location || dbUser?.city || "",
+    lat: dbUser?.lat ?? userCoords?.lat ?? currentUser?.lat ?? null,
+    lng: dbUser?.lng ?? userCoords?.lng ?? currentUser?.lng ?? null,
+    walletBalance: Number(dbUser?.walletBalance ?? currentUser?.walletBalance ?? 0),
+    walletTxns: Array.isArray(dbUser?.walletTxns) ? dbUser.walletTxns : (currentUser?.walletTxns || []),
+    subscriptionPlan: dbUser?.subscriptionPlan || currentUser?.subscriptionPlan || "Free",
+    subscriptionActive: Boolean(dbUser?.subscriptionActive ?? currentUser?.subscriptionActive),
+    subscriptionExpiresAt: Number(dbUser?.subscriptionExpiresAt ?? currentUser?.subscriptionExpiresAt ?? 0)
    };
-   walletBalance = Number(currentUser.walletBalance ?? 0);
-   walletTransactions = Array.isArray(currentUser.walletTxns) ? currentUser.walletTxns : [];
-   activeSubscriptionPlan = currentUser.subscriptionPlan || "Free";
-   formDrafts.profName = currentUser.name || "";
-   formDrafts.profPhone = currentUser.phone || "";
-   formDrafts.withdrawMobile = currentUser.phone || "";
-   formDrafts.profCompanyName = currentUser.companyName || "";
-   formDrafts.profWorkCategory = currentUser.workCategory || DEFAULT_WORK_CATEGORY;
-   formDrafts.profExperienceText = currentUser.experienceText || "";
-   formDrafts.profCity = currentUser.city || "";
-   formDrafts.profPin = currentUser.pincode || "";
+   walletBalance = currentUser.walletBalance;
+   walletTransactions = currentUser.walletTxns;
+   activeSubscriptionPlan = currentUser.subscriptionPlan;
+   formDrafts.profName = currentUser.name;
+   formDrafts.profPhone = currentUser.phone;
+   formDrafts.withdrawMobile = currentUser.phone;
+   formDrafts.profSubType = currentUser.subType;
+   formDrafts.profCompanyName = currentUser.companyName;
+   formDrafts.profWorkCategory = currentUser.workCategory;
+   formDrafts.profExperienceText = currentUser.experienceText;
+   formDrafts.profCity = currentUser.city;
+   formDrafts.profPin = currentUser.pincode;
    saveSessionCache(authUid, currentUser);
    attachCallSignalingListener();
    rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
    renderUserPanel(true);
   } else {
-   const saved = loadSavedSession();
-   if (saved && saved.uid && saved.user) {
-    authUid = saved.uid;
-    currentUser = saved.user;
+   const cached = loadSavedSession();
+   if (cached && cached.uid && cached.user) {
+    authUid = cached.uid;
+    currentUser = cached.user;
     walletBalance = Number(currentUser.walletBalance ?? 0);
     walletTransactions = Array.isArray(currentUser.walletTxns) ? currentUser.walletTxns : [];
     activeSubscriptionPlan = currentUser.subscriptionPlan || "Free";
     attachCallSignalingListener();
     rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
     renderUserPanel(true);
-   } else {
-    authUid = "";
-    currentUser = null;
-    adminChatMessages = [];
-    unreadNotifIds.clear();
-    updateNotificationBadges();
-    renderClickTriggeredNotificationDrawer();
-    renderUserPanel(true);
    }
   }
  });
 }
 
-(async function initKaamSetApp() {
+(async function bootstrapKaamSetApp() {
  await hydrateLocalVoiceUrls();
- if (hasRealLoggedInUser()) {
-  attachCallSignalingListener();
- }
  captureLiveGpsLocation(true);
- setInterval(() => captureLiveGpsLocation(true), 45000);
  renderUserPanel(true);
  attachRealtimeListeners();
+ if (formDrafts.regPin && isValidPincode6(formDrafts.regPin)) fetchAreasByPincode(formDrafts.regPin, "reg");
+ if (formDrafts.profPin && isValidPincode6(formDrafts.profPin)) fetchAreasByPincode(formDrafts.profPin, "prof");
+ if (formDrafts.jobPin && isValidPincode6(formDrafts.jobPin)) fetchAreasByPincode(formDrafts.jobPin, "job");
 })();
 </script>
 </body>
