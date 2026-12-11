@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#064e3b">
-<title>KAAM SET | User Panel (QR Verify + Scanner + Emergency + Auto GPS + Alerts)</title>
+<title>KAAM SET | User Panel (Fixed Camera Verify + Status + Refer + Calls)</title>
 <style>
 :root{
  --green:#064e3b;--primary:#15803d;--accent:#ea580c;
- --white:#ffffff;--bg:#eef2f6;--dark:#0f172a;--gray:#475569;
+ --white:#ffffff;--bg:#f1f5f9;--dark:#0f172a;--gray:#475569;
  --red:#dc2626;--blue:#0284c7;--border:#cbd5e1;
 }
 *{box-sizing:border-box}
 body{
  margin:0;background:var(--bg);color:var(--dark);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
- padding-bottom:154px;
+ padding-bottom:148px;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation;white-space:normal}
@@ -30,17 +30,17 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 header{
  background:linear-gradient(90deg,#064e3b 0%,#15803d 100%);
- color:#fff;padding:11px 14px;
+ color:#fff;padding:12px 14px;
  display:flex;align-items:center;justify-content:space-between;gap:8px;
- position:sticky;top:0;z-index:45;box-shadow:0 3px 12px rgba(6,78,59,0.22);
+ position:sticky;top:0;z-index:55;box-shadow:0 4px 14px rgba(6,78,59,0.28);
 }
 .logo{font-size:17px;font-weight:900;letter-spacing:.4px;display:flex;align-items:center;gap:6px}
 .logo span{color:#86efac}
 
 .ks-banner-top{
- background:#fffbeb;color:#0f172a;padding:8px 12px;
+ background:#ffffff;color:#0f172a;padding:7px 12px;
  display:flex;align-items:center;justify-content:space-between;gap:8px;
- border-bottom:2px solid #f59e0b;font-size:11.5px;
+ border-bottom:2px solid #15803d;font-size:11.5px;
 }
 .ks-banner-bottom{
  position:fixed;bottom:68px;left:10px;right:10px;max-width:660px;margin:auto;
@@ -52,6 +52,22 @@ header{
 .ks-badge{
  background:#dcfce7;color:#166534;font-size:10px;font-weight:900;
  padding:2px 7px;border-radius:999px;flex-shrink:0;
+}
+
+.top-instant-alert-wrap{
+ max-width:680px;margin:8px auto 0;padding:0 12px;position:relative;z-index:50;
+}
+.top-instant-alert-card{
+ background:linear-gradient(135deg,#991b1b 0%,#dc2626 55%,#ea580c 100%);
+ color:#fff;border:2.5px solid #fecaca;border-radius:18px;
+ padding:13px 14px;box-shadow:0 10px 26px rgba(220,38,38,0.35);
+ animation:ringPulseAnim 1.35s infinite;
+}
+.top-instant-alert-card.info-mode{
+ background:linear-gradient(135deg,#064e3b 0%,#15803d 100%);
+ border-color:#86efac;
+ box-shadow:0 8px 22px rgba(21,128,61,0.28);
+ animation:none;
 }
 
 .hdr-notif-btn{
@@ -73,9 +89,62 @@ header{
 
 @keyframes ringPulseAnim {
  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0.65); }
- 50% { transform: scale(1.015); box-shadow: 0 0 0 10px rgba(220,38,38,0); }
+ 50% { transform: scale(1.012); box-shadow: 0 0 0 10px rgba(220,38,38,0); }
  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0); }
 }
+
+@keyframes radarSweepSpin {
+ 0% { transform: rotate(0deg); }
+ 100% { transform: rotate(360deg); }
+}
+
+@keyframes radarPingWave {
+ 0% { transform: scale(0.5); opacity: 0.9; }
+ 100% { transform: scale(1.85); opacity: 0; }
+}
+
+.satellite-radar-card{
+ background:radial-gradient(circle at center,#064e3b 0%,#022c22 65%,#0f172a 100%);
+ color:#fff;border-radius:18px;padding:14px;margin-bottom:12px;
+ border:2px solid #22c55e;box-shadow:0 10px 26px rgba(6,78,59,0.28);
+}
+.radar-stage{
+ display:flex;align-items:center;gap:14px;margin-top:8px;
+}
+.radar-dish{
+ position:relative;width:86px;height:86px;border-radius:50%;flex-shrink:0;
+ border:2px solid rgba(74,222,128,0.65);
+ background:
+  radial-gradient(circle,rgba(34,197,94,0.25) 0%,transparent 70%),
+  repeating-radial-gradient(circle,transparent 0 13px,rgba(74,222,128,0.22) 14px);
+ display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.radar-sweep{
+ position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(from 0deg,rgba(74,222,128,0.72) 0deg,rgba(74,222,128,0.08) 75deg,transparent 140deg);
+ animation:radarSweepSpin 2.4s linear infinite;
+}
+.radar-ping-ring{
+ position:absolute;width:44px;height:44px;border-radius:50%;
+ border:2px solid #86efac;animation:radarPingWave 2s ease-out infinite;
+}
+.radar-core-icon{
+ position:relative;z-index:2;width:34px;height:34px;border-radius:50%;
+ background:#15803d;border:2px solid #bbf7d0;
+ display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+
+.emergency-strip{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;
+}
+.emg-btn{
+ border-radius:14px;padding:10px 6px;font-weight:900;font-size:11.5px;
+ color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:4px;text-align:center;box-shadow:0 4px 12px rgba(15,23,42,0.18);
+}
+.emg-police{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.emg-ambulance{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.emg-kaamset{background:linear-gradient(135deg,#ea580c,#b45309)}
 
 .ring-banner{
  background:#fef2f2;border:2.5px solid #dc2626;border-radius:16px;
@@ -99,7 +168,7 @@ header{
 }
 .call-video-box{
  position:relative;background:#020617;border-radius:14px;overflow:hidden;
- min-height:150px;border:1px solid rgba(255,255,255,0.2);
+ min-height:140px;border:1px solid rgba(255,255,255,0.2);
  display:flex;align-items:center;justify-content:center;
 }
 .call-video-box video{
@@ -130,10 +199,27 @@ header{
  width:100%;height:36px;margin-top:6px;display:block;
 }
 
+.camera-verify-box{
+ background:#f8fafc;border:1.5px solid #0284c7;border-radius:15px;
+ padding:12px;margin-top:10px;
+}
+.camera-live-video{
+ width:100%;max-height:240px;border-radius:12px;
+ background:#020617;object-fit:cover;display:block;margin-top:8px;
+}
+.camera-snap-img{
+ width:100%;max-height:220px;border-radius:12px;
+ object-fit:cover;border:2px solid #16a34a;margin-top:8px;display:block;
+}
+.refer-link-box{
+ background:#eff6ff;border:1.5px solid #3b82f6;border-radius:14px;
+ padding:10px;margin-top:10px;word-break:break-all;font-size:12px;font-weight:800;color:#1e3a8a;
+}
+
 .container{max-width:680px;margin:auto;padding:12px;overflow:visible}
 .card{
  background:var(--white);border-radius:18px;padding:16px;
- margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,0.06);border:1px solid #e2e8f0;
+ margin-bottom:12px;box-shadow:0 4px 14px rgba(15,23,42,0.06);border:1px solid #e2e8f0;
  overflow:visible;
 }
 .box{
@@ -141,40 +227,14 @@ header{
  padding:12px;margin-top:9px;
 }
 
-.shift-box{
- background:#eff6ff;border:1.5px solid #93c5fd;border-radius:16px;
- padding:12px 14px;margin-bottom:12px;
-}
-
-.safety-card{
- background:#fff1f2;border:2px solid #fda4af;border-radius:18px;
- padding:14px;margin-bottom:12px;
-}
-.safety-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;
-}
-.qr-verify-box{
- background:#f0fdf4;border:1.5px solid #86efac;border-radius:16px;
- padding:12px;margin-top:12px;
-}
-.qr-canvas-wrap{
- background:#ffffff;border:2px solid #064e3b;border-radius:14px;
- padding:10px;display:inline-block;margin:8px auto;
-}
-.scanner-video-wrap{
- background:#020617;border-radius:14px;overflow:hidden;
- border:2px solid #0284c7;margin-top:8px;position:relative;
-}
-.scanner-video-wrap video{
- width:100%;max-height:220px;object-fit:cover;display:block;
-}
-.verified-worker-result{
- background:#ecfdf5;border:2px solid #15803d;border-radius:14px;
- padding:12px;margin-top:10px;
+.sub-lock-banner{
+ background:#fff7ed;border:2px solid #ea580c;border-radius:15px;
+ padding:12px;margin-bottom:10px;color:#7c2d12;
 }
 
 .owner-hero{
  background:#fff;border-radius:18px;padding:14px;border:1px solid #e2e8f0;margin-bottom:12px;
+ box-shadow:0 3px 12px rgba(15,23,42,0.05);
 }
 .owner-loc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .owner-search-box{
@@ -199,17 +259,19 @@ header{
  background:linear-gradient(135deg,#043927,#15803d);color:#fff;
  border-radius:16px;padding:14px;margin-bottom:12px;
  display:flex;align-items:center;justify-content:space-between;gap:10px;
+ box-shadow:0 5px 15px rgba(6,78,59,0.22);
 }
 
 .status-strip{
- display:flex;gap:10px;overflow-x:auto;padding:6px 2px;scrollbar-width:none;
+ display:flex;gap:10px;overflow-x:auto;padding:8px 2px;scrollbar-width:none;
 }
 .status-strip::-webkit-scrollbar{display:none}
 .status-bubble{
- width:74px;flex-shrink:0;text-align:center;font-size:11px;font-weight:700;
+ width:84px;flex-shrink:0;text-align:center;font-size:11px;font-weight:700;cursor:pointer;
+ background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:8px 4px;
 }
 .status-ring{
- width:56px;height:56px;border-radius:50%;margin:0 auto 4px;padding:2px;
+ width:58px;height:58px;border-radius:50%;margin:0 auto 5px;padding:2.5px;
  background:linear-gradient(135deg,#16a34a,#ea580c);
  display:flex;align-items:center;justify-content:center;
 }
@@ -218,6 +280,27 @@ header{
  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;overflow:hidden;
 }
 .status-ring-inner img{width:100%;height:100%;object-fit:cover}
+.status-role-chip{
+ display:inline-block;background:#e0f2fe;color:#075985;font-size:9.5px;font-weight:900;
+ padding:1px 6px;border-radius:999px;margin-top:2px;
+}
+
+.status-zoom-overlay{
+ position:fixed;inset:0;background:rgba(2,6,23,0.92);z-index:2500;
+ display:flex;align-items:center;justify-content:center;padding:14px;
+}
+.status-zoom-card{
+ width:100%;max-width:460px;background:#0f172a;color:#fff;
+ border:2px solid #22c55e;border-radius:20px;padding:16px;
+ box-shadow:0 20px 45px rgba(0,0,0,0.65);
+}
+.status-zoom-img{
+ width:100%;max-height:58vh;object-fit:contain;border-radius:14px;
+ background:#020617;margin-top:10px;transition:transform .2s ease;
+}
+.status-zoom-img.zoomed-in{
+ transform:scale(1.45);cursor:zoom-out;
+}
 
 .video-feed-card{
  border:1px solid #e2e8f0;border-radius:14px;padding:10px;background:#f8fafc;margin-top:8px;
@@ -282,14 +365,6 @@ header{
 }
 .plan-card.popular{border-color:var(--accent);background:#fff7ed}
 
-.rule-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.free-box{
- background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:11px;font-size:12px;
-}
-.paid-box{
- background:#fff7ed;border:1.5px solid #fdba74;border-radius:14px;padding:11px;font-size:12px;
-}
-.rule-cols ul{margin:6px 0 0;padding-left:16px;line-height:1.5}
 .scanner-box{
  background:#ffffff;border:2px solid #064e3b;border-radius:16px;padding:14px;margin-top:12px;text-align:center;
 }
@@ -400,6 +475,10 @@ textarea{min-height:68px}
 .msg-item{padding:8px 11px;border-radius:12px;margin-bottom:7px;max-width:85%;font-size:13px;word-break:break-word}
 .msg-mine{background:#dcfce7;color:#052e16;margin-left:auto;border:1px solid #86efac}
 .msg-other{background:#fff;color:#0f172a;margin-right:auto;border:1px solid #cbd5e1}
+.msg-del-btn{
+ background:rgba(220,38,38,0.12);color:#b91c1c;border-radius:7px;
+ padding:2px 6px;font-size:10px;font-weight:800;margin-left:6px;
+}
 
 .bottom-nav{
  position:fixed;bottom:8px;left:10px;right:10px;max-width:660px;margin:auto;
@@ -435,9 +514,12 @@ textarea{min-height:68px}
 </header>
 
 <div id="topBannerSlot"></div>
+<div id="topLiveJobAlertBox" class="top-instant-alert-wrap"></div>
 <div id="toast" class="hidden"></div>
+<div id="statusZoomModalSlot"></div>
 
 <div class="container">
+ <div id="urgentAlertCardBox"></div>
  <div id="activeCallBox"></div>
  <div id="incomingRingBox"></div>
  <div id="clickNotifBox"></div>
@@ -463,14 +545,12 @@ const PAYMENT_RECEIVER_NAME = "Geeta Devi Tandan";
 const PAYMENT_UPI_ID = "9646861416@naviaxis";
 const PAYMENT_QR_DATA_URL = "https://cdn.imagegpt.com/a8c47c72-c8f8-4973-bb49-aa227f8c49aa";
 
-const EMERGENCY_POLICE_NUM = "112";
-const EMERGENCY_AMBULANCE_NUM = "108";
-const KAAMSET_HELPLINE_NUM = "9646861416";
-
 const MAX_CHAT_CHARS = 1000;
 const MAX_RING_DURATION_MS = 180000;
+const SUBSCRIPTION_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 const SESSION_PERSIST_MS = 3.5 * 24 * 60 * 60 * 1000;
-const SESSION_CACHE_KEY = "kaamset_user_session_v5";
+const SESSION_CACHE_KEY = "kaamset_clean_user_session_v4";
+const READ_ADMIN_NOTIFS_KEY = "kaamset_read_admin_notifs_v1";
 const LOCAL_VOICE_STORAGE_KEY = "kaamset_local_mobile_voice_records_v1";
 const LOCAL_VOICE_DB_NAME = "KaamSetMobileAudioDB";
 const LOCAL_VOICE_STORE_NAME = "voice_clips";
@@ -540,7 +620,6 @@ try {
  }
 } catch (e) {}
 
-/* ================== SERVICE WORKER FOR BACKGROUND / LOCK ALERTS ================== */
 function registerNotificationServiceWorker() {
  try {
   if ("serviceWorker" in navigator && window.isSecureContext) {
@@ -566,6 +645,24 @@ function registerNotificationServiceWorker() {
  } catch (_) {}
 }
 registerNotificationServiceWorker();
+
+function loadReadAdminNotifIds() {
+ try {
+  const raw = localStorage.getItem(READ_ADMIN_NOTIFS_KEY);
+  const arr = raw ? JSON.parse(raw) : [];
+  return new Set(Array.isArray(arr) ? arr.map(String) : []);
+ } catch (_) {
+  return new Set();
+ }
+}
+
+function saveReadAdminNotifIds() {
+ try {
+  localStorage.setItem(READ_ADMIN_NOTIFS_KEY, JSON.stringify([...readAdminNotifIds].slice(-300)));
+ } catch (_) {}
+}
+
+let readAdminNotifIds = loadReadAdminNotifIds();
 
 function loadSavedSession() {
  try {
@@ -602,6 +699,325 @@ function clearSessionCache() {
 const initialSaved = loadSavedSession();
 let authUid = initialSaved?.uid || "";
 let currentUser = initialSaved?.user || null;
+
+let adminSubRates = {
+ basicPrice: 199,
+ proPrice: 399,
+ durationDays: 30,
+ requireSubscription: true
+};
+
+let adminUserPanelControls = {
+ allowAllStatusPosting: true,
+ statusBannerNotice: "",
+ statusEnabled: true
+};
+
+function getUserSubscriptionStatus() {
+ if (!currentUser) {
+  return { active: false, plan: "None", daysLeft: 0, expiresAtStr: "सक्रिय नहीं" };
+ }
+ const expiresTs = Number(currentUser.subscriptionExpiresAt || 0);
+ const planName = String(currentUser.subscriptionPlan || "Free");
+ const explicitActive = Boolean(currentUser.subscriptionActive);
+ const now = Date.now();
+ if (expiresTs > now && (explicitActive || planName !== "Free")) {
+  const daysLeft = Math.max(1, Math.ceil((expiresTs - now) / (24 * 60 * 60 * 1000)));
+  return {
+   active: true,
+   plan: planName,
+   daysLeft,
+   expiresAtStr: new Date(expiresTs).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+  };
+ }
+ return { active: false, plan: "Expired / Inactive", daysLeft: 0, expiresAtStr: "1 माह प्लान आवश्यक" };
+}
+
+function canPerformPaidWorkAction() {
+ if (!adminSubRates.requireSubscription) return true;
+ return getUserSubscriptionStatus().active;
+}
+
+/* ================== LIVE CAMERA VERIFICATION FOR LABOUR / KARIGAR AT SITE ================== */
+let verifyCamStreamRef = null;
+let isVerifyCameraOn = false;
+let capturedVerifyPhotoDataUrl = "";
+let verificationLogsList = [];
+
+function stopVerifyCameraStream() {
+ if (verifyCamStreamRef) {
+  try {
+   verifyCamStreamRef.getTracks().forEach(t => {
+    try { t.stop(); } catch (_) {}
+   });
+  } catch (_) {}
+  verifyCamStreamRef = null;
+ }
+ isVerifyCameraOn = false;
+}
+
+function attachVerifyCameraPreviewElement() {
+ const vid = document.getElementById("labourVerifyLiveVideo");
+ if (vid && verifyCamStreamRef) {
+  vid.srcObject = verifyCamStreamRef;
+  vid.play().catch(() => {});
+ }
+}
+
+async function openLabourVerificationCamera() {
+ if (isVerifyCameraOn) {
+  capturePhotoFromVerificationCamera();
+  return;
+ }
+ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  return toast("इस फ़ोन या ब्राउज़र में कैमरा API उपलब्ध नहीं है");
+ }
+ stopVerifyCameraStream();
+ try {
+  let st = null;
+  try {
+   st = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 480 } },
+    audio: false
+   });
+  } catch (_) {
+   st = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+  }
+  verifyCamStreamRef = st;
+  isVerifyCameraOn = true;
+  toast("📷 कैमरा चालू हो गया — लेबर/कारीगर की फ़ोटो कैप्चर करें");
+  renderUserPanel(true);
+  attachVerifyCameraPreviewElement();
+ } catch (err) {
+  isVerifyCameraOn = false;
+  toast("कैमरा अनुमति दें: " + (err?.message || "कैमरा शुरू नहीं हो सका"));
+  renderUserPanel(true);
+ }
+}
+
+function capturePhotoFromVerificationCamera() {
+ const vid = document.getElementById("labourVerifyLiveVideo");
+ if (!vid || !verifyCamStreamRef) {
+  return toast("पहले 📷 कैमरा ऑन करें");
+ }
+ try {
+  const canvas = document.createElement("canvas");
+  canvas.width = vid.videoWidth || 640;
+  canvas.height = vid.videoHeight || 480;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+  capturedVerifyPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+  stopVerifyCameraStream();
+  toast("📸 फ़ोटो कैप्चर हो गई — अब 'मालिक को वेरिफ़िकेशन भेजें' दबाएं");
+  renderUserPanel(true);
+ } catch (_) {
+  toast("फ़ोटो कैप्चर करने में समस्या आई");
+ }
+}
+
+async function submitLabourCameraVerificationToOwner() {
+ if (!isSafeMediaSrc(capturedVerifyPhotoDataUrl)) {
+  return toast("पहले कैमरा ऑन करके लेबर/कारीगर की फ़ोटो कैप्चर करें");
+ }
+ const actor = ensureEffectiveActor();
+ const activeOrd = getActiveOrder();
+ const other = activeOrd ? getOtherParty(activeOrd) : null;
+ const workerRoleLabel = isKarigar() ? "कारीगर (Karigar)" : (isOwner() ? "मालिक (Owner)" : "लेबर (Labour)");
+ const locText = liveGpsLocationText || currentUser?.location || currentUser?.city || "काम की जगह";
+ const workerIdCode = actor.user.fullUserId || ("KS-" + String(actor.uid).slice(0, 8).toUpperCase());
+
+ const record = {
+  id: "ver_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+  workerId: actor.uid,
+  workerCode: workerIdCode,
+  workerName: actor.user.name || "वर्कर",
+  workerPhone: actor.user.phone || "",
+  workerRole: workerRoleLabel,
+  workerCategory: actor.user.workCategory || WORK_CATEGORIES[0],
+  orderId: activeOrd ? String(activeOrd.id || activeOrd._key) : "",
+  orderTitle: activeOrd?.title || "साइट वेरिफ़िकेशन",
+  ownerId: activeOrd ? String(activeOrd.ownerId || "") : "",
+  ownerName: activeOrd?.ownerName || other?.name || "मालिक (Owner)",
+  location: locText,
+  photoUrl: capturedVerifyPhotoDataUrl,
+  verifiedByCompanySystem: true,
+  ownerStatus: "Pending Owner Check",
+  time: nowStr(),
+  ts: Date.now()
+ };
+
+ verificationLogsList.push(record);
+
+ if (database) {
+  await database.ref("kaamset/site_verifications/" + record.id).set(record).catch(() => {});
+  if (record.orderId) {
+   const mid = database.ref("kaamset/chats").push().key;
+   if (mid) {
+    seenChatIds.add(String(mid));
+    await database.ref("kaamset/chats/" + mid).set({
+     id: mid,
+     orderId: record.orderId,
+     orderTitle: record.orderTitle,
+     senderId: actor.uid,
+     senderName: `${record.workerName} [${workerRoleLabel}]`,
+     receiverId: record.ownerId,
+     receiverName: record.ownerName,
+     text: `📷 लाइव कैमरा वेरिफ़िकेशन: ${record.workerName} (${workerIdCode} • ${workerRoleLabel}) काम की जगह (${locText}) पर मौजूद है।`,
+     photoUrl: record.photoUrl,
+     time: nowStr(),
+     ts: Date.now()
+    }).catch(() => {});
+   }
+  }
+ }
+
+ reportActivityToAdmin(`कैमरा वेरिफ़िकेशन भेजा (${record.workerName} • ${workerRoleLabel})`);
+ capturedVerifyPhotoDataUrl = "";
+ toast("✅ कैमरा फ़ोटो व वेरिफ़िकेशन मालिक व Admin को भेज दी गई!");
+ renderUserPanel(true);
+}
+
+async function ownerConfirmOrRejectVerification(verId, decision = "Verified") {
+ const idx = verificationLogsList.findIndex(v => String(v.id) === String(verId));
+ if (idx >= 0) {
+  verificationLogsList[idx].ownerStatus = decision;
+  verificationLogsList[idx].verifiedAt = nowStr();
+ }
+ if (database && verId) {
+  await database.ref("kaamset/site_verifications/" + verId).update({
+   ownerStatus: decision,
+   verifiedAt: nowStr()
+  }).catch(() => {});
+ }
+ toast(decision === "Verified" ? "✅ मालिक ने वेरिफ़िकेशन पक्का कर दिया!" : "⚠️ वेरिफ़िकेशन फ़्लैग कर दिया गया");
+ renderUserPanel(true);
+}
+
+function renderCameraVerificationCard() {
+ const actor = ensureEffectiveActor();
+ const activeOrd = getActiveOrder();
+ const workerIdCode = actor.user.fullUserId || ("KS-" + String(actor.uid).slice(0, 8).toUpperCase());
+ const myOrRelevantVerifications = verificationLogsList
+  .filter(v => {
+   const myUid = String(actor.uid || "");
+   return String(v.workerId) === myUid || (myUid && String(v.ownerId) === myUid) || !v.ownerId;
+  })
+  .slice()
+  .reverse();
+
+ return `
+  <div class="card">
+   <div class="row">
+    <h2>📷 लाइव कैमरा वेरिफ़िकेशन (लेबर / कारीगर)</h2>
+    <span class="tag info">${isOwner() ? "मालिक जांच पैनल" : "साइट उपस्थिति फ़ोटो"}</span>
+   </div>
+   <p class="muted">काम की जगह पर कैमरा ऑन करके लाइव फ़ोटो लें — इससे मालिक को तुरंत पता चलता है कि कंपनी/KAAM SET की ओर से सही लेबर या कारीगर आया है या नहीं।</p>
+
+   <div class="camera-verify-box">
+    <div class="row">
+     <b>वर्कर: ${esc(actor.user.name || "यूज़र")} (${esc(workerIdCode)})</b>
+     <span class="mono">${esc(isKarigar() ? "कारीगर" : (isOwner() ? "मालिक" : "लेबर"))}</span>
+    </div>
+    ${activeOrd ? `<div class="muted" style="margin-top:4px">सक्रिय काम: <b>${esc(activeOrd.title || "Order")}</b> • मालिक: ${esc(activeOrd.ownerName || "Owner")}</div>` : ""}
+
+    <div class="row" style="margin-top:8px">
+     ${!isVerifyCameraOn
+       ? `<button type="button" id="btnOpenVerifyCamera" class="btn small blue" style="flex:1">📷 कैमरा ऑन करें</button>`
+       : `<button type="button" id="btnSnapVerifyPhoto" class="btn small accent" style="flex:1">📸 फ़ोटो कैप्चर करें</button>
+          <button type="button" id="btnStopVerifyCamera" class="btn small secondary">✕ कैमरा बंद</button>`}
+    </div>
+
+    ${isVerifyCameraOn ? `<video id="labourVerifyLiveVideo" class="camera-live-video" autoplay playsinline muted></video>` : ""}
+
+    ${isSafeMediaSrc(capturedVerifyPhotoDataUrl) ? `
+     <img src="${esc(capturedVerifyPhotoDataUrl)}" class="camera-snap-img" alt="Captured Verification Photo">
+     <div class="row" style="margin-top:8px">
+      <button type="button" id="btnSubmitCameraVerification" class="btn small" style="flex:1">✅ मालिक को वेरिफ़िकेशन भेजें</button>
+      <button type="button" id="btnRetakeCameraPhoto" class="btn small secondary">🔄 दोबारा लें</button>
+     </div>` : ""}
+   </div>
+
+   ${myOrRelevantVerifications.length ? `
+    <div style="margin-top:10px">
+     <b>हाल की कैमरा वेरिफ़िकेशन रिपोर्ट (${myOrRelevantVerifications.length}):</b>
+     ${myOrRelevantVerifications.slice(0, 4).map(v => `
+      <div class="box">
+       <div class="row">
+        <b>${esc(v.workerName || "वर्कर")} (${esc(v.workerRole || "लेबर")})</b>
+        <span class="tag ${v.ownerStatus === "Verified" ? "" : "warn"}">${esc(v.ownerStatus || "Pending")}</span>
+       </div>
+       <div class="muted">ID: ${esc(v.workerCode || "-")} • 📍 ${esc(v.location || "-")} • ${esc(v.time || "")}</div>
+       ${isSafeMediaSrc(v.photoUrl) ? `<img src="${esc(v.photoUrl)}" class="camera-snap-img" alt="Verified Worker">` : ""}
+       ${isOwner() ? `
+        <div class="row" style="margin-top:8px">
+         <button type="button" class="btn small" data-confirmver="${esc(v.id)}" data-verdec="Verified">✅ कंपनी वर्कर पक्का है</button>
+         <button type="button" class="btn small danger" data-confirmver="${esc(v.id)}" data-verdec="Flagged">⚠️ जांच करें</button>
+        </div>` : ""}
+      </div>`).join("")}
+    </div>` : ""}
+  </div>`;
+}
+
+/* ================== REFER LINK & SHARE SYSTEM ================== */
+function getCurrentUserReferralCode() {
+ const actor = ensureEffectiveActor();
+ const rawCode = actor.user.fullUserId || actor.uid || "KAAMSET";
+ return String(rawCode).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 14).toUpperCase() || "KAAMSET";
+}
+
+function getCurrentUserReferralLink() {
+ const code = getCurrentUserReferralCode();
+ try {
+  const url = new URL(window.location.href);
+  url.searchParams.set("ref", code);
+  return url.toString();
+ } catch (_) {
+  const base = String(window.location.href || "https://kaamset.app").split("?")[0];
+  return `${base}?ref=${encodeURIComponent(code)}`;
+ }
+}
+
+async function shareReferralLinkToOthers() {
+ const code = getCurrentUserReferralCode();
+ const link = getCurrentUserReferralLink();
+ const shareText = `🤝 KAAM SET ऐप जॉइन करें! मालिक, लेबर व कारीगर काम बुकिंग ऐप।\nमेरा रेफ़रल कोड: ${code}\nलिंक: ${link}`;
+
+ reportActivityToAdmin(`रेफ़रल लिंक शेयर किया (${code})`);
+
+ if (navigator && typeof navigator.share === "function") {
+  try {
+   await navigator.share({
+    title: "KAAM SET Referral Link",
+    text: shareText,
+    url: link
+   });
+   toast("✅ रेफ़रल लिंक शेयर हो गया!");
+   return;
+  } catch (_) {}
+ }
+ copyTextToClipboard(link, "रेफ़रल लिंक");
+}
+
+function renderReferralLinkCard() {
+ const code = getCurrentUserReferralCode();
+ const link = getCurrentUserReferralLink();
+ const waUrl = `https://wa.me/?text=${encodeURIComponent(`🤝 KAAM SET ऐप पर काम व लेबर/कारीगर बुकिंग करें!\nरेफ़रल कोड: ${code}\nलिंक: ${link}`)}`;
+
+ return `
+  <div class="card">
+   <div class="row">
+    <h2>🔗 रेफ़र करें व लिंक शेयर करें</h2>
+    <span class="tag">Code: ${esc(code)}</span>
+   </div>
+   <p class="muted">आपका अपना रेफ़रल लिंक बन गया है — इसे कॉपी करें या WhatsApp / दूसरों तक भेजें।</p>
+   <div class="refer-link-box">${esc(link)}</div>
+   <div class="row" style="margin-top:10px">
+    <button type="button" id="btnCopyReferralLink" class="btn small blue" style="flex:1">📋 लिंक कॉपी करें</button>
+    <button type="button" id="btnNativeShareReferral" class="btn small" style="flex:1">📤 दूसरों को भेजें</button>
+    <a href="${esc(waUrl)}" target="_blank" rel="noopener" class="btn small accent">💬 WhatsApp</a>
+   </div>
+  </div>`;
+}
 
 /* ================== REAL MICROPHONE RECORDING (ONLY ON MOBILE DATA) ================== */
 let mediaRecorderRef = null;
@@ -942,8 +1358,7 @@ async function finalizeSavedMobileVoiceClip(contextKey, audioBlob, spokenLine = 
   });
  }
 
- reportActivityToAdmin(`वॉइस रिकॉर्डिंग (${durationSec}s) सेव/भेजी (${contextKey})`);
- toast(`✅ रिकॉर्डिंग (${durationSec}s) आपके फ़ोन डेटा में सेव हो गई!`);
+ toast(`✅ रिकॉर्डिंग (${durationSec}s) केवल आपके मोबाइल डेटा में सेव हो गई!`);
  renderUserPanel(true);
 }
 
@@ -963,6 +1378,28 @@ async function playVoiceClipFromMobileData(clipId) {
  audioEl.play().catch(() => toast("ऑडियो प्ले करने के लिए प्लेयर बटन दबाएं"));
 }
 
+async function deleteSentChatMessage(msgId, isOrderMsg = true) {
+ if (!msgId) return;
+ if (isOrderMsg) {
+  chatsList = chatsList.filter(m => String(m.id) !== String(msgId));
+  localVoiceClips = localVoiceClips.filter(c => String(c.id) !== String(msgId));
+  saveLocalVoiceMetadata();
+  if (database && !String(msgId).startsWith("voice_mob_") && !String(msgId).startsWith("local_")) {
+   await database.ref("kaamset/chats/" + msgId).remove().catch(() => {});
+  }
+ } else {
+  adminChatMessages = adminChatMessages.filter(m => String(m.id) !== String(msgId));
+  localVoiceClips = localVoiceClips.filter(c => String(c.id) !== String(msgId));
+  saveLocalVoiceMetadata();
+  const rawKey = String(msgId).replace(/^rep_/, "");
+  if (database && !String(msgId).startsWith("voice_mob_") && !String(msgId).startsWith("local_")) {
+   await database.ref("kaamset/admin_replies/" + rawKey).remove().catch(() => {});
+  }
+ }
+ toast("🗑️ मैसेज डिलीट कर दिया गया");
+ renderUserPanel(true);
+}
+
 function getOtherLabourPeers() {
  const myId = String(authUid || currentUser?.uid || "");
  return allUsersDirectory.filter(u => {
@@ -979,7 +1416,7 @@ function renderVoiceRecorderWidget(contextKey, headingLabel) {
   <div class="mic-recorder-box ${isThisRecording ? "recording" : ""}">
    <div class="row">
     <span style="font-weight:900;font-size:12.5px">${esc(headingLabel || "🎙️ माइक रिकॉर्डिंग")}</span>
-    <span class="tag ${isThisRecording ? "danger" : "info"}">${isThisRecording ? "● रिकॉर्ड हो रहा है..." : "📱 फ़ोन डेटा में सेव"}</span>
+    <span class="tag ${isThisRecording ? "danger" : "info"}">${isThisRecording ? "● रिकॉर्ड हो रहा है..." : "📱 केवल फ़ोन डेटा में सेव"}</span>
    </div>
    <div class="row" style="margin-top:8px">
     ${!isThisRecording
@@ -995,24 +1432,16 @@ let unreadNotifIds = new Set();
 let adminChatBoxOpen = false;
 let adminReplyDraftText = "";
 let unreadChatCount = 0;
+let urgentScreenAlertObj = null;
+let seenOrderEventKeys = new Set();
+let zoomedStatusItem = null;
+let isStatusImageZoomedIn = false;
 
 let walletBalance = Number(currentUser?.walletBalance ?? 0);
 let walletTransactions = Array.isArray(currentUser?.walletTxns) ? currentUser.walletTxns : [];
 let activeSubscriptionPlan = currentUser?.subscriptionPlan || "Free";
-let selectedSubForPay = { name: "Basic", price: 199, roleLabel: "सभी के लिए" };
+let selectedSubForPay = { name: "Basic", price: 199, roleLabel: "1 माह (30 दिन) प्लान" };
 let largeScannerOpen = false;
-
-/* Saved Jobs & Live Shift Check-In */
-let savedJobIds = Array.isArray(currentUser?.savedJobIds) ? currentUser.savedJobIds.map(String) : [];
-let shiftState = currentUser?.shiftState || { active: false, startedAtMs: 0, startLabel: "", totalMinutes: 0 };
-let shiftTickerInterval = null;
-
-/* QR Code & Owner QR Scanner State */
-let verifiedWorkerScanResult = null;
-let qrCameraActive = false;
-let qrCameraStream = null;
-let qrScanLoopTimer = null;
-let manualQrVerifyInput = "";
 
 let workSearchQuery = "";
 let workCategoryFilter = "All";
@@ -1037,6 +1466,7 @@ let pendingDpDataUrl = "";
 let pendingDpFile = null;
 let pendingJobPhotoDataUrl = "";
 let pendingStatusPhotoDataUrl = "";
+let statusPosterRoleDraft = "";
 let toastTimer = null;
 let listenersAttached = false;
 let initialJobsSnapshotLoaded = false;
@@ -1048,10 +1478,8 @@ let ringStartedAtMs = 0;
 let ringPulseTimer = null;
 let ringAutoStopTimer = null;
 let audioCtxRef = null;
-let liveGpsLocationText = currentUser?.location || "";
-let userCoords = (Number.isFinite(Number(currentUser?.lat)) && Number.isFinite(Number(currentUser?.lng)))
- ? { lat: Number(currentUser.lat), lng: Number(currentUser.lng) }
- : null;
+let liveGpsLocationText = "";
+let userCoords = null;
 
 /* WebRTC Audio / Video Call State */
 let peerConnection = null;
@@ -1095,8 +1523,7 @@ let formDrafts = {
  utrCode: "",
  statusText: "",
  compTitle: "",
- compMsg: "",
- emergencyNote: ""
+ compMsg: ""
 };
 
 let pincodeLookupCache = {};
@@ -1116,7 +1543,7 @@ function ensureEffectiveActor() {
    uid: authUid,
    id: authUid,
    fullUserId: "KS-" + String(authUid).slice(0, 8).toUpperCase(),
-   name: "यूज़र",
+   name: isOwner() ? "मालिक (Owner)" : "यूज़र",
    phone: "",
    subType: "labour",
    role: "labour",
@@ -1129,227 +1556,14 @@ function ensureEffectiveActor() {
  return { uid: authUid, user: currentUser };
 }
 
-/* ================== QR PAYLOAD BUILDER & VERIFIER ================== */
-function buildWorkerQrPayload(u) {
- const memberId = u?.fullUserId || (authUid ? "KS-" + String(authUid).slice(0, 8).toUpperCase() : "KS-NEW");
- const roleText = isOwner() ? "मालिक (Owner)" : (isKarigar() ? "कारीगर (Karigar)" : "लेबर (Labour)");
- const assignedOrders = jobsList
-  .filter(j => {
-   const arr = Array.isArray(j.assignedWorkers) ? j.assignedWorkers : [];
-   return arr.some(w => String(w.id || "") === String(u?.uid || authUid)) || String(j.acceptedById || "") === String(u?.uid || authUid);
-  })
-  .map(j => j.title || "KAAM SET Order");
-
- return JSON.stringify({
-  app: "KAAM_SET_VERIFY_V1",
-  verifiedBy: "KAAM SET (काम सेट)",
-  userId: String(u?.uid || authUid || ""),
-  memberId,
-  name: String(u?.name || "यूज़र"),
-  phone: String(u?.phone || ""),
-  role: roleText,
-  category: String(u?.workCategory || WORK_CATEGORIES[0]),
-  companyOrWork: assignedOrders.length ? assignedOrders.join(", ") : "KAAM SET Verified Worker",
-  location: String(liveGpsLocationText || u?.location || u?.city || "")
- });
+function getCurrentUserRoleBadgeLabel() {
+ if (statusPosterRoleDraft) return statusPosterRoleDraft;
+ if (!currentUser) return "सभी (मालिक / लेबर / कारीगर)";
+ if (isOwner()) return "मालिक (Owner / माली)";
+ if (isKarigar()) return "कारीगर (Karigar)";
+ return "लेबर (Labour)";
 }
 
-function drawQrCodeOnCanvas(canvasEl, payloadText) {
- if (!canvasEl) return;
- const ctx = canvasEl.getContext("2d");
- if (!ctx) return;
- const size = canvasEl.width || 180;
- ctx.fillStyle = "#ffffff";
- ctx.fillRect(0, 0, size, size);
-
- /* Build deterministic matrix from payloadText */
- const N = 25;
- const cell = Math.floor((size - 24) / N);
- const offset = Math.floor((size - cell * N) / 2);
- const matrix = Array.from({ length: N }, () => Array(N).fill(false));
-
- const drawFinder = (r0, c0) => {
-  for (let r = 0; r < 7; r++) {
-   for (let c = 0; c < 7; c++) {
-    const border = r === 0 || r === 6 || c === 0 || c === 6;
-    const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-    if (r0 + r < N && c0 + c < N) {
-     matrix[r0 + r][c0 + c] = border || inner;
-    }
-   }
-  }
- };
- drawFinder(0, 0);
- drawFinder(0, N - 7);
- drawFinder(N - 7, 0);
-
- let hash = 2166136261;
- for (let i = 0; i < payloadText.length; i++) {
-  hash ^= payloadText.charCodeAt(i);
-  hash = Math.imul(hash, 16777619);
- }
- for (let r = 0; r < N; r++) {
-  for (let c = 0; c < N; c++) {
-   const inFinder = (r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8);
-   if (inFinder) continue;
-   hash ^= (r * 31 + c * 17 + payloadText.charCodeAt((r * N + c) % payloadText.length));
-   hash = Math.imul(hash, 16777619);
-   matrix[r][c] = ((hash >>> 0) % 2) === 1;
-  }
- }
-
- ctx.fillStyle = "#064e3b";
- for (let r = 0; r < N; r++) {
-  for (let c = 0; c < N; c++) {
-   if (matrix[r][c]) {
-    ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-   }
-  }
- }
-}
-
-function hydrateAllQrCanvases() {
- document.querySelectorAll("canvas[data-qrpayload]").forEach(cv => {
-  drawQrCodeOnCanvas(cv, cv.dataset.qrpayload || "");
- });
-}
-
-function parseAndVerifyScannedWorkerCode(rawCodeText) {
- const raw = String(rawCodeText || "").trim();
- if (!raw) return toast("कृपया QR कोड स्कैन करें या ID/मोबाइल दर्ज करें");
-
- let parsed = null;
- try {
-  const obj = JSON.parse(raw);
-  if (obj && (obj.app === "KAAM_SET_VERIFY_V1" || obj.name || obj.userId || obj.memberId)) {
-   parsed = obj;
-  }
- } catch (_) {}
-
- const searchKey = raw.toLowerCase();
- const matchedUser = allUsersDirectory.find(u => {
-  const uid = String(u.uid || u.id || "").toLowerCase();
-  const mid = String(u.fullUserId || ("KS-" + uid.slice(0, 8))).toLowerCase();
-  const ph = String(u.phone || "").replace(/\D/g, "");
-  const nm = String(u.name || "").toLowerCase();
-  return (
-   (parsed?.userId && uid === String(parsed.userId).toLowerCase()) ||
-   (parsed?.memberId && mid === String(parsed.memberId).toLowerCase()) ||
-   (parsed?.phone && ph && ph === String(parsed.phone).replace(/\D/g, "")) ||
-   uid === searchKey ||
-   mid === searchKey ||
-   (ph && raw.replace(/\D/g, "") === ph) ||
-   (nm && nm.includes(searchKey))
-  );
- });
-
- const activeJobForWorker = jobsList.find(j => {
-  const arr = Array.isArray(j.assignedWorkers) ? j.assignedWorkers : [];
-  const wid = matchedUser?.uid || parsed?.userId || "";
-  return wid && (arr.some(w => String(w.id || "") === String(wid)) || String(j.acceptedById || "") === String(wid));
- });
-
- if (matchedUser || parsed) {
-  const name = matchedUser?.name || parsed?.name || "Verified Worker";
-  const phone = matchedUser?.phone || parsed?.phone || "उपलब्ध नहीं";
-  const sub = String(matchedUser?.subType || matchedUser?.role || parsed?.role || "labour").toLowerCase();
-  const roleLabel = sub.includes("owner") || sub.includes("मालिक") ? "मालिक (Owner)" : (sub.includes("karigar") || sub.includes("कारीगर") ? "कारीगर (Karigar)" : "लेबर (Labour)");
-  const category = matchedUser?.workCategory || parsed?.category || WORK_CATEGORIES[0];
-  const companyName = activeJobForWorker?.companyName || activeJobForWorker?.title || parsed?.companyOrWork || "KAAM SET Official Dispatch";
-  const memberId = matchedUser?.fullUserId || parsed?.memberId || ("KS-" + String(matchedUser?.uid || parsed?.userId || "VERIFIED").slice(0, 8).toUpperCase());
-
-  verifiedWorkerScanResult = {
-   verified: true,
-   name,
-   phone,
-   roleLabel,
-   category,
-   companyName,
-   memberId,
-   fromKaamSet: true,
-   checkedAt: nowStr()
-  };
-  reportActivityToAdmin(`मालिक ने QR वेरीफ़ाई किया: ${name} (${phone}) • ${companyName}`);
-  toast(`✅ वेरीफ़ाइड: ${name} — काम KAAM SET की ओर से सत्यापित है!`);
- } else {
-  verifiedWorkerScanResult = {
-   verified: false,
-   name: raw,
-   phone: "-",
-   roleLabel: "असत्यापित / Unverified",
-   category: "-",
-   companyName: "KAAM SET रिकॉर्ड में नहीं मिला",
-   memberId: raw,
-   fromKaamSet: false,
-   checkedAt: nowStr()
-  };
-  toast("⚠️ यह कोड KAAM SET डेटाबेस में नहीं मिला — सावधानी बरतें!");
- }
- renderUserPanel(true);
-}
-
-async function stopQrCameraScanner() {
- clearInterval(qrScanLoopTimer);
- qrScanLoopTimer = null;
- qrCameraActive = false;
- if (qrCameraStream) {
-  qrCameraStream.getTracks().forEach(t => {
-   try { t.stop(); } catch (_) {}
-  });
-  qrCameraStream = null;
- }
- renderUserPanel(true);
-}
-
-async function startQrCameraScanner() {
- if (qrCameraActive) {
-  await stopQrCameraScanner();
-  return;
- }
- if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-  return toast("इस फ़ोन में कैमरा उपलब्ध नहीं है — नीचे ID/मोबाइल नंबर डालकर वेरीफ़ाई करें");
- }
- try {
-  const st = await navigator.mediaDevices.getUserMedia({
-   video: { facingMode: { ideal: "environment" } },
-   audio: false
-  });
-  qrCameraStream = st;
-  qrCameraActive = true;
-  renderUserPanel(true);
-
-  const vidEl = document.getElementById("qrScannerVideoEl");
-  if (vidEl) {
-   vidEl.srcObject = st;
-   vidEl.play().catch(() => {});
-  }
-
-  let detector = null;
-  if (typeof window.BarcodeDetector === "function") {
-   try { detector = new window.BarcodeDetector({ formats: ["qr_code"] }); } catch (_) {}
-  }
-
-  qrScanLoopTimer = setInterval(async () => {
-   const v = document.getElementById("qrScannerVideoEl");
-   if (!v || v.readyState < 2) return;
-   if (detector) {
-    try {
-     const codes = await detector.detect(v);
-     if (codes && codes.length > 0 && codes[0].rawValue) {
-      await stopQrCameraScanner();
-      parseAndVerifyScannedWorkerCode(codes[0].rawValue);
-     }
-    } catch (_) {}
-   }
-  }, 500);
- } catch (err) {
-  qrCameraActive = false;
-  toast("कैमरा अनुमति दें या नीचे ID/मोबाइल नंबर डालकर वेरीफ़ाई करें");
-  renderUserPanel(true);
- }
-}
-
-/* ================== STRICT TARGETED ADMIN MESSAGE CHECK ================== */
 function isTargetedToCurrentUser(v) {
  if (!v || typeof v !== "object") return false;
  if (!hasRealLoggedInUser()) return false;
@@ -1358,23 +1572,31 @@ function isTargetedToCurrentUser(v) {
  const targetFullId = String(v.targetFullUserId || v.fullUserId || "").trim().toUpperCase();
  const targetPhone = String(v.targetPhone || v.phone || "").replace(/\D/g, "");
  const targetEmail = String(v.targetEmail || v.email || "").trim().toLowerCase();
+ const targetCategory = String(v.targetCategory || v.workCategory || "").trim();
  const targetRole = String(v.targetRole || v.role || "").trim().toLowerCase();
 
  const myUid = String(authUid || currentUser?.uid || "").trim();
  const myFullId = String(currentUser?.fullUserId || ("KS-" + myUid.slice(0, 8))).trim().toUpperCase();
  const myPhone = String(currentUser?.phone || "").replace(/\D/g, "");
  const myEmail = String(currentUser?.email || "").trim().toLowerCase();
+ const myCat = String(currentUser?.workCategory || "").trim();
 
- const hasSpecificRecipient = Boolean(targetId || targetFullId || targetPhone || targetEmail);
+ const hasSpecificRecipient = Boolean(targetId || targetFullId || targetPhone || targetEmail || targetCategory);
 
- if (hasSpecificRecipient) {
+ if (!hasSpecificRecipient && (!targetRole || targetRole === "all" || targetRole === "everyone")) {
+  return false;
+ }
+
+ if (targetId || targetFullId || targetPhone || targetEmail) {
   const idMatch = targetId && (myUid === targetId || myFullId === targetId.toUpperCase());
   const fullIdMatch = targetFullId && myFullId === targetFullId;
   const phoneMatch = targetPhone && myPhone && myPhone === targetPhone;
   const emailMatch = targetEmail && myEmail && myEmail === targetEmail;
   if (!(idMatch || fullIdMatch || phoneMatch || emailMatch)) return false;
- } else {
-  if (!targetRole || targetRole === "all" || targetRole === "everyone") return false;
+ }
+
+ if (targetCategory && myCat && targetCategory !== myCat) {
+  return false;
  }
 
  if (targetRole && targetRole !== "all" && targetRole !== "everyone") {
@@ -1390,6 +1612,175 @@ function isTargetedToCurrentUser(v) {
  return true;
 }
 
+function isTargetedForJobAlert(job) {
+ if (!job || !hasRealLoggedInUser()) return false;
+ const myUid = String(authUid || currentUser?.uid || "");
+ if (!myUid) return false;
+ if (String(job.ownerId || "") === myUid) return false;
+ if (String(job.status || "Open") !== "Open") return false;
+ if (isOwner()) return false;
+
+ const chosenWorkerId = String(job.targetWorkerId || job.assignedTargetId || "").trim();
+ if (chosenWorkerId) {
+  return chosenWorkerId === myUid;
+ }
+
+ const jobCat = String(job.category || "").trim();
+ const myCat = String(currentUser?.workCategory || "").trim();
+ const tg = String(job.targetGroup || "labour").toLowerCase();
+
+ if (tg === "karigar" && !isKarigar()) return false;
+ if (jobCat && myCat) {
+  return jobCat === myCat;
+ }
+ return true;
+}
+
+function renderTopLiveJobAlertBar() {
+ const topBox = document.getElementById("topLiveJobAlertBox");
+ if (!topBox) return;
+
+ if (ringingJob && String(ringingJob.status || "Open") === "Open") {
+  const jid = String(ringingJob.id || ringingJob._key || "");
+  topBox.innerHTML = `
+   <div class="top-instant-alert-card">
+    <div class="row">
+     <span class="tag danger">🔔 नया काम आया • रिंग बज रही है</span>
+     <span class="mono">${esc(ringingJob.category || "काम")}</span>
+    </div>
+    <div style="font-size:15.5px;font-weight:900;margin-top:6px">
+     ${esc(ringingJob.title || "नया काम")} — ${money(ringingJob.salary)}
+    </div>
+    <div style="font-size:12px;color:#fef2f2;margin-top:3px">
+     📍 ${esc(ringingJob.address || "लोकल क्षेत्र")} • मालिक: ${esc(ringingJob.ownerName || "Owner")}
+    </div>
+    <div class="row" style="margin-top:9px">
+     <button id="btnTopAcceptRingJob" class="btn small" style="background:#16a34a;color:#fff;flex:1" type="button">✅ ऑर्डर उठाएं</button>
+     <button id="btnTopStopRingJob" class="btn small secondary" type="button">🔇 रिंग रोकें</button>
+    </div>
+   </div>`;
+  document.getElementById("btnTopAcceptRingJob").onclick = () => {
+   stopIncomingRing();
+   acceptJobById(jid);
+  };
+  document.getElementById("btnTopStopRingJob").onclick = () => stopIncomingRing("रिंग रोक दी गई");
+  return;
+ }
+
+ if (urgentScreenAlertObj) {
+  const a = urgentScreenAlertObj;
+  topBox.innerHTML = `
+   <div class="top-instant-alert-card ${a.isDanger ? "" : "info-mode"}">
+    <div class="row">
+     <span class="tag ${a.isDanger ? "danger" : ""}">⚡ लाइव सूचना • ${esc(a.at || "")}</span>
+     <button id="btnTopDismissAlert" class="btn small secondary" type="button">✕ बंद करें</button>
+    </div>
+    <div style="font-size:14.5px;font-weight:900;margin-top:5px">${esc(a.title || "नया अलर्ट")}</div>
+    <div style="font-size:12px;margin-top:3px;line-height:1.35">${esc(a.message || "")}</div>
+    <div class="row" style="margin-top:8px">
+     <button id="btnTopOpenAlertTarget" class="btn small accent" type="button">अभी देखें →</button>
+    </div>
+   </div>`;
+  document.getElementById("btnTopDismissAlert").onclick = () => {
+   urgentScreenAlertObj = null;
+   renderTopLiveJobAlertBar();
+   renderUrgentScreenAlertCard();
+  };
+  document.getElementById("btnTopOpenAlertTarget").onclick = () => {
+   if (a.orderId) activeOrderId = String(a.orderId);
+   currentTab = a.targetTab || "jobs";
+   urgentScreenAlertObj = null;
+   renderTopLiveJobAlertBar();
+   renderUrgentScreenAlertCard();
+   renderUserPanel(true);
+  };
+  return;
+ }
+
+ topBox.innerHTML = "";
+}
+
+function showUrgentScreenAlertCard(title, message, targetTab = "jobs", orderId = "", isDanger = true) {
+ urgentScreenAlertObj = {
+  title: String(title || "नया अलर्ट"),
+  message: String(message || ""),
+  targetTab,
+  orderId,
+  isDanger,
+  at: nowStr()
+ };
+ renderTopLiveJobAlertBar();
+ renderUrgentScreenAlertCard();
+}
+
+function renderUrgentScreenAlertCard() {
+ const box = document.getElementById("urgentAlertCardBox");
+ if (!box) return;
+ box.innerHTML = "";
+}
+
+async function triggerKaamSetEmergencyAlert() {
+ const actor = ensureEffectiveActor();
+ const roleLabel = isOwner() ? "मालिक (Owner)" : (isKarigar() ? "कारीगर (Karigar)" : "लेबर (Labour)");
+ const locInfo = liveGpsLocationText || currentUser?.location || currentUser?.city || "लोकेशन उपलब्ध नहीं";
+ const phoneInfo = actor.user.phone || "फ़ोन दर्ज नहीं";
+ const alertMsg = `🚨 EMERGENCY ALERT: ${actor.user.name || "User"} (${roleLabel}) • 📞 ${phoneInfo} • 📍 ${locInfo} — तुरंत कॉल करके सहायता पूछें!`;
+
+ playSwiggyZomatoBlinkitRing();
+ triggerDeviceVibration([900, 200, 900, 200, 900]);
+
+ if (database) {
+  await database.ref("kaamset/emergency_alerts").push({
+   userId: actor.uid,
+   userName: actor.user.name || "User",
+   userPhone: phoneInfo,
+   userRole: roleLabel,
+   location: locInfo,
+   lat: userCoords?.lat ?? actor.user.lat ?? null,
+   lng: userCoords?.lng ?? actor.user.lng ?? null,
+   message: alertMsg,
+   status: "ACTIVE_EMERGENCY",
+   time: nowStr(),
+   ts: Date.now()
+  }).catch(() => {});
+ }
+
+ reportActivityToAdmin(alertMsg);
+ showUrgentScreenAlertCard(
+  "🚨 KAAM SET Emergency Alert भेजा गया!",
+  `${alertMsg} — Admin व KAAM SET टीम को आपकी लाइव लोकेशन और नंबर भेज दिया गया है।`,
+  "home",
+  "",
+  true
+ );
+ triggerSystemNotification("🚨 KAAM SET Emergency Alert", alertMsg, "home", "", true);
+}
+
+function renderThreeEmergencyButtonsCard() {
+ return `
+  <div class="card" style="border:2px solid #fca5a5;background:#fffafa">
+   <div class="row">
+    <h2>🆘 आपातकालीन सहायता (3 Emergency Buttons)</h2>
+    <span class="tag danger">24×7 SOS</span>
+   </div>
+   <p class="muted">किसी भी हादसे या परेशानी में तुरंत बटन दबाएं — Police, Ambulance या KAAM SET Emergency Alert तुरंत सक्रिय होगा:</p>
+   <div class="emergency-strip">
+    <button type="button" class="emg-btn emg-police" data-emgcall="112">
+     <span style="font-size:20px">🚓</span>
+     <span>Police (112)</span>
+    </button>
+    <button type="button" class="emg-btn emg-ambulance" data-emgcall="108">
+     <span style="font-size:20px">🚑</span>
+     <span>Ambulance (108)</span>
+    </button>
+    <button type="button" id="btnKaamSetEmergencyAlert" class="emg-btn emg-kaamset">
+     <span style="font-size:20px">🚨</span>
+     <span>Emergency Alert</span>
+    </button>
+   </div>
+  </div>`;
+}
+
 function hasNativeWebNotificationApi() {
  return typeof window !== "undefined" && ("Notification" in window) && typeof window.Notification === "function";
 }
@@ -1401,9 +1792,9 @@ function getNotificationPermissionStatus() {
 
 function getNotificationStatusBadgeText() {
  const st = getNotificationPermissionStatus();
- if (st === "granted") return "नोटिफ़िकेशन: ON (लॉक/बैकग्राउंड + ऐप + सेक्शन सक्रिय)";
+ if (st === "granted") return "नोटिफ़िकेशन: ON (लॉक/बैकग्राउंड अलर्ट सक्रिय)";
  if (st === "denied") return "नोटिफ़िकेशन: फ़ोन की App Info से Allow करें";
- if (st === "webview_bridge") return "नोटिफ़िकेशन: ऐप बैनर + सेक्शन + साउंड व वाइब्रेशन ON";
+ if (st === "webview_bridge") return "नोटिफ़िकेशन: WebView अलर्ट, साउंड व वाइब्रेशन ON";
  return "नोटिफ़िकेशन: OFF — चालू करने के लिए बटन दबाएं";
 }
 
@@ -1416,7 +1807,7 @@ function triggerDeviceVibration(pattern = [500, 200, 500, 200, 500]) {
 }
 
 async function requestAndEnableNotifications(showTestPopup = true) {
- playRingToneBurst();
+ playSwiggyZomatoBlinkitRing();
  triggerDeviceVibration([300, 150, 300]);
 
  if (!hasNativeWebNotificationApi()) {
@@ -1461,18 +1852,16 @@ function triggerSystemNotification(title, body, targetTab = "home", orderIdToOpe
  const nid = "sys_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
 
  unreadNotifIds.add(nid);
- adminChatBoxOpen = true;
  updateNotificationBadges();
- renderClickTriggeredNotificationDrawer();
- triggerDeviceVibration([600, 200, 600, 200, 600]);
+ triggerDeviceVibration([700, 200, 700, 200, 700]);
  toast(`🔔 ${cleanTitle}: ${cleanBody}`);
 
  const showFn = async () => {
   const opts = {
    body: cleanBody,
-   tag: "kaamset-alert-" + targetTab,
+   tag: "kaamset-alert-" + targetTab + "-" + Date.now(),
    renotify: true,
-   vibrate: [600, 200, 600, 200, 600],
+   vibrate: [700, 200, 700, 200, 700],
    requireInteraction: Boolean(requireInteractionFlag)
   };
   try {
@@ -1507,8 +1896,8 @@ function triggerSystemNotification(title, body, targetTab = "home", orderIdToOpe
 
 document.addEventListener("visibilitychange", () => {
  if (document.hidden && ringingJob && String(ringingJob.status || "Open") === "Open") {
-  playRingToneBurst();
-  triggerDeviceVibration([700, 200, 700, 200, 700]);
+  playSwiggyZomatoBlinkitRing();
+  triggerDeviceVibration([800, 200, 800, 200, 800]);
  }
 });
 
@@ -1523,8 +1912,6 @@ function reportActivityToAdmin(actionText) {
   action: actionText,
   screen: currentTab,
   address: loc,
-  lat: userCoords?.lat ?? currentUser?.lat ?? null,
-  lng: userCoords?.lng ?? currentUser?.lng ?? null,
   time: nowStr(),
   ts: Date.now()
  }).catch(() => {});
@@ -1544,7 +1931,6 @@ function reportForgotPasswordToAdmin(emailOrPhone) {
  }).catch(() => {});
 }
 
-/* ================== AUTOMATIC LIVE LOCATION CAPTURE ================== */
 function captureLiveGpsLocation(silent = true) {
  try {
   if (!navigator.geolocation) return;
@@ -1563,157 +1949,13 @@ function captureLiveGpsLocation(silent = true) {
       database.ref("kaamset/users/" + authUid).update({ lat, lng, location: liveGpsLocationText }).catch(() => {});
      }
     }
-    if (!silent) toast("📍 लाइव लोकेशन व दूरी (km) अपडेट हो गई!");
+    if (!silent) toast("लाइव लोकेशन व दूरी (km) अपडेट हो गई!");
     renderUserPanel(true);
    },
    () => {},
-   { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+   { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
   );
  } catch (_) {}
-}
-
-function startAutomaticLocationWatch() {
- captureLiveGpsLocation(true);
- try {
-  if (navigator.geolocation && typeof navigator.geolocation.watchPosition === "function") {
-   navigator.geolocation.watchPosition(
-    pos => {
-     const lat = Number(pos.coords.latitude);
-     const lng = Number(pos.coords.longitude);
-     userCoords = { lat, lng };
-     liveGpsLocationText = `GPS: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-     if (currentUser) {
-      currentUser.lat = lat;
-      currentUser.lng = lng;
-      currentUser.location = liveGpsLocationText;
-      if (authUid) saveSessionCache(authUid, currentUser);
-     }
-     if (database && authUid && !String(authUid).startsWith("guest_")) {
-      database.ref("kaamset/users/" + authUid).update({ lat, lng, location: liveGpsLocationText }).catch(() => {});
-     }
-    },
-    () => {},
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 20000 }
-   );
-  }
- } catch (_) {}
-}
-
-/* ================== EMERGENCY & COMPLAINT SYSTEM ================== */
-async function sendEmergencyComplaintToKaamSet(customNote = "") {
- captureLiveGpsLocation(true);
- const actor = ensureEffectiveActor();
- const noteText = String(customNote || val("emergencyNoteInp") || formDrafts.emergencyNote || "आपातकालीन सहायता / काम या सुरक्षा से जुड़ी शिकायत").trim();
- const locStr = liveGpsLocationText || actor.user.location || actor.user.city || "लोकेशन उपलब्ध नहीं";
- const payload = {
-  userId: actor.uid,
-  userName: actor.user.name || "यूज़र",
-  userPhone: actor.user.phone || "",
-  userRole: isOwner() ? "मालिक (Owner)" : (isKarigar() ? "कारीगर (Karigar)" : "लेबर (Labour)"),
-  message: noteText,
-  location: locStr,
-  lat: userCoords?.lat ?? actor.user.lat ?? null,
-  lng: userCoords?.lng ?? actor.user.lng ?? null,
-  policeNumber: EMERGENCY_POLICE_NUM,
-  ambulanceNumber: EMERGENCY_AMBULANCE_NUM,
-  helplineNumber: KAAMSET_HELPLINE_NUM,
-  status: "Urgent Alert",
-  time: nowStr(),
-  ts: Date.now()
- };
-
- if (database) {
-  await database.ref("kaamset/emergency_alerts").push(payload).catch(() => {});
-  const cid = database.ref("kaamset/complaints").push().key;
-  if (cid) {
-   await database.ref("kaamset/complaints/" + cid).set({
-    id: cid,
-    userId: actor.uid,
-    userName: payload.userName,
-    title: "🚨 EMERGENCY / सुरक्षा शिकायत",
-    message: `${noteText} | लोकेशन: ${locStr}`,
-    status: "Urgent",
-    time: nowStr(),
-    ts: Date.now()
-   }).catch(() => {});
-  }
- }
- formDrafts.emergencyNote = "";
- reportActivityToAdmin(`🚨 EMERGENCY शिकायत व लोकेशन भेजी: ${noteText} (${locStr})`);
- triggerDeviceVibration([800, 200, 800, 200, 800]);
- toast("🚨 KAAM SET को आपकी शिकायत और लाइव लोकेशन भेज दी गई है!");
- renderUserPanel(true);
-}
-
-function renderEmergencyAndQrCard() {
- const actor = ensureEffectiveActor();
- const qrPayload = buildWorkerQrPayload(actor.user);
- const locText = liveGpsLocationText || actor.user.location || actor.user.city || "ऑटो लोकेशन ली जा रही है...";
-
- return `
-  <div class="safety-card">
-   <div class="row">
-    <h2 style="color:#991b1b;margin:0">🚨 सुरक्षा, इमरजेंसी व लोकेशन</h2>
-    <span class="tag danger">24x7 Safety</span>
-   </div>
-   <div class="muted" style="margin-top:4px">📍 <b>ऑटो लोकेशन:</b> ${esc(locText)}</div>
-
-   <div class="safety-grid">
-    <button type="button" class="btn small danger" data-dialphone="${EMERGENCY_POLICE_NUM}">🚓 Police (${EMERGENCY_POLICE_NUM})</button>
-    <button type="button" class="btn small accent" data-dialphone="${EMERGENCY_AMBULANCE_NUM}">🚑 Ambulance (${EMERGENCY_AMBULANCE_NUM})</button>
-    <button type="button" class="btn small blue" data-dialphone="${KAAMSET_HELPLINE_NUM}">📞 KAAM SET</button>
-   </div>
-
-   <div class="box" style="background:#fff;border-color:#fecdd3;margin-top:10px">
-    <label style="margin-top:0;color:#991b1b">तुरंत KAAM SET को शिकायत व लोकेशन भेजें</label>
-    <input id="emergencyNoteInp" value="${esc(formDrafts.emergencyNote)}" placeholder="जैसे: काम या भुगतान में समस्या / सुरक्षा मदद चाहिए">
-    <button id="btnSendEmergencyComplaint" class="btn danger full" type="button">🚨 बटन दबाएं: शिकायत + लोकेशन KAAM SET को भेजें</button>
-   </div>
-
-   <div class="qr-verify-box">
-    <div class="row">
-     <b>🪪 लेबर / कारीगर Verification QR कोड</b>
-     <span class="tag">KAAM SET Verified</span>
-    </div>
-    <p class="muted">इस QR कोड में वर्कर का नाम, मोबाइल नंबर, काम/कंपनी का विवरण और KAAM SET की ओर से काम आने का सत्यापन है।</p>
-    <div style="text-align:center">
-     <div class="qr-canvas-wrap">
-      <canvas width="176" height="176" data-qrpayload="${esc(qrPayload)}"></canvas>
-     </div>
-     <div class="mono">ID: ${esc(actor.user.fullUserId || ("KS-" + String(actor.uid).slice(0, 8).toUpperCase()))} • ${esc(actor.user.name || "यूज़र")}</div>
-    </div>
-
-    <div class="box" style="background:#fff;margin-top:12px">
-     <div class="row">
-      <b>🔍 मालिक QR स्कैनर (Malik Scanner)</b>
-      <button id="btnToggleQrCamera" class="btn small blue" type="button">${qrCameraActive ? "⏹️ कैमरा बंद करें" : "📷 QR स्कैन करें"}</button>
-     </div>
-     <p class="muted">मालिक QR स्कैन करें या नीचे वर्कर की ID / मोबाइल नंबर डालकर तुरंत वेरीफ़ाई करें:</p>
-     ${qrCameraActive ? `
-      <div class="scanner-video-wrap">
-       <video id="qrScannerVideoEl" autoplay playsinline muted></video>
-      </div>` : ""}
-     <div class="row" style="margin-top:8px">
-      <input id="manualQrVerifyInp" value="${esc(manualQrVerifyInput)}" placeholder="वर्कर ID या मोबाइल नंबर डालें..." style="flex:1;margin:0">
-      <button id="btnRunManualQrVerify" class="btn small" type="button">✓ Verify</button>
-     </div>
-
-     ${verifiedWorkerScanResult ? `
-      <div class="verified-worker-result">
-       <div class="row">
-        <b>${verifiedWorkerScanResult.verified ? "✅ KAAM SET Verified" : "⚠️ Unverified"}</b>
-        <span class="mono">${esc(verifiedWorkerScanResult.checkedAt)}</span>
-       </div>
-       <div style="margin-top:6px;font-size:13px;line-height:1.5">
-        <div><b>नाम:</b> ${esc(verifiedWorkerScanResult.name)}</div>
-        <div><b>मोबाइल नंबर:</b> ${esc(verifiedWorkerScanResult.phone)}</div>
-        <div><b>श्रेणी:</b> ${esc(verifiedWorkerScanResult.roleLabel)} (${esc(verifiedWorkerScanResult.category)})</div>
-        <div><b>काम / कंपनी विवरण:</b> ${esc(verifiedWorkerScanResult.companyName)}</div>
-       </div>
-      </div>` : ""}
-    </div>
-   </div>
-  </div>`;
 }
 
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
@@ -1743,131 +1985,22 @@ function formatDistanceLabel(kmVal, samePinOrArea = false) {
 function dialPhoneNumberDirect(phoneRaw, label = "कॉल") {
  const digits = String(phoneRaw || "").replace(/[^\d+]/g, "");
  if (!digits || digits.replace(/\D/g, "").length < 3) {
-  return toast("कॉल करने के लिए वैध नंबर उपलब्ध नहीं है");
+  return toast("कॉल करने के लिए वैध फ़ोन नंबर उपलब्ध नहीं है");
  }
  reportActivityToAdmin(`${label} डायल किया: ${digits}`);
  toast(`📞 डायलर खुल रहा है: ${digits}`);
  window.location.href = `tel:${digits}`;
 }
 
-/* ================== LIVE SHIFT / ATTENDANCE TRACKER ================== */
-function formatElapsedHms(ms) {
- const totalSec = Math.max(0, Math.floor(Number(ms || 0) / 1000));
- const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
- const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
- const secs = String(totalSec % 60).padStart(2, "0");
- return `${hrs}:${mins}:${secs}`;
-}
-
-async function syncShiftStateToUser() {
- if (currentUser) {
-  currentUser.shiftState = shiftState;
-  if (authUid) saveSessionCache(authUid, currentUser);
- }
- if (authUid && database && !String(authUid).startsWith("guest_")) {
-  await database.ref("kaamset/users/" + authUid).update({ shiftState }).catch(() => {});
- }
-}
-
-function ensureShiftTicker() {
- if (shiftTickerInterval) return;
- shiftTickerInterval = setInterval(() => {
-  if (!shiftState || !shiftState.active) return;
-  const el = document.getElementById("liveShiftClockSpan");
-  if (el) {
-   el.textContent = formatElapsedHms(Date.now() - Number(shiftState.startedAtMs || Date.now()));
-  }
- }, 1000);
-}
-
-async function toggleWorkShiftCheckInOut() {
- ensureEffectiveActor();
- captureLiveGpsLocation(true);
- if (!shiftState.active) {
-  const startedAtMs = Date.now();
-  shiftState = {
-   active: true,
-   startedAtMs,
-   startLabel: nowStr(),
-   totalMinutes: Number(shiftState.totalMinutes || 0)
-  };
-  await syncShiftStateToUser();
-  ensureShiftTicker();
-  reportActivityToAdmin(`काम पर Check-In किया (${shiftState.startLabel})`);
-  toast("🟢 Check-In हो गया — काम का समय शुरू!");
-  renderUserPanel(true);
- } else {
-  const workedMs = Math.max(0, Date.now() - Number(shiftState.startedAtMs || Date.now()));
-  const addedMins = Math.max(1, Math.round(workedMs / 60000));
-  shiftState = {
-   active: false,
-   startedAtMs: 0,
-   startLabel: "",
-   totalMinutes: Number(shiftState.totalMinutes || 0) + addedMins
-  };
-  await syncShiftStateToUser();
-  reportActivityToAdmin(`काम से Check-Out किया (+${addedMins} मिनट)`);
-  toast(`🔴 Check-Out हो गया — आज के काम में ${addedMins} मिनट जुड़े!`);
-  renderUserPanel(true);
- }
-}
-
-function renderShiftTrackerCard() {
- const elapsedStr = shiftState.active
-  ? formatElapsedHms(Date.now() - Number(shiftState.startedAtMs || Date.now()))
-  : "00:00:00";
- const totalHrs = (Number(shiftState.totalMinutes || 0) / 60).toFixed(1);
- return `
-  <div class="shift-box">
-   <div class="row">
-    <div>
-     <div style="font-weight:900;font-size:14px;color:#0f172a">⏱️ हाज़िरी व काम का समय (Duty Timer)</div>
-     <div class="muted">
-      ${shiftState.active
-        ? `सक्रिय शिफ़्ट • शुरू: ${esc(shiftState.startLabel)} • कुल दर्ज: <b>${totalHrs} घंटे</b>`
-        : `ऑफ़-ड्यूटी • आज/कुल दर्ज काम: <b>${totalHrs} घंटे</b>`}
-     </div>
-    </div>
-    <span id="liveShiftClockSpan" class="mono">${esc(elapsedStr)}</span>
-   </div>
-   <div class="row" style="margin-top:8px">
-    <button id="btnToggleShiftCheck" class="btn small ${shiftState.active ? "danger" : ""}" style="flex:1" type="button">
-     ${shiftState.active ? "⏹️ Check-Out (काम बंद)" : "▶️ Check-In (काम शुरू)"}
-    </button>
-   </div>
-  </div>`;
-}
-
-/* ================== SAVE / BOOKMARK JOBS ================== */
-async function toggleSaveJobBookmark(jid) {
- const idStr = String(jid || "").trim();
- if (!idStr) return;
- if (savedJobIds.includes(idStr)) {
-  savedJobIds = savedJobIds.filter(x => x !== idStr);
-  toast("काम सेव सूची से हटाया गया");
- } else {
-  savedJobIds.push(idStr);
-  toast("⭐ काम सेव कर लिया गया!");
- }
- if (currentUser) {
-  currentUser.savedJobIds = savedJobIds;
-  if (authUid) saveSessionCache(authUid, currentUser);
- }
- if (authUid && database && !String(authUid).startsWith("guest_")) {
-  await database.ref("kaamset/users/" + authUid).update({ savedJobIds }).catch(() => {});
- }
- renderUserPanel(true);
-}
-
 /* ================== WEBRTC AUDIO & VIDEO CALLING ENGINE ================== */
 function startCallRingLoop() {
  stopCallRingLoop();
- playRingToneBurst();
+ playSwiggyZomatoBlinkitRing();
  triggerDeviceVibration([500, 200, 500]);
  callRingInterval = setInterval(() => {
-  playRingToneBurst();
+  playSwiggyZomatoBlinkitRing();
   triggerDeviceVibration([500, 200, 500]);
- }, 2600);
+ }, 2200);
 }
 
 function stopCallRingLoop() {
@@ -1895,16 +2028,16 @@ async function acquireCallMediaStream(callType) {
 
 function attachMediaStreamsToVideoElements() {
  const localVid = document.getElementById("callLocalVideo");
- const remoteVid = document.getElementById("callRemoteVideo");
+ const remoteMedia = document.getElementById("callRemoteMedia");
  if (localVid && localCallStream) {
   localVid.srcObject = localCallStream;
   localVid.muted = true;
   localVid.play().catch(() => {});
  }
- if (remoteVid && remoteCallStream) {
-  remoteVid.srcObject = remoteCallStream;
-  remoteVid.muted = false;
-  remoteVid.play().catch(() => {});
+ if (remoteMedia && remoteCallStream) {
+  remoteMedia.srcObject = remoteCallStream;
+  remoteMedia.muted = false;
+  remoteMedia.play().catch(() => {});
  }
 }
 
@@ -2179,8 +2312,8 @@ function renderActiveCallBox() {
    <div class="call-video-stage ${isVid ? "" : "audio-only"}">
     <div class="call-video-box">
      ${isVid
-       ? `<video id="callRemoteVideo" autoplay playsinline></video><span class="call-video-label">${esc(peerLabel)} (Remote)</span>`
-       : `<div style="text-align:center;padding:14px"><div style="font-size:32px">🎙️</div><div style="font-weight:800;margin-top:6px">${esc(peerLabel)}</div><div class="muted" style="color:#94a3b8">${esc(activeCallSession.status || "Connecting...")}</div><audio id="callRemoteVideo" autoplay playsinline></audio></div>`}
+       ? `<video id="callRemoteMedia" autoplay playsinline></video><span class="call-video-label">${esc(peerLabel)} (Remote)</span>`
+       : `<div style="text-align:center;padding:14px"><div style="font-size:32px">🎙️</div><div style="font-weight:800;margin-top:6px">${esc(peerLabel)}</div><div class="muted" style="color:#94a3b8">${esc(activeCallSession.status || "Connecting...")}</div><audio id="callRemoteMedia" autoplay playsinline></audio></div>`}
     </div>
     ${isVid ? `
      <div class="call-video-box">
@@ -2329,7 +2462,7 @@ function isKarigarCategoryName(cat) {
 function isOwner() {
  if (!currentUser) return false;
  const sub = String(currentUser.subType || currentUser.role || "").toLowerCase();
- return sub === "owner" || sub === "malik" || sub.includes("owner") || sub.includes("मालिक");
+ return sub === "owner" || sub === "malik" || sub.includes("owner") || sub.includes("मालिक") || sub.includes("माली");
 }
 function isKarigar() {
  if (!currentUser) return false;
@@ -2340,9 +2473,7 @@ function isLabourOrKarigarEligibleForJob(job) {
  if (!hasRealLoggedInUser() || isOwner()) return false;
  if (String(job.ownerId || "") === String(authUid)) return false;
  if (String(job.status || "Open") !== "Open") return false;
- const tg = String(job.targetGroup || "labour").toLowerCase();
- if (tg === "karigar") return isKarigar();
- return true;
+ return isTargetedForJobAlert(job);
 }
 
 function copyTextToClipboard(txt, label = "UPI ID") {
@@ -2354,21 +2485,10 @@ function copyTextToClipboard(txt, label = "UPI ID") {
  toast(`${label} कॉपी हो गई: ${txt}`);
 }
 
-function shareDigitalIdSummary(u) {
- if (!u) return;
- const memberId = u.fullUserId || (authUid ? "KS-" + String(authUid).slice(0, 8).toUpperCase() : "KS-NEW");
- const roleLabel = isOwner() ? "मालिक (Owner)" : (isKarigar() ? "कारीगर (Karigar)" : "लेबर (Labour)");
- const summary = `KAAM SET Verified ID: ${memberId} | नाम: ${u.name || "यूज़र"} | मोबाइल: ${u.phone || "-"} | भूमिका: ${roleLabel} | काम: ${u.workCategory || "-"} | क्षेत्र: ${u.city || "-"} ${u.pincode ? "(PIN: " + u.pincode + ")" : ""}`;
- copyTextToClipboard(summary, "डिजिटल ID विवरण");
- if (navigator.share) {
-  navigator.share({ title: "KAAM SET Digital ID", text: summary }).catch(() => {});
- }
-}
-
 async function purgeOldJunkData() {
  clearSessionCache();
  await cleanupLocalCallResources(true);
- await stopQrCameraScanner();
+ stopVerifyCameraStream();
  releaseActiveMicHardware();
  stopIncomingRing();
  try {
@@ -2380,12 +2500,11 @@ async function purgeOldJunkData() {
  walletBalance = 0;
  walletTransactions = [];
  activeSubscriptionPlan = "Free";
- savedJobIds = [];
- shiftState = { active: false, startedAtMs: 0, startLabel: "", totalMinutes: 0 };
  jobsList = [];
  chatsList = [];
  complaintsList = [];
  adminChatMessages = [];
+ urgentScreenAlertObj = null;
  unreadNotifIds.clear();
  if (auth) await auth.signOut().catch(() => {});
  toast("पुराना सेशन/डेटा हटा दिया गया। अब बिल्कुल नई ID बनाएं।");
@@ -2394,7 +2513,7 @@ async function purgeOldJunkData() {
  renderUserPanel(true);
 }
 
-async function persistWalletState(newBal, txnItem, newPlan = null) {
+async function persistWalletState(newBal, txnItem, newPlan = null, extraPatch = {}) {
  walletBalance = Number(newBal);
  if (txnItem) {
   walletTransactions = [txnItem, ...walletTransactions].slice(0, 20);
@@ -2406,13 +2525,15 @@ async function persistWalletState(newBal, txnItem, newPlan = null) {
   currentUser.walletBalance = walletBalance;
   currentUser.walletTxns = walletTransactions;
   currentUser.subscriptionPlan = activeSubscriptionPlan;
+  Object.assign(currentUser, extraPatch);
   if (authUid) saveSessionCache(authUid, currentUser);
  }
  if (authUid && database && !String(authUid).startsWith("guest_")) {
   await database.ref("kaamset/users/" + authUid).update({
    walletBalance,
    walletTxns: walletTransactions,
-   subscriptionPlan: activeSubscriptionPlan
+   subscriptionPlan: activeSubscriptionPlan,
+   ...extraPatch
   }).catch(() => {});
  }
 }
@@ -2463,9 +2584,9 @@ async function handleWalletWithdraw() {
  renderUserPanel(true);
 }
 
-function selectPlanForPayment(planName, price, roleLabel = "सभी के लिए") {
- selectedSubForPay = { name: planName, price: Number(price || 199), roleLabel };
- toast(`${planName} (${money(price)}) चुना गया — नीचे UPI ID व Scanner देखें`);
+function selectPlanForPayment(planName, price, roleLabel = "30 दिन (1 माह)") {
+ selectedSubForPay = { name: planName, price: Number(price || adminSubRates.basicPrice), roleLabel };
+ toast(`${planName} (${money(selectedSubForPay.price)}) चुना गया — नीचे UPI ID व Scanner देखें`);
  renderUserPanel(true);
  document.getElementById("subPaymentScannerBox")?.scrollIntoView({ behavior: "smooth" });
 }
@@ -2476,14 +2597,21 @@ async function handleSubmitUpiSubscriptionPayment() {
  if (utr.length < 4) {
   return toast("भुगतान के बाद UTR / Transaction ID दर्ज करें");
  }
- const planLabel = `${selectedSubForPay.name} (${selectedSubForPay.roleLabel})`;
+ const activePrice = selectedSubForPay.name === "Pro" ? Number(adminSubRates.proPrice) : Number(adminSubRates.basicPrice);
+ const expiresAt = Date.now() + SUBSCRIPTION_DAYS_MS;
+ const planLabel = `${selectedSubForPay.name} • 1 माह (${adminSubRates.durationDays} दिन)`;
  const txn = {
   id: "sub_" + Date.now(),
-  title: `UPI Sub Request: ${planLabel} • UTR ${utr} → ${PAYMENT_UPI_ID}`,
-  amount: `₹${selectedSubForPay.price}`,
+  title: `1-Month Subscription (${planLabel}) • UTR ${utr} → ${PAYMENT_UPI_ID}`,
+  amount: `₹${activePrice}`,
   date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
  };
- await persistWalletState(walletBalance, txn, selectedSubForPay.name);
+ await persistWalletState(walletBalance, txn, selectedSubForPay.name, {
+  subscriptionActive: true,
+  subscriptionExpiresAt: expiresAt,
+  subscriptionPaidAmount: activePrice,
+  subscriptionLastUtr: utr
+ });
  if (database) {
   await database.ref("kaamset/subscription_payments").push({
    userId: actor.uid,
@@ -2491,89 +2619,64 @@ async function handleSubmitUpiSubscriptionPayment() {
    userPhone: actor.user.phone || "",
    userRole: isOwner() ? "Owner" : (isKarigar() ? "Karigar" : "Labour"),
    planName: selectedSubForPay.name,
-   amount: selectedSubForPay.price,
+   durationDays: adminSubRates.durationDays,
+   amount: activePrice,
    receiverName: PAYMENT_RECEIVER_NAME,
    receiverUpi: PAYMENT_UPI_ID,
    utrNumber: utr,
-   status: "Submitted",
+   status: "Active_30_Days",
+   expiresAt,
    time: nowStr(),
    ts: Date.now()
   }).catch(() => {});
  }
  formDrafts.utrCode = "";
- reportActivityToAdmin(`Subscription भुगतान भेजा: ${planLabel}, ₹${selectedSubForPay.price}, UTR: ${utr}`);
- toast(`${planLabel} भुगतान विवरण (UTR: ${utr}) सबमिट हो गया!`);
+ reportActivityToAdmin(`1-Month Subscription सक्रिय: ${planLabel}, ₹${activePrice}, UTR: ${utr}`);
+ toast(`✅ ${planLabel} सक्रिय हो गया! अब 30 दिनों तक पूरा काम चालू है।`);
  renderUserPanel(true);
 }
 
 function renderSubscriptionAndFreePaidSection() {
  const curRoleText = isOwner() ? "मालिक (Owner)" : (isKarigar() ? "कारीगर (Karigar)" : "लेबर (Labour)");
+ const subSt = getUserSubscriptionStatus();
+ const basicRate = Number(adminSubRates.basicPrice || 199);
+ const proRate = Number(adminSubRates.proPrice || 399);
+ const currentSelectedPrice = selectedSubForPay.name === "Pro" ? proRate : basicRate;
+
  return `
   <div class="card">
-   <div class="row"><h2>⭐ Free vs Paid Options (सबके लिए)</h2><span class="tag info">${esc(curRoleText)}</span></div>
-   <p class="muted">किसी को कोई दिक्कत न आए, इसलिए <b>Free</b> और <b>Paid (सब्सक्रिप्शन)</b> के सभी विकल्प दोनों (लेबर व मालिक) के लिए साफ़ लिखे हैं:</p>
+   <div class="row"><h2>⭐ 1-महीने का सब्सक्रिप्शन (30 Days Plan)</h2><span class="tag ${subSt.active ? "" : "danger"}">${esc(subSt.active ? `Active (${subSt.daysLeft} दिन शेष)` : "Inactive / Expired")}</span></div>
+   <p class="muted"><b>${esc(curRoleText)}</b> — बिना सक्रिय 1-महीने के सब्सक्रिप्शन के न मालिक नया काम डाल सकता है और न लेबर/कारीगर काम उठा सकता है। रेट Admin Panel द्वारा तय किया जाता है:</p>
 
-   <div class="box" style="background:#f8fafc">
-    <b>👷 लेबर / कारीगर (Labour / Karigar) के लिए:</b>
-    <div class="rule-cols">
-     <div class="free-box">
-      <b style="color:#166534">✅ FREE में क्या मिलेगा:</b>
-      <ul>
-       <li>अपना डिजिटल ID कार्ड + Verification QR कोड बनाना</li>
-       <li>आसपास के काम (Find Work) देखना व सर्च करना</li>
-       <li>स्टेटस (Status) व वीडियो देखना</li>
-       <li>वॉलेट में काम की कमाई देखना व GPay Withdraw</li>
-      </ul>
-     </div>
-     <div class="paid-box">
-      <b style="color:#9a3412">⭐ PAID (सब्सक्रिप्शन) में क्या मिलेगा:</b>
-      <ul>
-       <li>नया काम आते ही <b>3 मिनट तक रिंग / अलर्ट</b></li>
-       <li>मालिक व अन्य लेबर से सीधी <b>Chat + Mic Recording + Call</b></li>
-       <li>असीमित काम स्वीकार करने व तुरंत संपर्क की सुविधा</li>
-      </ul>
-     </div>
+   <div class="box" style="background:${subSt.active ? "#ecfdf5" : "#fef2f2"};border-color:${subSt.active ? "#86efac" : "#fca5a5"}">
+    <div class="row">
+     <b>सब्सक्रिप्शन स्थिति: ${esc(subSt.plan)}</b>
+     <span class="mono">वैधता: ${esc(subSt.expiresAtStr)}</span>
     </div>
-   </div>
-
-   <div class="box" style="background:#f8fafc">
-    <b>🏢 मालिक (Owner) के लिए:</b>
-    <div class="rule-cols">
-     <div class="free-box">
-      <b style="color:#166534">✅ FREE में क्या मिलेगा:</b>
-      <ul>
-       <li>मालिक ID बनाना व लेबर/कारीगर की श्रेणी देखना</li>
-       <li>QR स्कैनर से लेबर/कारीगर व KAAM SET काम वेरीफ़ाई करना</li>
-      </ul>
-     </div>
-     <div class="paid-box">
-      <b style="color:#9a3412">⭐ PAID (सब्सक्रिप्शन) में क्या मिलेगा:</b>
-      <ul>
-       <li>नए काम (Post Work) पोस्ट करना व वर्कर चुनकर मैसेज भेजना</li>
-       <li>वर्कर से सीधी <b>Chat + Mic Recording + Call</b></li>
-       <li>ऑर्डर मैनेज करना व काम पूर्ण होने पर भुगतान भेजना</li>
-      </ul>
-     </div>
+    <div class="muted" style="margin-top:4px">
+     ${subSt.active
+       ? "✅ आपका 1-महीने का प्लान सक्रिय है। 30 दिन पूरे होने के बाद दोबारा रिचार्ज करना अनिवार्य होगा।"
+       : "⚠️ आपका 1-महीने का प्लान सक्रिय नहीं है या समाप्त हो गया है। नीचे से भुगतान करके तुरंत चालू करें।"}
     </div>
    </div>
 
    <div class="plan-grid" style="margin-top:12px">
     <div class="plan-card ${selectedSubForPay.name === "Basic" ? "popular" : ""}">
-     <div class="row"><b>Basic Plan</b><span class="tag info">₹199/mo</span></div>
-     <p class="muted" style="margin-top:6px">लेबर / कारीगर / मालिक — Chat + Recording + Call</p>
-     <button class="btn small full" data-selectplan="Basic" data-selectprice="199" type="button">₹199 प्लान चुनें</button>
+     <div class="row"><b>Basic (30 दिन)</b><span class="tag info">${money(basicRate)}/माह</span></div>
+     <p class="muted" style="margin-top:6px">मालिक / लेबर / कारीगर — काम पोस्ट करना, काम उठाना, Chat + Call</p>
+     <button class="btn small full" data-selectplan="Basic" data-selectprice="${basicRate}" type="button">${money(basicRate)} (1 माह) चुनें</button>
     </div>
     <div class="plan-card ${selectedSubForPay.name === "Pro" ? "popular" : ""}">
-     <div class="row"><b>Pro Plan</b><span class="tag warn">₹399/mo</span></div>
-     <p class="muted" style="margin-top:6px">लेबर / कारीगर / मालिक — Priority Alert + Unlimited</p>
-     <button class="btn small accent full" data-selectplan="Pro" data-selectprice="399" type="button">₹399 प्लान चुनें</button>
+     <div class="row"><b>Pro (30 दिन)</b><span class="tag warn">${money(proRate)}/माह</span></div>
+     <p class="muted" style="margin-top:6px">मालिक / लेबर / कारीगर — Priority Satellite Radar Alert + Unlimited</p>
+     <button class="btn small accent full" data-selectplan="Pro" data-selectprice="${proRate}" type="button">${money(proRate)} (1 माह) चुनें</button>
     </div>
    </div>
 
    <div id="subPaymentScannerBox" class="scanner-box">
     <div class="row">
-     <span class="tag">💳 सब्सक्रिप्शन भुगतान विवरण</span>
-     <span class="mono">${esc(selectedSubForPay.name)} • ${money(selectedSubForPay.price)}</span>
+     <span class="tag">💳 30-दिन सब्सक्रिप्शन भुगतान</span>
+     <span class="mono">${esc(selectedSubForPay.name)} • ${money(currentSelectedPrice)}</span>
     </div>
     <div style="margin-top:8px;font-weight:900;font-size:14px;color:#0f172a">
      प्राप्तकर्ता: ${esc(PAYMENT_RECEIVER_NAME)}
@@ -2593,11 +2696,11 @@ function renderSubscriptionAndFreePaidSection() {
      alt="Navi UPI QR Scanner"
      class="${largeScannerOpen ? "qr-large-img" : "qr-small-img"}"
     >
-    <div class="muted">GPay, PhonePe, Paytm या Navi से स्कैन करें या <b>${esc(PAYMENT_UPI_ID)}</b> पर ${money(selectedSubForPay.price)} भेजें।</div>
+    <div class="muted">GPay, PhonePe, Paytm या Navi से स्कैन करें या <b>${esc(PAYMENT_UPI_ID)}</b> पर ${money(currentSelectedPrice)} भेजें।</div>
 
     <label style="text-align:left;margin-top:10px">भुगतान के बाद UTR / Transaction ID दर्ज करें *</label>
     <input id="subUtrInput" value="${esc(formDrafts.utrCode)}" placeholder="जैसे: 612345678901">
-    <button id="btnSubmitSubUpiPay" class="btn full" type="button">✅ भुगतान विवरण सबमिट करें</button>
+    <button id="btnSubmitSubUpiPay" class="btn full" type="button">✅ 1-महीने का प्लान सक्रिय करें</button>
    </div>
   </div>`;
 }
@@ -2607,37 +2710,26 @@ function renderTopAndBottomAdminAds() {
  const botBox = document.getElementById("bottomBannerSlot");
 
  if (topBox) {
-  const alertTitle = unreadNotifIds.size > 0
-   ? `🔔 ${unreadNotifIds.size} नया नोटिफ़िकेशन अलर्ट आया है — टैप करके देखें!`
-   : (adminTopBanner?.title || "KAAM SET • QR वेरीफ़िकेशन, इमरजेंसी सुरक्षा व 3-Min रिंग चालू");
+  const topTitle = adminTopBanner?.title || "KAAM SET • लेबर, कारीगर व काम बुकिंग नेटवर्क";
   topBox.innerHTML = `
-   <div class="ks-banner-top" id="topAlertBannerClick">
+   <div class="ks-banner-top">
     <div class="row" style="gap:8px;flex:1;min-width:0">
-     <span class="ks-badge">${unreadNotifIds.size > 0 ? "ALERT" : "KAAM SET"}</span>
-     <div style="font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(alertTitle)}</div>
+     <span class="ks-badge">KAAM SET</span>
+     <div style="font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(topTitle)}</div>
     </div>
-    <span class="tag ${unreadNotifIds.size > 0 ? "danger" : "info"}">${unreadNotifIds.size > 0 ? "देखें" : "Live"}</span>
+    <span class="tag info">Live Radar</span>
    </div>`;
-  const clickBanner = document.getElementById("topAlertBannerClick");
-  if (clickBanner) {
-   clickBanner.onclick = () => {
-    adminChatBoxOpen = true;
-    unreadNotifIds.clear();
-    updateNotificationBadges();
-    renderClickTriggeredNotificationDrawer();
-   };
-  }
  }
 
  if (botBox) {
-  const botTitle = adminBottomBanner?.title || "KAAM SET • ऑटो लोकेशन, Police/Ambulance हेल्पलाइन व QR स्कैनर चालू";
+  const botTitle = adminBottomBanner?.title || "KAAM SET • 3-Min रिंग अलर्ट, रिकॉर्डिंग व कॉल चालू";
   botBox.innerHTML = `
    <div class="ks-banner-bottom">
     <div class="row" style="gap:8px;flex:1;min-width:0">
-     <span class="ks-badge">SAFE</span>
+     <span class="ks-badge">LIVE</span>
      <div style="font-weight:800;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(botTitle)}</div>
     </div>
-    <span class="tag">GPS + QR</span>
+    <span class="tag">Mic / Call</span>
    </div>`;
  }
 }
@@ -2732,25 +2824,32 @@ function renderPincodeAreaBox(scope) {
   </div>`;
 }
 
-function playRingToneBurst() {
+function playSwiggyZomatoBlinkitRing() {
  try {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return;
   if (!audioCtxRef) audioCtxRef = new AudioContextClass();
   if (audioCtxRef.state === "suspended") audioCtxRef.resume().catch(() => {});
   const now = audioCtxRef.currentTime;
-  [0, 0.25, 0.5, 0.75].forEach(offset => {
+  const notes = [
+   { f: 987.77, t: 0.00, d: 0.14 },
+   { f: 1318.51, t: 0.15, d: 0.14 },
+   { f: 1567.98, t: 0.30, d: 0.16 },
+   { f: 1975.53, t: 0.48, d: 0.24 },
+   { f: 1318.51, t: 0.78, d: 0.14 },
+   { f: 1975.53, t: 0.94, d: 0.28 }
+  ];
+  notes.forEach(n => {
    const osc = audioCtxRef.createOscillator();
    const gain = audioCtxRef.createGain();
-   osc.type = "triangle";
-   osc.frequency.setValueAtTime(920, now + offset);
-   osc.frequency.setValueAtTime(1240, now + offset + 0.1);
-   gain.gain.setValueAtTime(0.26, now + offset);
-   gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.22);
+   osc.type = "sawtooth";
+   osc.frequency.setValueAtTime(n.f, now + n.t);
+   gain.gain.setValueAtTime(0.32, now + n.t);
+   gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
    osc.connect(gain);
    gain.connect(audioCtxRef.destination);
-   osc.start(now + offset);
-   osc.stop(now + offset + 0.23);
+   osc.start(now + n.t);
+   osc.stop(now + n.t + n.d + 0.02);
   });
  } catch (_) {}
 }
@@ -2763,6 +2862,7 @@ function stopIncomingRing(reason = "") {
  ringPulseTimer = null;
  ringAutoStopTimer = null;
  try { if (navigator.vibrate) navigator.vibrate(0); } catch (_) {}
+ renderTopLiveJobAlertBar();
  renderIncomingRingBanner();
  if (reason) toast(reason);
 }
@@ -2774,10 +2874,17 @@ function startIncomingRingForJob(job) {
  clearInterval(ringPulseTimer);
  clearTimeout(ringAutoStopTimer);
 
- playRingToneBurst();
- triggerDeviceVibration([700, 200, 700, 200, 700]);
+ playSwiggyZomatoBlinkitRing();
+ triggerDeviceVibration([800, 200, 800, 200, 800]);
+ showUrgentScreenAlertCard(
+  `🛰️ नया काम स्कैन हुआ (${job.category || "काम"}) — रिंग बज रही है!`,
+  `"${job.title || "काम"}" • राशि: ${money(job.salary)} • पता: ${job.address || "-"} • मालिक: ${job.ownerName || "Owner"}`,
+  "jobs",
+  String(job.id || job._key || ""),
+  true
+ );
  triggerSystemNotification(
-  "🔔 नया काम आया है (3 मिनट रिंग)!",
+  `🔔 नया काम (${job.category || "काम"}) — 3 मिनट रिंग!`,
   `${job.title || "काम"} • ${money(job.salary)} • ${job.address || ""} — ऑर्डर उठाने के लिए टैप करें`,
   "jobs",
   String(job.id || job._key || ""),
@@ -2794,15 +2901,17 @@ function startIncomingRingForJob(job) {
    stopIncomingRing("3 मिनट रिंग का समय पूरा हुआ");
    return;
   }
-  playRingToneBurst();
-  triggerDeviceVibration([600, 200, 600]);
+  playSwiggyZomatoBlinkitRing();
+  triggerDeviceVibration([700, 200, 700]);
+  renderTopLiveJobAlertBar();
   renderIncomingRingBanner();
- }, 2500);
+ }, 1900);
 
  ringAutoStopTimer = setTimeout(() => {
   if (ringingJob) stopIncomingRing("3 मिनट रिंग पूरी हुई");
  }, MAX_RING_DURATION_MS);
 
+ renderTopLiveJobAlertBar();
  renderIncomingRingBanner();
 }
 
@@ -2842,6 +2951,15 @@ function acceptJobById(jid) {
   renderUserPanel(true);
   return toast("पहले 'मेरी ID' से अपनी लेबर/कारीगर ID बनाएं या लॉगिन करें");
  }
+ if (!canPerformPaidWorkAction()) {
+  currentTab = "wallet";
+  renderUserPanel(true);
+  return toast("⚠️ काम उठाने के लिए पहले 1-महीने का सब्सक्रिप्शन सक्रिय करें!");
+ }
+ const workerName = actor.user.name || "Worker";
+ const workerPhone = actor.user.phone || "";
+ const workerCat = actor.user.workCategory || "";
+
  database.ref("kaamset/jobs/" + jid).transaction(job => {
   if (!job) return job;
   const st = job.status || "Open";
@@ -2853,9 +2971,9 @@ function acceptJobById(jid) {
   if (currentList.length >= needed) return;
   currentList.push({
    id: actor.uid,
-   name: actor.user.name || "Worker",
-   phone: actor.user.phone || "",
-   category: actor.user.workCategory || "",
+   name: workerName,
+   phone: workerPhone,
+   category: workerCat,
    pincode: actor.user.pincode || "",
    area: actor.user.city || "",
    at: nowStr()
@@ -2864,17 +2982,21 @@ function acceptJobById(jid) {
   job.status = "Accepted";
   if (!job.acceptedById) {
    job.acceptedById = actor.uid;
-   job.acceptedByName = actor.user.name || "Worker";
+   job.acceptedByName = workerName;
+   job.acceptedByPhone = workerPhone;
   }
   job.acceptedAt = nowStr();
+  job.lastEventType = "ACCEPTED";
+  job.lastEventText = `${workerName} (${workerCat || "वर्कर"}) ने "${job.title || "काम"}" ऑर्डर उठा लिया है!`;
+  job.lastEventTs = Date.now();
   return job;
  }, (err, committed) => {
   if (err) return toast("त्रुटि आई");
-  if (!committed) return toast("सीटें भर चुकी हैं");
+  if (!committed) return toast("सीटें भर चुकी हैं या ऑर्डर पहले ही उठ चुका है");
   activeOrderId = jid;
   stopIncomingRing();
   reportActivityToAdmin(`काम स्वीकार किया (Order ID: ${jid})`);
-  toast("काम स्वीकार हो गया! रिंग बंद — अब चैट/कॉल/रिकॉर्डिंग खोलें।");
+  toast("काम स्वीकार हो गया! मालिक को सूचना भेज दी गई है।");
  });
 }
 
@@ -2962,19 +3084,36 @@ async function sendReplyToAdmin(directText = "") {
  toast("जवाब Admin Panel को भेज दिया गया!");
 }
 
-function renderMessageWithOptionalLocalAudio(m) {
+function renderMessageWithOptionalLocalAudio(m, isMine = false, isOrderMsg = true) {
  const voiceClip = m.voiceClipId
   ? localVoiceClips.find(c => String(c.id) === String(m.voiceClipId))
   : null;
  const audioSrc = m.playUrl || voiceClip?.playUrl || voiceClip?.dataUrl || "";
  return `
-  <div>${esc(m.text || "")}</div>
+  <div class="row" style="align-items:flex-start;justify-content:space-between;gap:4px">
+   <div style="flex:1">${esc(m.text || "")}</div>
+   ${isMine ? `<button type="button" class="msg-del-btn" data-delmsg="${esc(m.id)}" data-delscope="${isOrderMsg ? "order" : "admin"}">🗑️ डिलीट</button>` : ""}
+  </div>
+  ${isSafeMediaSrc(m.photoUrl) ? `<img src="${esc(m.photoUrl)}" class="camera-snap-img" alt="Verification Photo">` : ""}
   ${isSafeMediaSrc(audioSrc) ? `
    <audio class="voice-player" controls preload="metadata" src="${esc(audioSrc)}"></audio>
    <div class="row" style="margin-top:4px">
     <span class="muted" style="font-size:10.5px">📱 फ़ोन डेटा में सेव (${voiceClip?.durationSec ? voiceClip.durationSec + "s" : "Local"})</span>
     ${m.voiceClipId ? `<button type="button" class="btn small secondary" style="padding:4px 8px;font-size:10.5px" data-playvoiceclip="${esc(m.voiceClipId)}">🔊 बाहर/कहीं भी चलाएं</button>` : ""}
    </div>` : ""}`;
+}
+
+function markAllCurrentAdminMessagesAsRead() {
+ let changed = false;
+ adminChatMessages.forEach(m => {
+  if (m.fromAdmin && !readAdminNotifIds.has(String(m.id))) {
+   readAdminNotifIds.add(String(m.id));
+   changed = true;
+  }
+ });
+ unreadNotifIds.clear();
+ if (changed) saveReadAdminNotifIds();
+ updateNotificationBadges();
 }
 
 function renderClickTriggeredNotificationDrawer() {
@@ -2988,51 +3127,27 @@ function renderClickTriggeredNotificationDrawer() {
 
  const thread = adminChatMessages.slice().sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
 
- if (!adminChatBoxOpen && !thread.length && !isMicRecording) {
-  box.innerHTML = "";
-  return;
- }
-
  if (!adminChatBoxOpen && !isMicRecording) {
-  const lastMsg = thread[thread.length - 1];
-  box.innerHTML = `
-   <div class="admin-chat-panel" style="padding:12px">
-    <div class="row">
-     <b>💬 Admin Chat Box (${thread.length})</b>
-     <button id="btnOpenAdminChatBox" class="btn small" type="button">💬 चैट खोलें व जवाब दें</button>
-    </div>
-    <div class="msg-item ${lastMsg.fromAdmin ? "msg-other" : "msg-mine"}" style="max-width:100%;margin-top:8px;margin-bottom:0">
-     <div style="font-size:11px;font-weight:800;margin-bottom:2px">${esc(lastMsg.senderName || (lastMsg.fromAdmin ? "Admin Panel" : "आप"))}</div>
-     ${renderMessageWithOptionalLocalAudio(lastMsg)}
-     <div class="muted" style="font-size:10.5px;margin-top:3px">${esc(lastMsg.time || "")}</div>
-    </div>
-   </div>`;
-  document.getElementById("btnOpenAdminChatBox").onclick = () => {
-   adminChatBoxOpen = true;
-   unreadNotifIds.clear();
-   updateNotificationBadges();
-   renderClickTriggeredNotificationDrawer();
-   setTimeout(() => document.getElementById("adminReplyChatInp")?.focus(), 40);
-  };
+  box.innerHTML = "";
   return;
  }
 
  box.innerHTML = `
   <div class="admin-chat-panel">
    <div class="row">
-    <b>💬 Admin व यूज़र चैट बॉक्स</b>
+    <b>💬 Admin व यूज़र चैट बॉक्स (${thread.length})</b>
     <div class="row">
      <button id="btnEnableNotifInDrawer" class="btn small blue" type="button">🔔 Notification ON</button>
      <button id="btnCloseAdminChatBox" class="btn small secondary" type="button">✕ बंद करें</button>
     </div>
    </div>
-   <div class="muted" style="margin-top:3px">यह मैसेज केवल उसी ID को दिखेगा जिसे Admin Panel ने भेजा है।</div>
+   <div class="muted" style="margin-top:3px">यह मैसेज केवल उसी ID को दिखेगा जिसे Admin Panel ने भेजा है। एक बार पढ़ने पर बार-बार अलर्ट नहीं आएगा।</div>
 
    <div id="adminChatScrollArea" class="admin-chat-stream">
     ${thread.length ? thread.map(m => `
      <div class="msg-item ${m.fromAdmin ? "msg-other" : "msg-mine"}">
       <div style="font-size:11px;font-weight:800;margin-bottom:2px">${esc(m.senderName || (m.fromAdmin ? "Admin Panel" : "आप"))}</div>
-      ${renderMessageWithOptionalLocalAudio(m)}
+      ${renderMessageWithOptionalLocalAudio(m, !m.fromAdmin, false)}
       <div class="muted" style="font-size:10.5px;margin-top:3px">${esc(m.time || "")}</div>
      </div>`).join("") : `<p class="muted">अभी कोई संदेश नहीं है। नीचे लिखकर या रिकॉर्ड करके Admin को भेजें।</p>`}
    </div>
@@ -3073,8 +3188,7 @@ function renderClickTriggeredNotificationDrawer() {
  document.getElementById("btnEnableNotifInDrawer").onclick = () => requestAndEnableNotifications(true);
  document.getElementById("btnCloseAdminChatBox").onclick = () => {
   adminChatBoxOpen = false;
-  unreadNotifIds.clear();
-  updateNotificationBadges();
+  markAllCurrentAdminMessagesAsRead();
   renderClickTriggeredNotificationDrawer();
  };
  bindVoiceAndCommonButtons();
@@ -3090,7 +3204,7 @@ function renderNotificationPermissionCard() {
     <span class="tag ${isReady ? "" : "warn"}">${esc(permState === "granted" ? "ON (ACTIVE)" : (permState === "webview_bridge" ? "ALERT ON" : "TAP TO ON"))}</span>
    </div>
    <p class="muted"><b>${esc(getNotificationStatusBadgeText())}</b></p>
-   <p class="muted">नया काम आने पर लेबर/कारीगर के फ़ोन पर <b>3 मिनट तक रिंग</b> व अलर्ट बजेगा। मोबाइल लॉक/बैकग्राउंड + नोटिफ़िकेशन सेक्शन + ऐप बैनर तीनों पर अलर्ट दिखाने के लिए नीचे से Notification ON करें।</p>
+   <p class="muted">मालिक के ऑर्डर डालते ही ऐप के <b>सबसे ऊपर तुरंत लाइव बैनर</b>, <b>Swiggy/Zomato/Blinkit जैसी तेज़ रिंग</b> व स्क्रीन अलर्ट जाएगा, और ऑर्डर उठने पर मालिक व लेबर दोनों को तुरंत पता चलेगा।</p>
    <div class="row" style="margin-top:8px">
     <button id="btnRequestSystemNotif" class="btn small" style="flex:1" type="button">🔔 मोबाइल Notification ON करें</button>
     <button id="btnTestSystemNotif" class="btn small blue" type="button">🧪 टेस्ट रिंग व अलर्ट</button>
@@ -3140,33 +3254,161 @@ function renderShortLongVideoSection() {
   </div>`;
 }
 
+function renderStatusZoomModal() {
+ const slot = document.getElementById("statusZoomModalSlot");
+ if (!slot) return;
+ if (!zoomedStatusItem) {
+  slot.innerHTML = "";
+  return;
+ }
+ const st = zoomedStatusItem;
+ const isMine = hasRealLoggedInUser() && String(st.authorId || "") === String(authUid);
+ slot.innerHTML = `
+  <div class="status-zoom-overlay" id="statusZoomBackdrop">
+   <div class="status-zoom-card">
+    <div class="row">
+     <div>
+      <div style="font-weight:900;font-size:15px">${esc(st.authorName || "User")} <span class="tag info">${esc(st.roleLabel || "सभी")}</span></div>
+      <div class="muted" style="color:#94a3b8">${esc(st.time || "")}</div>
+     </div>
+     <button type="button" id="btnCloseStatusZoom" class="btn small secondary">✕ बंद करें</button>
+    </div>
+
+    ${isSafeMediaSrc(st.photoUrl) ? `
+     <img id="zoomedStatusImgEl" src="${esc(st.photoUrl)}" class="status-zoom-img ${isStatusImageZoomedIn ? "zoomed-in" : ""}" alt="Zoomed Status">
+     <div class="row" style="margin-top:8px">
+      <button type="button" id="btnToggleZoomScale" class="btn small blue" style="flex:1">
+       ${isStatusImageZoomedIn ? "🔍 सामान्य आकार (1x)" : "🔎 फ़ोटो ज़ूम करें (1.5x)"}
+      </button>
+     </div>` : `<div class="box" style="background:#1e293b;color:#fff;border-color:#334155;margin-top:10px;font-size:16px;font-weight:800;text-align:center;padding:24px">${esc(st.text || "Status")}</div>`}
+
+    ${st.text && isSafeMediaSrc(st.photoUrl) ? `<div style="margin-top:8px;font-size:14px;font-weight:700;color:#f8fafc">${esc(st.text)}</div>` : ""}
+
+    ${isMine ? `
+     <div class="row" style="margin-top:10px">
+      <label class="btn small accent" style="flex:1;margin:0">
+       🖼️ फ़ोटो बदलें
+       <input type="file" id="changeExistingStatusPhotoInp" accept="image/*" class="hidden">
+      </label>
+      <button type="button" id="btnDeleteMyStatus" class="btn small danger" style="flex:1">🗑️ Status डिलीट करें</button>
+     </div>` : ""}
+   </div>
+  </div>`;
+
+ document.getElementById("btnCloseStatusZoom").onclick = () => {
+  zoomedStatusItem = null;
+  isStatusImageZoomedIn = false;
+  renderStatusZoomModal();
+ };
+ const toggleZoomBtn = document.getElementById("btnToggleZoomScale");
+ if (toggleZoomBtn) {
+  toggleZoomBtn.onclick = () => {
+   isStatusImageZoomedIn = !isStatusImageZoomedIn;
+   renderStatusZoomModal();
+  };
+ }
+ const delStatusBtn = document.getElementById("btnDeleteMyStatus");
+ if (delStatusBtn) {
+  delStatusBtn.onclick = async () => {
+   const sid = String(st.id || "");
+   statusesList = statusesList.filter(x => String(x.id) !== sid);
+   if (database && sid) {
+    await database.ref("kaamset/statuses/" + sid).remove().catch(() => {});
+    await database.ref("admin_statuses_feed/" + sid).remove().catch(() => {});
+   }
+   zoomedStatusItem = null;
+   isStatusImageZoomedIn = false;
+   toast("🗑️ आपका Status डिलीट कर दिया गया");
+   renderStatusZoomModal();
+   renderUserPanel(true);
+  };
+ }
+ const changePhotoInp = document.getElementById("changeExistingStatusPhotoInp");
+ if (changePhotoInp) {
+  changePhotoInp.onchange = e => {
+   const file = e.target.files && e.target.files[0];
+   if (!file) return;
+   const reader = new FileReader();
+   reader.onload = async ev => {
+    const newUrl = String(ev.target?.result || "");
+    if (!isSafeMediaSrc(newUrl)) return;
+    const sid = String(st.id || "");
+    st.photoUrl = newUrl;
+    statusesList = statusesList.map(x => String(x.id) === sid ? { ...x, photoUrl: newUrl } : x);
+    if (database && sid) {
+     await database.ref("kaamset/statuses/" + sid).update({ photoUrl: newUrl, updatedAt: nowStr() }).catch(() => {});
+     await database.ref("admin_statuses_feed/" + sid).update({ photoUrl: newUrl, updatedAt: nowStr() }).catch(() => {});
+    }
+    toast("🖼️ Status की फ़ोटो बदल दी गई!");
+    renderStatusZoomModal();
+    renderUserPanel(true);
+   };
+   reader.readAsDataURL(file);
+  };
+ }
+}
+
+/* Everyone (Owner/Mali, Labour, Karigar) sees and can post Status, shared with everyone + Admin & User Panel */
 function renderStatusSection() {
+ if (!adminUserPanelControls.statusEnabled) {
+  return `
+   <div class="card">
+    <div class="row"><h2>🟢 Status</h2><span class="tag warn">Admin Paused</span></div>
+    <p class="muted">Admin Panel द्वारा Status सेक्शन अस्थायी रूप से रोका गया है।</p>
+   </div>`;
+ }
+
+ const activePosterRole = getCurrentUserRoleBadgeLabel();
+ const canPostStatus = adminUserPanelControls.allowAllStatusPosting !== false;
+
  return `
   <div class="card">
-   <div class="row"><h2>🟢 Status (मालिक व लेबर)</h2><span class="tag info">${statusesList.length} Active</span></div>
+   <div class="row">
+    <h2>🟢 Status (सबको दिखे • हर कोई लगाए)</h2>
+    <span class="tag">${statusesList.length} Live • Admin + User Sync</span>
+   </div>
+   <p class="muted">यहाँ <b>मालिक (माली/Owner)</b>, <b>लेबर (Labour)</b> या <b>कारीगर (Karigar)</b>—हर कोई अपना Status लगा सकता है और सभी का Status सबको दिखता है (Admin Panel व User Panel दोनों के पास सिंक रहता है)।</p>
+   ${adminUserPanelControls.statusBannerNotice ? `<div class="box" style="background:#eff6ff;border-color:#93c5fd"><b>📢 Admin सूचना:</b> ${esc(adminUserPanelControls.statusBannerNotice)}</div>` : ""}
+
    <div class="status-strip">
     ${statusesList.length ? statusesList.slice().reverse().map(st => {
      const init = String(st.authorName || "U").slice(0, 1).toUpperCase();
      return `
-      <div class="status-bubble">
+      <div class="status-bubble" data-zoomstatus="${esc(st.id || "")}">
        <div class="status-ring">
         <div class="status-ring-inner">
          ${isSafeMediaSrc(st.photoUrl) ? `<img src="${esc(st.photoUrl)}" alt="Status">` : esc(init)}
         </div>
        </div>
-       <div>${esc(st.authorName || "User")}</div>
-       <div class="muted" style="font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.text || st.roleLabel || "")}</div>
+       <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.authorName || "User")}</div>
+       <span class="status-role-chip">${esc(st.roleLabel || "सभी")}</span>
+       <div class="muted" style="font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${esc(st.text || "फ़ोटो स्टेटस")}</div>
       </div>`;
-    }).join("") : `<p class="muted">अभी किसी ने स्टेटस नहीं लगाया है। नीचे से अपना स्टेटस लगाएं।</p>`}
+    }).join("") : `<p class="muted">अभी किसी ने स्टेटस नहीं लगाया है — नीचे से अपना स्टेटस लगाकर सबको दिखाएं!</p>`}
    </div>
 
    <div class="box">
-    <label>अपना स्टेटस लिखें (मालिक या लेबर)</label>
-    <input id="statusTextInp" value="${esc(formDrafts.statusText)}" placeholder="जैसे: आज काम के लिए उपलब्ध हूँ या 5 लेबर चाहिए">
+    <div class="row">
+     <b>अपना स्टेटस लगाएं (मालिक / लेबर / कारीगर)</b>
+     <span class="tag info">${esc(activePosterRole)}</span>
+    </div>
+    ${!hasRealLoggedInUser() ? `
+     <label>आप कौन हैं? (बिना लॉगिन भी स्टेटस लगा सकते हैं)</label>
+     <select id="statusRoleSelect">
+      <option value="मालिक (माली/Owner)" ${activePosterRole.includes("मालिक") ? "selected" : ""}>मालिक (माली / Owner)</option>
+      <option value="लेबर (Labour)" ${activePosterRole.includes("लेबर") ? "selected" : ""}>लेबर (Labour)</option>
+      <option value="कारीगर (Karigar)" ${activePosterRole.includes("कारीगर") ? "selected" : ""}>कारीगर (Karigar)</option>
+     </select>` : ""}
+    <label>अपना स्टेटस लिखें *</label>
+    <input id="statusTextInp" value="${esc(formDrafts.statusText)}" placeholder="जैसे: आज काम के लिए उपलब्ध हूँ या 4 लेबर/माली चाहिए">
     <label>स्टेटस फ़ोटो चुनें (वैकल्पिक)</label>
     <input id="statusPhotoFile" type="file" accept="image/*" style="padding:6px">
-    ${isSafeMediaSrc(pendingStatusPhotoDataUrl) ? `<img src="${esc(pendingStatusPhotoDataUrl)}" style="max-height:95px;border-radius:10px;margin-bottom:6px" alt="Status Preview">` : ""}
-    <button id="btnPostStatus" class="btn small" type="button">📤 Status लगाएं</button>
+    ${isSafeMediaSrc(pendingStatusPhotoDataUrl) ? `
+     <div class="row" style="margin-bottom:6px">
+      <img src="${esc(pendingStatusPhotoDataUrl)}" style="max-height:95px;border-radius:10px" alt="Status Preview">
+      <button type="button" id="btnClearPendingStatusPhoto" class="btn small danger">🗑️ फ़ोटो हटाएं</button>
+     </div>` : ""}
+    <button id="btnPostStatus" class="btn full" type="button" ${canPostStatus ? "" : "disabled"}>📤 Status लगाकर सबको दिखाएं</button>
    </div>
   </div>`;
 }
@@ -3186,18 +3428,18 @@ function renderNewDigitalIdCard(u) {
  const displayLoc = liveGpsLocationText || u.location || (displayPin !== "-" ? `${displayArea}, PIN: ${displayPin}` : displayArea);
  const photoSrc = normalizeMediaUrl(u.photoUrl || "");
  const initial = String(displayName || "U").slice(0, 1).toUpperCase();
- const qrPayload = buildWorkerQrPayload(u);
+ const subSt = getUserSubscriptionStatus();
 
  return `
   <div class="id-card ${cardClass}">
    <div class="id-card-top">
     ${isSafeMediaSrc(photoSrc) ? `<img class="id-card-photo" src="${esc(photoSrc)}" alt="ID Photo" onerror="this.style.display='none'">` : `<div class="id-card-ph">${esc(initial)}</div>`}
     <div style="flex:1;min-width:0">
-     <div style="font-size:11px;letter-spacing:.5px;color:#d1fae5;font-weight:800">KAAM SET VERIFIED • ${esc(roleLabel)}</div>
+     <div style="font-size:11px;letter-spacing:.5px;color:#d1fae5;font-weight:800">KAAM SET • ${esc(roleLabel)}</div>
      <div style="font-size:18px;font-weight:900;margin-top:2px">${esc(displayName)}</div>
      <div style="font-size:12px;color:#ecfdf5;font-weight:700;margin-top:2px">📞 ${esc(displayPhone)}</div>
     </div>
-    <span class="tag">${esc(roleLabel)}</span>
+    <span class="tag">${esc(subSt.active ? `${subSt.daysLeft}d Plan` : "Plan Due")}</span>
    </div>
    <div class="id-grid">
     <div class="id-field">
@@ -3209,52 +3451,33 @@ function renderNewDigitalIdCard(u) {
      <div class="id-val">${esc(displayPhone)}</div>
     </div>
     <div class="id-field full">
-     <span class="id-label">🛠️ श्रेणी / काम / कंपनी सत्यापन</span>
-     <div class="id-val">${esc(displayCat)} • Verified by KAAM SET</div>
+     <span class="id-label">🛠️ श्रेणी / काम</span>
+     <div class="id-val">${esc(displayCat)}</div>
     </div>
     <div class="id-field">
      <span class="id-label">📮 पिनकोड</span>
      <div class="id-val">${esc(displayPin)}</div>
     </div>
     <div class="id-field">
-     <span class="id-label">📍 ऑटो लोकेशन</span>
+     <span class="id-label">📍 लोकेशन</span>
      <div class="id-val">${esc(displayLoc)}</div>
     </div>
-    <div class="id-field full" style="text-align:center;background:#ffffff;color:#0f172a">
-     <div style="font-size:11px;font-weight:900;color:#064e3b">🪪 Verification QR Code (मालिक स्कैन कर सकते हैं)</div>
-     <div class="qr-canvas-wrap">
-      <canvas width="156" height="156" data-qrpayload="${esc(qrPayload)}"></canvas>
-     </div>
-    </div>
-   </div>
-   <div class="row" style="margin-top:10px">
-    <button id="btnShareDigitalId" class="btn small secondary" style="width:100%" type="button">📤 अपनी डिजिटल ID कॉपी / शेयर करें</button>
    </div>
   </div>`;
 }
 
 function renderOwnerAvailableWorkersCard() {
  const workersOnly = allUsersDirectory.filter(u => String(u.subType || u.role || "").toLowerCase() !== "owner");
- const q = String(workSearchQuery || "").trim().toLowerCase();
- const filteredWorkers = q
-  ? workersOnly.filter(w =>
-     String(w.name || "").toLowerCase().includes(q) ||
-     String(w.workCategory || "").toLowerCase().includes(q) ||
-     String(w.city || "").toLowerCase().includes(q) ||
-     String(w.pincode || "").includes(q)
-    )
-  : workersOnly;
-
- const listToShow = filteredWorkers.length ? filteredWorkers : (q ? [] : [
+ const listToShow = workersOnly.length ? workersOnly : [
   { uid: "demo_w1", name: "उपलब्ध लेबर (General)", phone: "", workCategory: "सामान्य मज़दूर (General Labour)", city: currentUser?.city || "लोकल क्षेत्र", pincode: currentUser?.pincode || "" },
   { uid: "demo_w2", name: "उपलब्ध कारीगर (Mistri)", phone: "", workCategory: "राजमिस्त्री / मिस्त्री (Mason / Rajmistri)", city: currentUser?.city || "लोकल क्षेत्र", pincode: currentUser?.pincode || "" }
- ]);
+ ];
 
  return `
   <div class="card">
    <div class="row"><h2>👷 उपलब्ध लेबर व कारीगर (${listToShow.length})</h2><span class="tag">दूरी व श्रेणी सहित</span></div>
-   <p class="muted">किसी भी लेबर/कारीगर पर क्लिक करें — उनकी श्रेणी के हिसाब से तुरंत मैसेज/अलर्ट जाएगा और दूरी (km) दिखेगी।</p>
-   ${listToShow.length ? listToShow.map(w => {
+   <p class="muted">किसी भी लेबर/कारीगर पर क्लिक करें — उनकी श्रेणी के हिसाब से तुरंत मैसेज/रिंग अलर्ट जाएगा और दूरी (km) दिखेगी।</p>
+   ${listToShow.map(w => {
     const wid = String(w.uid || w.id || w.name);
     const isSel = selectedWorkerIdsForOrder.includes(wid);
     const km = (userCoords && Number.isFinite(Number(w.lat)) && Number.isFinite(Number(w.lng)))
@@ -3272,12 +3495,39 @@ function renderOwnerAvailableWorkersCard() {
         <div class="muted">${esc(w.workCategory || WORK_CATEGORIES[0])}</div>
         <div class="tag info" style="margin-top:4px">${esc(formatDistanceLabel(km, sameArea))} • ${esc(w.city || "")} ${w.pincode ? "(" + esc(w.pincode) + ")" : ""}</div>
        </div>
-       <button class="btn small ${isSel ? "accent" : ""}" data-msgworker="${esc(wid)}" data-wcat="${esc(w.workCategory || "")}" data-wname="${esc(w.name || "वर्कर")}" type="button">
-        ${isSel ? "✓ मैसेज भेजा" : "📩 मैसेज भेजें"}
-       </button>
+       <div class="row">
+        ${w.phone ? `<button class="btn small secondary" data-dialphone="${esc(w.phone)}" type="button">📞 कॉल</button>` : ""}
+        <button class="btn small ${isSel ? "accent" : ""}" data-msgworker="${esc(wid)}" data-wcat="${esc(w.workCategory || "")}" data-wname="${esc(w.name || "वर्कर")}" type="button">
+         ${isSel ? "✓ अलर्ट भेजा" : "📩 काम अलर्ट भेजें"}
+        </button>
+       </div>
       </div>
      </div>`;
-   }).join("") : `<p class="muted">इस खोज के अनुसार कोई वर्कर नहीं मिला।</p>`}
+   }).join("")}
+  </div>`;
+}
+
+function renderBlinkitSatelliteRadarCard() {
+ const myCat = currentUser?.workCategory || WORK_CATEGORIES[0];
+ const matchingOpenCount = jobsList.filter(j => String(j.status || "Open") === "Open" && isTargetedForJobAlert(j)).length;
+ return `
+  <div class="satellite-radar-card">
+   <div class="row">
+    <span class="tag">🛰️ LIVE SATELLITE WORK RADAR</span>
+    <span class="mono">${matchingOpenCount} Active Scan</span>
+   </div>
+   <div class="radar-stage">
+    <div class="radar-dish">
+     <div class="radar-ping-ring"></div>
+     <div class="radar-sweep"></div>
+     <div class="radar-core-icon">🛰️</div>
+    </div>
+    <div style="flex:1;min-width:0">
+     <div style="font-size:14.5px;font-weight:900;color:#ecfdf5">आपकी श्रेणी में लाइव स्कैनिंग चालू है</div>
+     <div style="font-size:12px;color:#86efac;font-weight:800;margin-top:2px">🛠️ ${esc(myCat)}</div>
+     <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px">जैसे ही मालिक इस श्रेणी का काम डालेगा, रडार तुरंत स्कैन करके ऊपर अलर्ट व तेज़ रिंग बजाएगा।</div>
+    </div>
+   </div>
   </div>`;
 }
 
@@ -3286,11 +3536,19 @@ function renderHomeTab() {
  const memberId = currentUser?.fullUserId || (authUid ? "KS-" + String(authUid).slice(0, 8).toUpperCase() : "ID नहीं बनी");
  const photoSrc = normalizeMediaUrl(currentUser?.photoUrl || "");
  const initial = String(displayName || "K").slice(0, 1).toUpperCase();
- const locLabel = liveGpsLocationText || currentUser?.location || currentUser?.city || "ऑटो लोकेशन चालू";
+ const locLabel = liveGpsLocationText || currentUser?.location || currentUser?.city || "लोकेशन चुनें";
+ const subSt = getUserSubscriptionStatus();
+
+ const subWarningHtml = !subSt.active ? `
+  <div class="sub-lock-banner">
+   <div class="row"><b>⚠️ 1-महीने का सब्सक्रिप्शन आवश्यक</b><button class="btn small accent" data-qnav="wallet" type="button">अभी रिचार्ज करें →</button></div>
+   <div style="font-size:12px;margin-top:4px">बिना 30-दिन के सक्रिय प्लान के न मालिक काम डाल पाएगा और न लेबर/कारीगर काम उठा पाएगा।</div>
+  </div>` : "";
 
  if (isOwner()) {
   const openJobs = jobsList.filter(j => String(j.status || "Open") === "Open");
   return `
+   ${subWarningHtml}
    <div class="owner-hero">
     <div class="owner-loc-row">
      <div>
@@ -3310,7 +3568,10 @@ function renderHomeTab() {
     </div>
    </div>
 
-   ${renderEmergencyAndQrCard()}
+   ${renderStatusSection()}
+   ${renderCameraVerificationCard()}
+   ${renderReferralLinkCard()}
+   ${renderThreeEmergencyButtonsCard()}
    ${renderNotificationPermissionCard()}
    ${renderOwnerAvailableWorkersCard()}
 
@@ -3345,14 +3606,16 @@ function renderHomeTab() {
     </div>
    </div>
 
-   ${renderShortLongVideoSection()}
-   ${renderStatusSection()}`;
+   ${renderShortLongVideoSection()}`;
  }
 
  const activeOrd = getActiveOrder();
  const otherParty = activeOrd ? getOtherParty(activeOrd) : null;
 
  return `
+  ${subWarningHtml}
+  ${renderBlinkitSatelliteRadarCard()}
+
   <div class="partner-duty-bar">
    <div>
     <div style="font-size:15px;font-weight:900">👷 ${esc(displayName)}</div>
@@ -3361,8 +3624,10 @@ function renderHomeTab() {
    <button id="btnDashEditProfile" class="btn small secondary" type="button">${hasRealLoggedInUser() ? "Edit ID" : "नई ID"}</button>
   </div>
 
-  ${renderEmergencyAndQrCard()}
-  ${renderShiftTrackerCard()}
+  ${renderStatusSection()}
+  ${renderCameraVerificationCard()}
+  ${renderReferralLinkCard()}
+  ${renderThreeEmergencyButtonsCard()}
   ${renderNotificationPermissionCard()}
 
   <div class="card">
@@ -3385,30 +3650,31 @@ function renderHomeTab() {
     <button class="quick-tile" data-qnav="chat" type="button"><div class="quick-ico">💬</div><span>Chat / Voice</span></button>
     <button class="quick-tile" data-qnav="call" data-callphone="${esc(otherParty?.phone || currentUser?.phone || "")}" type="button"><div class="quick-ico">📞</div><span>Call</span></button>
     <button class="quick-tile" data-qnav="orders" type="button"><div class="quick-ico">📋</div><span>My Orders</span></button>
-    <button class="quick-tile" data-qnav="profile" type="button"><div class="quick-ico">🪪</div><span>My ID & QR</span></button>
+    <button class="quick-tile" data-qnav="profile" type="button"><div class="quick-ico">🪪</div><span>My ID</span></button>
     <button class="quick-tile" data-qnav="wallet" type="button"><div class="quick-ico">👛</div><span>Wallet</span></button>
    </div>
   </div>
 
-  ${renderShortLongVideoSection()}
-  ${renderStatusSection()}`;
+  ${renderShortLongVideoSection()}`;
 }
 
 function renderJobsTab() {
  const jobPinVal = formDrafts.jobPin || currentUser?.pincode || "";
+ const subActive = canPerformPaidWorkAction();
  const postFormHtml = `
   <div class="card">
-   <div class="row"><h2>📦 Post Work (Order)</h2><span class="tag info">नया काम</span></div>
-   <label>Select Category *</label>
+   <div class="row"><h2>📦 Post Work (Order)</h2><span class="tag ${subActive ? "info" : "danger"}">${subActive ? "30d Plan Active" : "1-Month Plan Required"}</span></div>
+   ${!subActive ? `<div class="sub-lock-banner">⚠️ काम डालने से पहले <b>वॉलेट</b> में जाकर 1-महीने का सब्सक्रिप्शन सक्रिय करें।</div>` : ""}
+   <label>Select Category (इसी श्रेणी के लेबर/कारीगर को ऊपर तुरंत अलर्ट व रिंग जाएगी) *</label>
    <select id="jobCategory">
     ${WORK_CATEGORIES.map(cat => `<option value="${esc(cat)}" ${cat === formDrafts.jobCategory ? "selected" : ""}>${esc(cat)}</option>`).join("")}
    </select>
-   <label>किसके लिए काम है? (लेबर / कारीगर को 3 मिनट रिंग जाएगी) *</label>
+   <label>किसके लिए काम है? *</label>
    <select id="jobTargetGroup">
     <option value="labour" ${formDrafts.jobTargetGroup === "labour" ? "selected" : ""}>लेबर (Labour)</option>
     <option value="karigar" ${formDrafts.jobTargetGroup === "karigar" ? "selected" : ""}>कारीगर (Karigar)</option>
    </select>
-   <label>Work Title / कंपनी या काम का नाम *</label>
+   <label>Work Title *</label>
    <input id="jobTitle" value="${esc(formDrafts.jobTitle)}" placeholder="Enter Work Title">
    <label>कितने लोग चाहिए व अवधि *</label>
    <div class="row" style="gap:8px">
@@ -3439,14 +3705,12 @@ function renderJobsTab() {
  const liveOpenJobs = jobsList
   .filter(j => String(j.status || "Open") === "Open")
   .map(j => {
-   const jid = String(j.id || j._key);
    const km = (userCoords && Number.isFinite(Number(j.lat)) && Number.isFinite(Number(j.lng)))
     ? calculateDistanceKm(userCoords.lat, userCoords.lng, j.lat, j.lng)
     : null;
    const samePin = Boolean(currentUser?.pincode && j.fromPincode && String(currentUser.pincode) === String(j.fromPincode));
    return {
-    id: jid,
-    isSaved: savedJobIds.includes(jid),
+    id: String(j.id || j._key),
     title: j.title || "Work",
     category: j.category || "General",
     groupTag: isKarigarCategoryName(j.category) ? "Business" : "House Work",
@@ -3462,8 +3726,7 @@ function renderJobsTab() {
     item.title.toLowerCase().includes(workSearchQuery.toLowerCase()) ||
     item.address.toLowerCase().includes(workSearchQuery.toLowerCase()) ||
     item.category.toLowerCase().includes(workSearchQuery.toLowerCase());
-   const catMatch = workCategoryFilter === "All" ||
-    (workCategoryFilter === "Saved" ? item.isSaved : item.groupTag.toLowerCase() === workCategoryFilter.toLowerCase());
+   const catMatch = workCategoryFilter === "All" || item.groupTag.toLowerCase() === workCategoryFilter.toLowerCase();
    return qMatch && catMatch;
   });
 
@@ -3472,8 +3735,8 @@ function renderJobsTab() {
    <h2>🔍 Find Work (${liveOpenJobs.length})</h2>
    <input id="workSearchInput" value="${esc(workSearchQuery)}" placeholder="Search Work..." style="margin-bottom:6px">
    <div class="filter-pills">
-    ${["All", "Saved", "House Work", "Business", "Other"].map(p => `
-     <button type="button" class="pill-btn ${workCategoryFilter === p ? "active" : ""}" data-workfilter="${p}">${p === "Saved" ? `⭐ Saved (${savedJobIds.length})` : p}</button>
+    ${["All", "House Work", "Business", "Other"].map(p => `
+     <button type="button" class="pill-btn ${workCategoryFilter === p ? "active" : ""}" data-workfilter="${p}">${p}</button>
     `).join("")}
    </div>
    ${liveOpenJobs.length ? liveOpenJobs.map(w => `
@@ -3481,13 +3744,11 @@ function renderJobsTab() {
      ${isSafeMediaSrc(w.photo) ? `<img class="job-thumb" src="${esc(w.photo)}" alt="${esc(w.title)}" onerror="this.style.display='none'">` : `<div class="job-thumb" style="display:flex;align-items:center;justify-content:center;font-size:22px">🛠️</div>`}
      <div style="flex:1;min-width:0">
       <div style="font-weight:800;font-size:14px">${esc(w.title)}</div>
+      <div class="muted">${esc(w.category)}</div>
       <div style="font-weight:900;color:var(--primary);font-size:13px">${money(w.salary)} <span class="muted">${esc(w.unit)}</span></div>
       <div class="muted">${esc(w.distLabel)} • ${esc(w.address)}</div>
      </div>
-     <div class="row" style="flex-direction:column;gap:4px">
-      <button class="btn small" data-applyjob="${esc(w.id)}" type="button">Apply</button>
-      <button class="btn small ${w.isSaved ? "accent" : "secondary"}" data-savejob="${esc(w.id)}" type="button">${w.isSaved ? "★ Saved" : "☆ Save"}</button>
-     </div>
+     <button class="btn small" data-applyjob="${esc(w.id)}" type="button">Apply</button>
     </div>`).join("") : `<p class="muted">अभी कोई खुला काम नहीं है।</p>`}
   </div>`;
 
@@ -3518,9 +3779,15 @@ function renderJobsTab() {
     const st = String(j.status || "Open");
     const isOrdOwner = String(j.ownerId || "") === authUid;
     const other = getOtherParty(j);
+    const assignedList = Array.isArray(j.assignedWorkers) ? j.assignedWorkers : [];
+    const pickupSummary = st === "Accepted"
+     ? `✅ उठाया गया: ${assignedList.map(w => w.name || "वर्कर").join(", ") || j.acceptedByName || "वर्कर"}`
+     : (st === "Open" ? "⏳ अभी किसी ने नहीं उठाया (रिंग/अलर्ट जारी)" : `स्थिति: ${st}`);
+
     return `
      <div class="box">
-      <div class="row"><b>${esc(j.title || "Order")}</b><span class="tag warn">${esc(st)}</span></div>
+      <div class="row"><b>${esc(j.title || "Order")}</b><span class="tag ${st === "Accepted" ? "" : "warn"}">${esc(st)}</span></div>
+      <div style="font-size:12.5px;font-weight:800;color:${st === "Accepted" ? "#166534" : "#92400e"};margin-top:4px">${esc(pickupSummary)}</div>
       <div class="muted" style="margin-top:4px">${money(j.salary)} • 📍 ${esc(j.address || "-")} • ${esc(j.createdAt || "")}</div>
       <div class="row" style="margin-top:8px">
        ${st === "Accepted" ? `<button class="btn small accent" data-openorderchat="${jid}" type="button">Chat</button>` : ""}
@@ -3528,6 +3795,7 @@ function renderJobsTab() {
         <button class="btn small" data-startcall="audio" data-peerid="${esc(other.id)}" data-peername="${esc(other.name)}" data-peerphone="${esc(other.phone)}" data-orderid="${esc(jid)}" type="button">🎙️ Audio</button>
         <button class="btn small blue" data-startcall="video" data-peerid="${esc(other.id)}" data-peername="${esc(other.name)}" data-peerphone="${esc(other.phone)}" data-orderid="${esc(jid)}" type="button">📹 Video</button>` : ""}
        ${other.phone ? `<button class="btn small secondary" data-dialphone="${esc(other.phone)}" type="button">📞 ${esc(other.phone)}</button>` : ""}
+       ${isOrdOwner && st === "Open" ? `<button class="btn small blue" data-reringlead="${jid}" type="button">🔔 दोबारा अलर्ट भेजें</button>` : ""}
        ${isOrdOwner && st === "Accepted" ? `<button class="btn small" data-completejob="${jid}" type="button">✓ Completed</button>` : ""}
        ${isOrdOwner && st !== "Completed" && st !== "Cancelled" ? `<button class="btn small danger" data-canceljob="${jid}" type="button">Cancel</button>` : ""}
       </div>
@@ -3535,7 +3803,7 @@ function renderJobsTab() {
    }).join("") : `<p class="muted">इस फ़िल्टर में कोई ऑर्डर नहीं है।</p>`}
   </div>`;
 
- return postFormHtml + findWorkHtml + myOrdersHtml;
+ return postFormHtml + findWorkHtml + myOrdersHtml + renderCameraVerificationCard();
 }
 
 function renderLabourPeerRecordingCard() {
@@ -3579,7 +3847,10 @@ function renderLabourPeerRecordingCard() {
       ${isSafeMediaSrc(vc.playUrl || vc.dataUrl) ? `<audio class="voice-player" controls preload="metadata" src="${esc(vc.playUrl || vc.dataUrl)}"></audio>` : ""}
       <div class="row" style="margin-top:6px">
        <span class="muted">${esc(vc.time || "")}</span>
-       <button type="button" class="btn small blue" data-playvoiceclip="${esc(vc.id)}">🔊 बाहर/कहीं भी चलाएं</button>
+       <div class="row">
+        <button type="button" class="btn small blue" data-playvoiceclip="${esc(vc.id)}">🔊 चलाएं</button>
+        <button type="button" class="msg-del-btn" data-delmsg="${esc(vc.id)}" data-delscope="order">🗑️ डिलीट</button>
+       </div>
       </div>
      </div>`).join("") : `<p class="muted">अभी कोई लेबर रिकॉर्डिंग सेव नहीं है।</p>`}
    </div>
@@ -3600,8 +3871,9 @@ function renderChatTab() {
     <div class="filter-pills">
      ${["All", "Unread", "Groups"].map(f => `<button type="button" class="pill-btn ${chatListFilter === f ? "active" : ""}" data-chatfilter="${f}">${f}</button>`).join("")}
     </div>
-    <p class="muted">जब कोई काम स्वीकार (Accepted) होता है, तब मालिक व लेबर की ऑर्डर चैट, माइक रिकॉर्डिंग और ऑडियो/वीडियो कॉल यहाँ दिखती है।</p>
+    <p class="muted">जब कोई काम स्वीकार (Accepted) होता है, तब मालिक व लेबर की ऑर्डर चैट, माइक रिकॉर्डिंग, मैसेज डिलीट और ऑडियो/वीडियो कॉल यहाँ दिखती है।</p>
    </div>
+   ${renderCameraVerificationCard()}
    ${peerSectionHtml}`;
  }
 
@@ -3635,7 +3907,7 @@ function renderChatTab() {
      return `
       <div class="msg-item ${mine ? "msg-mine" : "msg-other"}">
        <div style="font-size:11px;font-weight:800;margin-bottom:2px">${esc(m.senderName || "")}</div>
-       ${renderMessageWithOptionalLocalAudio(m)}
+       ${renderMessageWithOptionalLocalAudio(m, mine, true)}
        <div class="muted" style="font-size:10.5px;margin-top:3px">${esc(m.time || "")}</div>
       </div>`;
     }).join("") : `<p class="muted">कोई संदेश नहीं है। नीचे लिखकर या रिकॉर्ड करके भेजें।</p>`}
@@ -3648,6 +3920,7 @@ function renderChatTab() {
     <button id="btnSendChatMsg" class="btn" type="button">भेजें ➤</button>
    </div>
   </div>
+  ${renderCameraVerificationCard()}
   ${peerSectionHtml}`;
 }
 
@@ -3683,10 +3956,11 @@ function renderWalletTab() {
    </div>
   </div>
 
+  ${renderReferralLinkCard()}
   ${renderSubscriptionAndFreePaidSection()}
 
   <div class="card">
-   <h2>📝 सहायता / शिकायत नोट्स</h2>
+   <h2>📝 सहायता / नोट्स</h2>
    <label>विषय *</label>
    <input id="compTitle" value="${esc(formDrafts.compTitle)}" placeholder="विषय">
    <label>विवरण *</label>
@@ -3706,11 +3980,11 @@ function renderProfileEditorBox() {
 
  return `
   <div class="box" style="background:#f8fafc;border-color:#cbd5e1;margin-top:12px">
-   <h3>✏️ ID कार्ड अपडेट करें</h3>
+   <h3>✏️ ID कार्ड अपडेट करें (फ़ोटो बदलें व विवरण सुधारें)</h3>
    <div class="dp-row">
     ${isSafeMediaSrc(previewSrc) ? `<img class="dp-avatar" src="${esc(previewSrc)}" onerror="this.style.display='none'">` : `<div class="dp-placeholder">${esc(initialChar)}</div>`}
     <div style="flex:1">
-     <div style="font-weight:800;font-size:13.5px">फ़ोटो चुनें</div>
+     <div style="font-weight:800;font-size:13.5px">नई फ़ोटो चुनें / बदलें</div>
      <input id="profDpFileInput" type="file" accept="image/*" style="padding:6px;margin-top:6px;margin-bottom:2px">
     </div>
    </div>
@@ -3790,27 +4064,33 @@ function renderAccountTab() {
      <button id="btnEmailPasswordSignup" class="btn full" type="button">नई ID कार्ड बनाएं</button>
     `}
     <button id="btnPurgeJunk" class="btn small secondary full" type="button">🧹 पुराना लोकल डेटा साफ़ करें</button>
-   </div>`;
+   </div>
+   ${renderReferralLinkCard()}`;
  }
 
  return `
   <div class="card">
-   <div class="row"><h2>मेरी नई ID व QR कोड</h2><span class="tag">Active</span></div>
+   <div class="row"><h2>मेरी नई ID</h2><span class="tag">Active</span></div>
    ${renderNewDigitalIdCard(currentUser)}
    ${renderProfileEditorBox()}
    <button id="btnLogoutUser" class="btn danger full" type="button">लॉगआउट करें</button>
-  </div>`;
+  </div>
+  ${renderReferralLinkCard()}`;
 }
 
 function isUserCurrentlyTypingInInput() {
  const el = document.activeElement;
  if (!el) return false;
+ if (el.type === "file") return true;
  return ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName);
 }
 
 function renderUserPanel(forceRender = false) {
  renderTopAndBottomAdminAds();
+ renderTopLiveJobAlertBar();
+ renderUrgentScreenAlertCard();
  renderActiveCallBox();
+ renderStatusZoomModal();
  if (!forceRender && isUserCurrentlyTypingInInput()) return;
  renderIncomingRingBanner();
  renderClickTriggeredNotificationDrawer();
@@ -3836,9 +4116,9 @@ function renderUserPanel(forceRender = false) {
   const chatBox = document.getElementById("chatMessagesBox");
   if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
  }
- hydrateAllQrCanvases();
  bindEvents();
  attachMediaStreamsToVideoElements();
+ attachVerifyCameraPreviewElement();
 }
 
 function bindDraftInput(id, draftKey, pinScope = "") {
@@ -3875,6 +4155,13 @@ function bindVoiceAndCommonButtons() {
  });
  document.querySelectorAll("[data-playvoiceclip]").forEach(btn => {
   btn.onclick = () => playVoiceClipFromMobileData(btn.dataset.playvoiceclip);
+ });
+ document.querySelectorAll("[data-delmsg]").forEach(btn => {
+  btn.onclick = () => {
+   const msgId = btn.dataset.delmsg;
+   const scope = btn.dataset.delscope || "order";
+   deleteSentChatMessage(msgId, scope === "order");
+  };
  });
 }
 
@@ -3913,46 +4200,60 @@ function bindEvents() {
  bindDraftInput("statusTextInp", "statusText");
  bindDraftInput("compTitle", "compTitle");
  bindDraftInput("compMsg", "compMsg");
- bindDraftInput("emergencyNoteInp", "emergencyNote");
 
  bindVoiceAndCommonButtons();
 
- const manualQrInp = document.getElementById("manualQrVerifyInp");
- if (manualQrInp) {
-  manualQrInp.oninput = () => { manualQrVerifyInput = manualQrInp.value; };
- }
- const runManualQrBtn = document.getElementById("btnRunManualQrVerify");
- if (runManualQrBtn) {
-  runManualQrBtn.onclick = () => {
-   const txt = manualQrInp ? manualQrInp.value : manualQrVerifyInput;
-   parseAndVerifyScannedWorkerCode(txt);
-  };
- }
- const camQrBtn = document.getElementById("btnToggleQrCamera");
- if (camQrBtn) {
-  camQrBtn.onclick = () => startQrCameraScanner();
- }
- const emergencyBtn = document.getElementById("btnSendEmergencyComplaint");
- if (emergencyBtn) {
-  emergencyBtn.onclick = () => {
-   const noteVal = emergencyBtn.closest(".safety-card")?.querySelector("#emergencyNoteInp")?.value || formDrafts.emergencyNote;
-   sendEmergencyComplaintToKaamSet(noteVal);
-  };
- }
+ /* Camera verification buttons */
+ const openCamBtn = document.getElementById("btnOpenVerifyCamera");
+ if (openCamBtn) openCamBtn.onclick = () => openLabourVerificationCamera();
+ const snapCamBtn = document.getElementById("btnSnapVerifyPhoto");
+ if (snapCamBtn) snapCamBtn.onclick = () => capturePhotoFromVerificationCamera();
+ const stopCamBtn = document.getElementById("btnStopVerifyCamera");
+ if (stopCamBtn) stopCamBtn.onclick = () => { stopVerifyCameraStream(); renderUserPanel(true); };
+ const submitVerBtn = document.getElementById("btnSubmitCameraVerification");
+ if (submitVerBtn) submitVerBtn.onclick = () => submitLabourCameraVerificationToOwner();
+ const retakeVerBtn = document.getElementById("btnRetakeCameraPhoto");
+ if (retakeVerBtn) retakeVerBtn.onclick = () => { capturedVerifyPhotoDataUrl = ""; openLabourVerificationCamera(); };
 
- const shiftToggleBtn = document.getElementById("btnToggleShiftCheck");
- if (shiftToggleBtn) {
-  shiftToggleBtn.onclick = () => toggleWorkShiftCheckInOut();
- }
-
- const shareIdBtn = document.getElementById("btnShareDigitalId");
- if (shareIdBtn && currentUser) {
-  shareIdBtn.onclick = () => shareDigitalIdSummary(currentUser);
- }
-
- document.querySelectorAll("[data-savejob]").forEach(btn => {
-  btn.onclick = () => toggleSaveJobBookmark(btn.dataset.savejob);
+ document.querySelectorAll("[data-confirmver]").forEach(btn => {
+  btn.onclick = () => ownerConfirmOrRejectVerification(btn.dataset.confirmver, btn.dataset.verdec || "Verified");
  });
+
+ /* Referral link buttons */
+ const copyRefBtn = document.getElementById("btnCopyReferralLink");
+ if (copyRefBtn) copyRefBtn.onclick = () => copyTextToClipboard(getCurrentUserReferralLink(), "रेफ़रल लिंक");
+ const nativeShareRefBtn = document.getElementById("btnNativeShareReferral");
+ if (nativeShareRefBtn) nativeShareRefBtn.onclick = () => shareReferralLinkToOthers();
+
+ document.querySelectorAll("[data-emgcall]").forEach(btn => {
+  btn.onclick = () => {
+   const num = btn.dataset.emgcall || "112";
+   dialPhoneNumberDirect(num, num === "108" ? "Ambulance (108)" : "Police (112)");
+  };
+ });
+ const emgKaamSetBtn = document.getElementById("btnKaamSetEmergencyAlert");
+ if (emgKaamSetBtn) {
+  emgKaamSetBtn.onclick = () => triggerKaamSetEmergencyAlert();
+ }
+
+ document.querySelectorAll("[data-zoomstatus]").forEach(bubble => {
+  bubble.onclick = () => {
+   const sid = String(bubble.dataset.zoomstatus || "");
+   const found = statusesList.find(s => String(s.id || "") === sid);
+   if (!found) return;
+   zoomedStatusItem = found;
+   isStatusImageZoomedIn = false;
+   renderStatusZoomModal();
+  };
+ });
+
+ const clearPendingStatusBtn = document.getElementById("btnClearPendingStatusPhoto");
+ if (clearPendingStatusBtn) {
+  clearPendingStatusBtn.onclick = () => {
+   pendingStatusPhotoDataUrl = "";
+   renderUserPanel(true);
+  };
+ }
 
  const peerSel = document.getElementById("labourPeerSelect");
  if (peerSel) {
@@ -3975,9 +4276,14 @@ function bindEvents() {
 
  document.querySelectorAll("[data-msgworker]").forEach(btn => {
   btn.onclick = async () => {
+   if (!canPerformPaidWorkAction()) {
+    currentTab = "wallet";
+    renderUserPanel(true);
+    return toast("⚠️ वर्कर को काम अलर्ट भेजने के लिए पहले 1-महीने का सब्सक्रिप्शन सक्रिय करें!");
+   }
    const actor = ensureEffectiveActor();
    const wid = btn.dataset.msgworker || "";
-   const wcat = btn.dataset.wcat || "काम";
+   const wcat = btn.dataset.wcat || WORK_CATEGORIES[0];
    const wname = btn.dataset.wname || "वर्कर";
    if (!selectedWorkerIdsForOrder.includes(wid)) selectedWorkerIdsForOrder.push(wid);
    if (database) {
@@ -3996,10 +4302,45 @@ function bindEvents() {
      time: nowStr(),
      ts: Date.now()
     }).catch(() => {});
+
+    const directJobId = database.ref("kaamset/jobs").push().key;
+    seenJobIds.add(String(directJobId));
+    await database.ref("kaamset/jobs/" + directJobId).set({
+     id: directJobId,
+     title: `${wcat} — सीधी बुकिंग (${wname})`,
+     category: wcat,
+     targetGroup: isKarigarCategoryName(wcat) ? "karigar" : "labour",
+     targetWorkerId: wid,
+     workersNeeded: 1,
+     assignedWorkers: [],
+     durationHours: "पूरा दिन (Full Day)",
+     salary: 600,
+     address: actor.user.city || actor.user.location || "लोकल क्षेत्र",
+     fromPincode: actor.user.pincode || "",
+     ownerId: actor.uid,
+     ownerName: actor.user.name || "Owner",
+     ownerPhone: actor.user.phone || "",
+     status: "Open",
+     createdAt: nowStr(),
+     ts: Date.now()
+    }).catch(() => {});
    }
-   reportActivityToAdmin(`मालिक ने ${wname} (${wcat}) को मैसेज भेजा`);
-   toast(`📩 ${wname} व ${wcat} श्रेणी को मैसेज भेज दिया गया!`);
+   reportActivityToAdmin(`मालिक ने ${wname} (${wcat}) को सीधा काम व रिंग अलर्ट भेजा`);
+   toast(`📩 ${wname} (${wcat}) के फ़ोन पर तुरंत रिंग व अलर्ट भेज दिया गया!`);
    renderUserPanel(true);
+  };
+ });
+
+ document.querySelectorAll("[data-reringlead]").forEach(btn => {
+  btn.onclick = async () => {
+   const jid = btn.dataset.reringlead;
+   if (!jid || !database) return;
+   await database.ref("kaamset/jobs/" + jid).update({
+    lastEventType: "RE_RING",
+    lastEventText: `मालिक ने इस काम के लिए दोबारा अलर्ट भेजा है`,
+    lastEventTs: Date.now()
+   }).catch(() => {});
+   toast("चुनी हुई श्रेणी के वर्कर को दोबारा अलर्ट भेज दिया गया!");
   };
  });
 
@@ -4010,7 +4351,7 @@ function bindEvents() {
  });
 
  document.querySelectorAll("[data-selectplan]").forEach(btn => {
-  btn.onclick = () => selectPlanForPayment(btn.dataset.selectplan, Number(btn.dataset.selectprice || 199), isOwner() ? "Owner" : "Labour/Karigar");
+  btn.onclick = () => selectPlanForPayment(btn.dataset.selectplan, Number(btn.dataset.selectprice || adminSubRates.basicPrice), "30 दिन (1 माह)");
  });
 
  const copyUpiBtn = document.getElementById("btnCopyReceiverUpi");
@@ -4029,20 +4370,13 @@ function bindEvents() {
  if (testNotifBtn) {
   testNotifBtn.onclick = async () => {
    await requestAndEnableNotifications(false);
-   triggerSystemNotification("KAAM SET टेस्ट अलर्ट", "नोटिफ़िकेशन अलर्ट, रिंग व साउंड सही काम कर रहे हैं।", "home");
+   triggerSystemNotification("KAAM SET टेस्ट अलर्ट", "Swiggy/Zomato/Blinkit स्टाइल रिंग व नोटिफ़िकेशन अलर्ट सक्रिय हैं।", "home");
   };
  }
 
  const ownerSearchHome = document.getElementById("ownerHomeSearchInp");
  if (ownerSearchHome) {
-  ownerSearchHome.oninput = () => {
-   workSearchQuery = ownerSearchHome.value;
-   renderUserPanel(true);
-   setTimeout(() => {
-    const el = document.getElementById("ownerHomeSearchInp");
-    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-   }, 0);
-  };
+  ownerSearchHome.oninput = () => { workSearchQuery = ownerSearchHome.value; };
  }
 
  const ownerQuickPost = document.getElementById("btnOwnerQuickPost");
@@ -4061,6 +4395,13 @@ function bindEvents() {
   };
  });
 
+ const statusRoleSel = document.getElementById("statusRoleSelect");
+ if (statusRoleSel) {
+  statusRoleSel.onchange = () => {
+   statusPosterRoleDraft = statusRoleSel.value;
+  };
+ }
+
  const statusPhotoInp = document.getElementById("statusPhotoFile");
  if (statusPhotoInp) {
   statusPhotoInp.onchange = e => {
@@ -4075,24 +4416,40 @@ function bindEvents() {
  const postStatusBtn = document.getElementById("btnPostStatus");
  if (postStatusBtn) {
   postStatusBtn.onclick = async () => {
+   if (adminUserPanelControls.allowAllStatusPosting === false) {
+    return toast("Admin Panel ने नया Status पोस्ट करना रोका हुआ है");
+   }
    const actor = ensureEffectiveActor();
    const txt = val("statusTextInp") || formDrafts.statusText;
    if (!txt && !pendingStatusPhotoDataUrl) return toast("स्टेटस लिखें या फ़ोटो चुनें");
+   const sid = database ? (database.ref("kaamset/statuses").push().key || ("st_" + Date.now())) : ("st_" + Date.now());
+   const rolePicked = statusRoleSel ? statusRoleSel.value : getCurrentUserRoleBadgeLabel();
+   const posterName = hasRealLoggedInUser()
+    ? (actor.user.name || "यूज़र")
+    : (rolePicked.includes("मालिक") ? "मालिक (माली)" : (rolePicked.includes("कारीगर") ? "कारीगर" : "लेबर"));
+
    const item = {
+    id: sid,
     authorId: actor.uid,
-    authorName: actor.user.name || "यूज़र",
-    roleLabel: isOwner() ? "मालिक" : (isKarigar() ? "कारीगर" : "लेबर"),
+    authorName: posterName,
+    authorPhone: actor.user.phone || "",
+    roleLabel: rolePicked,
+    visibleToEveryone: true,
+    adminModerated: true,
     text: txt,
     photoUrl: isSafeMediaSrc(pendingStatusPhotoDataUrl) ? pendingStatusPhotoDataUrl : "",
     time: nowStr(),
     ts: Date.now()
    };
-   if (database) await database.ref("kaamset/statuses").push(item).catch(() => {});
+   if (database) {
+    await database.ref("kaamset/statuses/" + sid).set(item).catch(() => {});
+    await database.ref("admin_statuses_feed/" + sid).set(item).catch(() => {});
+   }
    statusesList.push(item);
    formDrafts.statusText = "";
    pendingStatusPhotoDataUrl = "";
-   reportActivityToAdmin(`नया Status लगाया: ${txt || "फ़ोटो"}`);
-   toast("Status लग गया!");
+   reportActivityToAdmin(`नया Status लगाया (${rolePicked}): ${txt || "Photo Status"}`);
+   toast("Status लग गया — अब यह सबको दिखेगा और Admin Panel व User Panel दोनों के पास है!");
    renderUserPanel(true);
   };
  }
@@ -4151,16 +4508,7 @@ function bindEvents() {
  if (wWithdraw) wWithdraw.onclick = () => handleWalletWithdraw();
 
  const searchInp = document.getElementById("workSearchInput");
- if (searchInp) {
-  searchInp.oninput = () => {
-   workSearchQuery = searchInp.value;
-   renderUserPanel(true);
-   setTimeout(() => {
-    const el = document.getElementById("workSearchInput");
-    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-   }, 0);
-  };
- }
+ if (searchInp) searchInp.oninput = () => { workSearchQuery = searchInp.value; renderUserPanel(true); };
 
  document.querySelectorAll("[data-workfilter]").forEach(btn => {
   btn.onclick = () => { workCategoryFilter = btn.dataset.workfilter; renderUserPanel(true); };
@@ -4265,9 +4613,8 @@ function bindEvents() {
    saveSessionCache(actor.uid, currentUser);
    pendingDpFile = null;
    pendingDpDataUrl = "";
-   reportActivityToAdmin(`ID कार्ड अपडेट किया (${nextName} • ${nextSubType})`);
    rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
-   toast("नई ID कार्ड व QR कोड अपडेट हो गए!");
+   toast("नई ID कार्ड व फ़ोटो अपडेट हो गई!");
   } catch (_) {
    toast("ID अपडेट सेव हो गई");
   }
@@ -4306,15 +4653,12 @@ function bindEvents() {
     walletBalance: Number(dbUser?.walletBalance ?? 0),
     walletTxns: Array.isArray(dbUser?.walletTxns) ? dbUser.walletTxns : [],
     subscriptionPlan: dbUser?.subscriptionPlan || "Free",
-    savedJobIds: Array.isArray(dbUser?.savedJobIds) ? dbUser.savedJobIds.map(String) : savedJobIds,
-    shiftState: dbUser?.shiftState || shiftState
+    subscriptionActive: Boolean(dbUser?.subscriptionActive),
+    subscriptionExpiresAt: Number(dbUser?.subscriptionExpiresAt || 0)
    };
    walletBalance = currentUser.walletBalance;
    walletTransactions = currentUser.walletTxns;
    activeSubscriptionPlan = currentUser.subscriptionPlan;
-   savedJobIds = currentUser.savedJobIds;
-   shiftState = currentUser.shiftState;
-   if (shiftState.active) ensureShiftTicker();
    formDrafts.profName = currentUser.name;
    formDrafts.profPhone = currentUser.phone;
    formDrafts.withdrawMobile = currentUser.phone;
@@ -4322,7 +4666,6 @@ function bindEvents() {
    formDrafts.profPin = currentUser.pincode;
    saveSessionCache(authUid, currentUser);
    attachCallSignalingListener();
-   reportActivityToAdmin(`लॉगिन किया (${currentUser.name})`);
    rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
    toast("लॉगिन सफल!");
    renderUserPanel(true);
@@ -4376,8 +4719,8 @@ function bindEvents() {
     walletBalance: 0,
     walletTxns: [],
     subscriptionPlan: "Free",
-    savedJobIds,
-    shiftState,
+    subscriptionActive: false,
+    subscriptionExpiresAt: 0,
     createdAt: nowStr()
    };
    if (database) {
@@ -4400,7 +4743,7 @@ function bindEvents() {
    attachCallSignalingListener();
    reportActivityToAdmin(`नई ID बनाई (${name} • ${subType})`);
    rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
-   toast("नई ID कार्ड व QR कोड बन गए!");
+   toast("नई ID कार्ड बन गई! काम शुरू करने के लिए वॉलेट से 1-महीने का प्लान लें।");
    renderUserPanel(true);
   } catch (err) {
    toast("ID बनाने में समस्या: " + (err?.message || "यह ईमेल पहले से दर्ज़ हो सकता है — लॉगिन आज़माएं"));
@@ -4409,9 +4752,8 @@ function bindEvents() {
 
  const logoutBtn = document.getElementById("btnLogoutUser");
  if (logoutBtn) logoutBtn.onclick = async () => {
-  reportActivityToAdmin(`लॉगआउट किया (${currentUser?.name || "User"})`);
   await cleanupLocalCallResources(true);
-  await stopQrCameraScanner();
+  stopVerifyCameraStream();
   releaseActiveMicHardware();
   stopIncomingRing();
   clearSessionCache();
@@ -4419,6 +4761,7 @@ function bindEvents() {
   currentUser = null;
   authUid = "";
   adminChatMessages = [];
+  urgentScreenAlertObj = null;
   toast("लॉगआउट हो गए");
   renderUserPanel(true);
  };
@@ -4426,6 +4769,16 @@ function bindEvents() {
  const postJobBtn = document.getElementById("btnPostJob");
  if (postJobBtn) postJobBtn.onclick = async () => {
   if (!database) return toast("डेटाबेस कनेक्शन उपलब्ध नहीं है");
+  if (!hasRealLoggedInUser()) {
+   currentTab = "account";
+   renderUserPanel(true);
+   return toast("पहले अपनी मालिक ID बनाएं या लॉगिन करें");
+  }
+  if (!canPerformPaidWorkAction()) {
+   currentTab = "wallet";
+   renderUserPanel(true);
+   return toast("⚠️ नया काम डालने के लिए पहले 1-महीने का सब्सक्रिप्शन सक्रिय करें!");
+  }
   const actor = ensureEffectiveActor();
   const title = val("jobTitle") || formDrafts.jobTitle;
   const category = val("jobCategory") || formDrafts.jobCategory || WORK_CATEGORIES[0];
@@ -4442,10 +4795,11 @@ function bindEvents() {
   try {
    const jobId = database.ref("kaamset/jobs").push().key || ("job_" + Date.now());
    seenJobIds.add(String(jobId));
+   seenOrderEventKeys.add(`${jobId}_OPEN`);
+   const tsNow = Date.now();
    await database.ref("kaamset/jobs/" + jobId).set({
     id: jobId,
     title,
-    companyName: title,
     category,
     targetGroup,
     workersNeeded,
@@ -4461,15 +4815,25 @@ function bindEvents() {
     ownerName: actor.user.name || "Owner",
     ownerPhone: actor.user.phone || "",
     status: "Open",
+    lastEventType: "OPEN",
+    lastEventText: `नया काम "${title}" (${category}) डाला गया — अभी किसी ने नहीं उठाया`,
+    lastEventTs: tsNow,
     createdAt: nowStr(),
-    ts: Date.now()
+    ts: tsNow
    });
    formDrafts.jobTitle = "";
    formDrafts.jobSalary = "";
    formDrafts.jobAddr = "";
    pendingJobPhotoDataUrl = "";
-   reportActivityToAdmin(`काम पोस्ट किया (${targetGroup}): ${title} (${money(salaryRaw)})`);
-   toast(`काम पोस्ट हो गया! ${targetGroup === "karigar" ? "कारीगर" : "लेबर"} को 3 मिनट रिंग अलर्ट भेजा गया।`);
+   reportActivityToAdmin(`काम पोस्ट किया (${category} • ${targetGroup}): ${title} (${money(salaryRaw)})`);
+   showUrgentScreenAlertCard(
+    `📤 काम पोस्ट हो गया (${category})`,
+    `"${title}" (${money(salaryRaw)}) का अलर्ट संबंधित लेबर/कारीगर के फ़ोन के ऊपर भेज दिया गया है।`,
+    "jobs",
+    jobId,
+    false
+   );
+   toast(`काम पोस्ट हो गया! "${category}" श्रेणी वाले वर्कर को ऊपर तुरंत अलर्ट व रिंग भेज दी गई।`);
   } catch (err) {
    toast("काम पोस्ट नहीं हो सका: " + (err?.message || "नेटवर्क जांचें"));
   }
@@ -4480,7 +4844,13 @@ function bindEvents() {
   btn.onclick = async () => {
    const jid = btn.dataset.completejob;
    const jobObj = jobsList.find(j => String(j.id || j._key) === String(jid));
-   await database.ref("kaamset/jobs/" + jid).update({ status: "Completed", completedAt: nowStr() });
+   await database.ref("kaamset/jobs/" + jid).update({
+    status: "Completed",
+    completedAt: nowStr(),
+    lastEventType: "COMPLETED",
+    lastEventText: `"${jobObj?.title || "काम"}" पूर्ण घोषित किया गया`,
+    lastEventTs: Date.now()
+   });
    if (jobObj && Number(jobObj.salary || 0) > 0) {
     const payAmt = Number(jobObj.salary);
     const workers = Array.isArray(jobObj.assignedWorkers) ? jobObj.assignedWorkers : [];
@@ -4502,15 +4872,19 @@ function bindEvents() {
      }).catch(() => {});
     }
    }
-   reportActivityToAdmin(`काम पूर्ण (Completed) किया: ${jobObj?.title || jid}`);
    toast("काम पूर्ण हुआ और मालिक का भुगतान भेजा गया।");
   };
  });
 
  document.querySelectorAll("[data-canceljob]").forEach(btn => {
   btn.onclick = async () => {
-   await database.ref("kaamset/jobs/" + btn.dataset.canceljob).update({ status: "Cancelled", cancelledAt: nowStr() });
-   reportActivityToAdmin(`ऑर्डर रद्द किया: ${btn.dataset.canceljob}`);
+   await database.ref("kaamset/jobs/" + btn.dataset.canceljob).update({
+    status: "Cancelled",
+    cancelledAt: nowStr(),
+    lastEventType: "CANCELLED",
+    lastEventText: "ऑर्डर रद्द कर दिया गया",
+    lastEventTs: Date.now()
+   });
    toast("ऑर्डर रद्द किया गया");
   };
  });
@@ -4550,7 +4924,6 @@ function bindEvents() {
     time: nowStr(),
     ts: Date.now()
    });
-   reportActivityToAdmin(`ऑर्डर चैट में मैसेज भेजा → ${other.name}: ${txt}`);
    if (inputEl) inputEl.value = "";
    const box = document.getElementById("chatMessagesBox");
    if (box) box.scrollTop = box.scrollHeight;
@@ -4571,7 +4944,6 @@ function bindEvents() {
    });
    formDrafts.compTitle = "";
    formDrafts.compMsg = "";
-   reportActivityToAdmin(`शिकायत/नोट सेव किया: ${title}`);
    toast("सेव हो गया!");
   } catch (_) {}
   renderUserPanel(true);
@@ -4584,8 +4956,9 @@ if (hdrNotifBtn) hdrNotifBtn.onclick = async () => {
   await requestAndEnableNotifications(false);
  }
  adminChatBoxOpen = !adminChatBoxOpen;
- if (adminChatBoxOpen) unreadNotifIds.clear();
- updateNotificationBadges();
+ if (adminChatBoxOpen) {
+  markAllCurrentAdminMessagesAsRead();
+ }
  renderClickTriggeredNotificationDrawer();
  if (adminChatBoxOpen) {
   setTimeout(() => document.getElementById("adminReplyChatInp")?.focus(), 40);
@@ -4626,192 +4999,284 @@ function rebuildAdminChatThread(rawNotifs, rawReplies) {
  }
 
  if (rawReplies && typeof rawReplies === "object" && hasRealLoggedInUser()) {
-  Object.entries(rawReplies).forEach(([k, v]) => {
-   if (!v) return;
-   const myId = String(authUid || currentUser?.uid || "");
-   const isMine = myId && (String(v.userId || "") === myId || String(v.senderId || "") === myId);
-   if (!isMine) return;
+  Object.entries(rawReplies).forEach(([k, r]) => {
+   if (!r) return;
    const id = "rep_" + k;
    if (seenKeys.has(id)) return;
+   const isMine = String(r.userId || r.senderId || "") === String(authUid || "");
+   if (!isMine) return;
    seenKeys.add(id);
-   const txt = String(v.replyText || v.text || "").trim();
+   const txt = String(r.text || r.replyText || "").trim();
    if (!txt) return;
    merged.push({
     id,
     fromAdmin: false,
-    senderName: `${v.senderName || currentUser?.name || "आप"} (${v.senderRole || "User"})`,
+    senderName: r.senderName || currentUser?.name || "आप",
     text: txt,
-    time: v.time || nowStr(),
-    ts: Number(v.ts || 0)
+    time: r.time || nowStr(),
+    ts: Number(r.ts || 0)
    });
   });
  }
 
- localVoiceClips.filter(c => c.channel === "admin").forEach(vc => {
+ const localVoiceAdminItems = localVoiceClips.filter(c => {
+  if (c.channel !== "admin") return false;
+  if (!hasRealLoggedInUser()) return false;
+  return String(c.senderId || "") === String(authUid || "");
+ });
+ localVoiceAdminItems.forEach(vc => {
   if (seenKeys.has(vc.id)) return;
   seenKeys.add(vc.id);
-  const linePart = vc.spokenLine ? ` — "${vc.spokenLine}"` : "";
   merged.push({
    id: vc.id,
    fromAdmin: false,
-   senderName: vc.senderName || (currentUser?.name || "आप"),
-   text: `🎙️ वॉइस रिकॉर्डिंग (${vc.durationSec || 1}s • फ़ोन डेटा में सेव)${linePart}`,
+   senderName: vc.senderName || currentUser?.name || "आप",
+   text: `🎙️ वॉइस रिकॉर्डिंग (${vc.durationSec || 1}s • फ़ोन डेटा में सेव)${vc.spokenLine ? ` — "${vc.spokenLine}"` : ""}`,
    voiceClipId: vc.id,
-   playUrl: vc.playUrl || vc.dataUrl || "",
+   playUrl: vc.playUrl || "",
    time: vc.time || nowStr(),
    ts: Number(vc.ts || 0)
   });
  });
 
- merged.sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
- const prevAdminIds = new Set(adminChatMessages.filter(m => m.fromAdmin).map(m => m.id));
- merged.forEach(m => {
-  if (m.fromAdmin && !prevAdminIds.has(m.id)) {
-   unreadNotifIds.add(m.id);
-   playRingToneBurst();
-   triggerSystemNotification("💬 Admin का नया संदेश", m.text, "home", "", true);
+ adminChatMessages = merged.sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
+
+ const nextUnread = new Set();
+ adminChatMessages.forEach(m => {
+  if (m.fromAdmin && !readAdminNotifIds.has(String(m.id))) {
+   nextUnread.add(String(m.id));
   }
  });
- adminChatMessages = merged;
+ unreadNotifIds = nextUnread;
  updateNotificationBadges();
  renderClickTriggeredNotificationDrawer();
 }
 
 let latestRawNotifs = null;
 let latestRawReplies = null;
+let hasLoadedInitialAdminNotifs = false;
 
-function attachListeners() {
+function handleRealtimeOrderEventTransition(job) {
+ if (!job || !hasRealLoggedInUser()) return;
+ const jid = String(job.id || job._key || "");
+ if (!jid) return;
+ const st = String(job.status || "Open");
+ const myUid = String(authUid || "");
+ const isOwnerOfJob = String(job.ownerId || "") === myUid;
+ const assignedList = Array.isArray(job.assignedWorkers) ? job.assignedWorkers : [];
+ const isAssignedToMe = assignedList.some(w => String(w.id || "") === myUid) || String(job.acceptedById || "") === myUid;
+
+ const evKey = `${jid}_${st}_${job.lastEventTs || 0}`;
+ if (seenOrderEventKeys.has(evKey)) return;
+ seenOrderEventKeys.add(evKey);
+
+ if (st === "Accepted" && isOwnerOfJob) {
+  const workerNames = assignedList.map(w => w.name || "वर्कर").join(", ") || job.acceptedByName || "वर्कर";
+  const msg = `✅ ${workerNames} ने आपका काम "${job.title || "काम"}" स्वीकार कर लिया है!`;
+  showUrgentScreenAlertCard("✅ काम उठा लिया गया!", msg, "jobs", jid, false);
+  triggerSystemNotification("✅ काम स्वीकार हुआ", msg, "jobs", jid, true);
+ } else if (st === "Accepted" && isAssignedToMe) {
+  const msg = `🎉 "${job.title || "काम"}" ऑर्डर आपके नाम कन्फ़र्म हो गया! मालिक: ${job.ownerName || "Owner"}`;
+  showUrgentScreenAlertCard("🎉 ऑर्डर कन्फ़र्म", msg, "chat", jid, false);
+  triggerSystemNotification("🎉 ऑर्डर कन्फ़र्म", msg, "chat", jid, true);
+ }
+}
+
+function attachRealtimeListeners() {
  if (listenersAttached || !database) return;
  listenersAttached = true;
 
- if (authUid) attachCallSignalingListener();
-
  database.ref("kaamset/users").on("value", snap => {
   const raw = snap.val();
-  if (!raw) return;
-  allUsersDirectory = Object.entries(raw).map(([k, v]) => ({ uid: v.uid || k, id: k, ...v }));
-  if (authUid && raw[authUid]) {
-   const me = raw[authUid];
-   if (typeof me.walletBalance === "number" && me.walletBalance !== walletBalance) {
-    walletBalance = me.walletBalance;
-    walletTransactions = Array.isArray(me.walletTxns) ? me.walletTxns : walletTransactions;
-   }
-   if (Array.isArray(me.savedJobIds)) {
-    savedJobIds = me.savedJobIds.map(String);
-   }
-   if (me.shiftState && typeof me.shiftState === "object") {
-    shiftState = { ...shiftState, ...me.shiftState };
-    if (shiftState.active) ensureShiftTicker();
-   }
-   currentUser = { ...(currentUser || {}), ...me, uid: authUid, id: authUid };
+  allUsersDirectory = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, uid: v.uid || k, id: v.id || k }))
+   : [];
+  if (authUid && raw && raw[authUid]) {
+   const u = raw[authUid];
+   currentUser = {
+    ...(currentUser || {}),
+    ...u,
+    uid: authUid,
+    id: authUid,
+    fullUserId: u.fullUserId || ("KS-" + authUid.slice(0, 8).toUpperCase())
+   };
+   walletBalance = Number(u.walletBalance ?? walletBalance);
+   walletTransactions = Array.isArray(u.walletTxns) ? u.walletTxns : walletTransactions;
+   activeSubscriptionPlan = u.subscriptionPlan || activeSubscriptionPlan;
    saveSessionCache(authUid, currentUser);
-   rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
-   if (currentTab === "wallet" || currentTab === "home" || currentTab === "account" || currentTab === "chat") renderUserPanel(true);
   }
-  if (currentTab === "home" || currentTab === "chat") renderUserPanel(true);
+  renderUserPanel();
+ });
+
+ database.ref("kaamset/subscription_rates").on("value", snap => {
+  const v = snap.val();
+  if (v && typeof v === "object") {
+   adminSubRates = {
+    basicPrice: Number(v.basicPrice || 199),
+    proPrice: Number(v.proPrice || 399),
+    durationDays: Number(v.durationDays || 30),
+    requireSubscription: v.requireSubscription !== false
+   };
+   renderUserPanel();
+  }
+ });
+
+ database.ref("kaamset/user_panel_controls").on("value", snap => {
+  const v = snap.val();
+  if (v && typeof v === "object") {
+   adminUserPanelControls = {
+    allowAllStatusPosting: v.allowAllStatusPosting !== false,
+    statusBannerNotice: String(v.statusBannerNotice || ""),
+    statusEnabled: v.statusEnabled !== false
+   };
+   renderUserPanel();
+  }
+ });
+
+ database.ref("kaamset/site_verifications").on("value", snap => {
+  const raw = snap.val();
+  verificationLogsList = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, id: v.id || k }))
+   : [];
+  renderUserPanel();
  });
 
  database.ref("kaamset/jobs").on("value", snap => {
   const raw = snap.val();
-  const nextJobs = raw ? Object.entries(raw).map(([k, v]) => ({ id: v.id || k, _key: k, ...v })) : [];
-
-  if (ringingJob) {
-   const updatedRingJob = nextJobs.find(j => String(j.id || j._key) === String(ringingJob.id || ringingJob._key));
-   if (!updatedRingJob || String(updatedRingJob.status || "Open") !== "Open") {
-    stopIncomingRing("ऑर्डर स्वीकार हो गया — रिंग बंद!");
-   }
-  }
+  jobsList = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, _key: k, id: v.id || k }))
+   : [];
 
   if (!initialJobsSnapshotLoaded) {
-   nextJobs.forEach(j => seenJobIds.add(String(j.id || j._key)));
    initialJobsSnapshotLoaded = true;
+   jobsList.forEach(j => {
+    seenJobIds.add(String(j.id || j._key));
+    seenOrderEventKeys.add(`${String(j.id || j._key)}_${String(j.status || "Open")}_${j.lastEventTs || 0}`);
+   });
   } else {
-   nextJobs.forEach(j => {
+   jobsList.forEach(j => {
     const jid = String(j.id || j._key);
+    handleRealtimeOrderEventTransition(j);
     if (!seenJobIds.has(jid)) {
      seenJobIds.add(jid);
-     if (isLabourOrKarigarEligibleForJob(j)) {
+     if (String(j.status || "Open") === "Open" && isLabourOrKarigarEligibleForJob(j)) {
       startIncomingRingForJob(j);
      }
     }
    });
   }
-  jobsList = nextJobs;
-  renderUserPanel(false);
+  renderIncomingRingBanner();
+  renderUserPanel();
  });
 
  database.ref("kaamset/chats").on("value", snap => {
-  const nextChats = snap.val() ? Object.entries(snap.val()).map(([k, v]) => ({ id: k, ...v })) : [];
-  nextChats.sort((a, b) => Number(a.ts || 0) - Number(b.ts || 0));
+  const raw = snap.val();
+  const nextChats = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, id: v.id || k }))
+   : [];
   if (!initialChatSnapshotLoaded) {
-   nextChats.forEach(m => seenChatIds.add(String(m.id)));
    initialChatSnapshotLoaded = true;
-  } else if (authUid) {
+   nextChats.forEach(m => seenChatIds.add(String(m.id)));
+   chatsList = nextChats;
+  } else {
    nextChats.forEach(m => {
     const mid = String(m.id);
     if (!seenChatIds.has(mid)) {
      seenChatIds.add(mid);
-     const isDirectToMe = String(m.receiverId || "") === authUid;
-     const isForMyOrder = isDirectToMe || getLinkedOrders().some(ord => String(ord.id || ord._key) === String(m.orderId || ""));
-     if (isForMyOrder && String(m.senderId || "") !== authUid) {
-      if (currentTab !== "chat") unreadChatCount += 1;
-      playRingToneBurst();
-      triggerSystemNotification(
-       `💬 ${m.senderName || "नया मैसेज"}`,
-       String(m.text || "नया संदेश आया है"),
-       "chat",
-       String(m.orderId || ""),
-       true
-      );
+     const isForMe = authUid && (String(m.receiverId || "") === authUid || String(m.senderId || "") === authUid);
+     const isFromOther = String(m.senderId || "") !== authUid;
+     if (isForMe && isFromOther && currentTab !== "chat") {
+      unreadChatCount += 1;
+      updateNotificationBadges();
+      triggerSystemNotification(`💬 ${m.senderName || "नया संदेश"}`, m.text || "नया मैसेज आया", "chat", m.orderId || "", false);
      }
     }
    });
+   chatsList = nextChats;
   }
-  chatsList = nextChats;
-  updateNotificationBadges();
-  if (currentTab === "chat") renderUserPanel(false);
+  renderUserPanel();
  });
 
- database.ref("kaamset_notifications").on("value", snap => {
+ database.ref("kaamset/complaints").on("value", snap => {
+  const raw = snap.val();
+  complaintsList = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, id: v.id || k }))
+   : [];
+  renderUserPanel();
+ });
+
+ database.ref("kaamset/media").on("value", snap => {
+  const raw = snap.val();
+  adminMediaList = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, id: v.id || k }))
+   : [];
+  renderUserPanel();
+ });
+
+ database.ref("kaamset/banners").on("value", snap => {
+  const raw = snap.val();
+  const list = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, id: v.id || k }))
+   : [];
+  const active = list.filter(b => b.active !== false);
+  adminTopBanner = active.find(b => b.position === "top") || active[0] || null;
+  adminBottomBanner = active.find(b => b.position === "bottom") || active[1] || active[0] || null;
+  renderTopAndBottomAdminAds();
+ });
+
+ database.ref("kaamset/statuses").on("value", snap => {
+  const raw = snap.val();
+  const fromPrimary = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, id: v.id || k }))
+   : [];
+  if (fromPrimary.length) {
+   statusesList = fromPrimary;
+   renderUserPanel();
+  }
+ });
+
+ database.ref("admin_statuses_feed").on("value", snap => {
+  const raw = snap.val();
+  const fromAdminFeed = raw && typeof raw === "object"
+   ? Object.entries(raw).map(([k, v]) => ({ ...v, id: v.id || k }))
+   : [];
+  if (fromAdminFeed.length) {
+   const mapById = new Map();
+   statusesList.forEach(s => mapById.set(String(s.id), s));
+   fromAdminFeed.forEach(s => mapById.set(String(s.id), { ...(mapById.get(String(s.id)) || {}), ...s }));
+   statusesList = [...mapById.values()];
+   renderUserPanel();
+  }
+ });
+
+ database.ref("kaamset/notifications").on("value", snap => {
   latestRawNotifs = snap.val();
+  const prevUnreadSet = new Set(unreadNotifIds);
   rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
+
+  if (!hasLoadedInitialAdminNotifs) {
+   hasLoadedInitialAdminNotifs = true;
+   return;
+  }
+  unreadNotifIds.forEach(nid => {
+   if (!prevUnreadSet.has(nid)) {
+    const item = adminChatMessages.find(m => String(m.id) === String(nid));
+    if (item && item.fromAdmin) {
+     triggerSystemNotification(item.title || "Admin Panel", item.text || "Admin से नया संदेश आया", "home", "", true);
+    }
+   }
+  });
  });
 
  database.ref("kaamset/admin_replies").on("value", snap => {
   latestRawReplies = snap.val();
   rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
  });
-
- database.ref("admin_media").on("value", snap => {
-  const raw = snap.val();
-  adminMediaList = raw ? Object.entries(raw).map(([k, v]) => ({ id: k, ...v })) : [];
-  const topCandidate = adminMediaList.find(m => String(m.slot || m.position || "").toLowerCase() === "top");
-  const botCandidate = adminMediaList.find(m => String(m.slot || m.position || "").toLowerCase() === "bottom");
-  adminTopBanner = topCandidate || null;
-  adminBottomBanner = botCandidate || null;
-  renderTopAndBottomAdminAds();
-  if (currentTab === "home") renderUserPanel(false);
- });
-
- database.ref("kaamset/statuses").on("value", snap => {
-  const raw = snap.val();
-  statusesList = raw ? Object.entries(raw).map(([k, v]) => ({ id: k, ...v })) : [];
-  if (currentTab === "home") renderUserPanel(false);
- });
-
- database.ref("kaamset/complaints").on("value", snap => {
-  complaintsList = rawOrSnap(snap);
-  if (currentTab === "wallet") renderUserPanel(false);
- });
-}
-
-function rawOrSnap(snap) {
- return snap && snap.val() ? Object.entries(snap.val()).map(([k, v]) => ({ id: k, ...v })) : [];
 }
 
 if (auth) {
  auth.onAuthStateChanged(async user => {
-  if (user && user.uid) {
+  if (user) {
    authUid = user.uid;
    let dbUser = null;
    if (database) {
@@ -4823,50 +5288,54 @@ if (auth) {
     ...(dbUser || {}),
     uid: authUid,
     id: authUid,
-    fullUserId: dbUser?.fullUserId || ("KS-" + authUid.slice(0, 8).toUpperCase()),
-    email: user.email || dbUser?.email || "",
-    name: dbUser?.name || currentUser?.name || (user.email ? user.email.split("@")[0] : "यूज़र"),
+    fullUserId: dbUser?.fullUserId || currentUser?.fullUserId || ("KS-" + authUid.slice(0, 8).toUpperCase()),
+    email: user.email || dbUser?.email || currentUser?.email || "",
+    name: dbUser?.name || currentUser?.name || (user.email ? user.email.split("@")[0] : "User"),
+    phone: dbUser?.phone || currentUser?.phone || "",
     subType: dbUser?.subType || currentUser?.subType || "labour",
     role: dbUser?.role || dbUser?.subType || currentUser?.role || "labour",
-    workCategory: dbUser?.workCategory || currentUser?.workCategory || WORK_CATEGORIES[0]
+    workCategory: dbUser?.workCategory || currentUser?.workCategory || WORK_CATEGORIES[0],
+    city: dbUser?.city || currentUser?.city || "",
+    pincode: dbUser?.pincode || currentUser?.pincode || "",
+    location: liveGpsLocationText || dbUser?.location || currentUser?.location || ""
    };
-   if (Array.isArray(currentUser.savedJobIds)) savedJobIds = currentUser.savedJobIds.map(String);
-   if (currentUser.shiftState && typeof currentUser.shiftState === "object") {
-    shiftState = { ...shiftState, ...currentUser.shiftState };
-    if (shiftState.active) ensureShiftTicker();
-   }
+   walletBalance = Number(currentUser.walletBalance ?? walletBalance);
+   walletTransactions = Array.isArray(currentUser.walletTxns) ? currentUser.walletTxns : walletTransactions;
+   activeSubscriptionPlan = currentUser.subscriptionPlan || activeSubscriptionPlan;
+   formDrafts.profName = currentUser.name;
+   formDrafts.profPhone = currentUser.phone;
+   formDrafts.withdrawMobile = currentUser.phone;
+   formDrafts.profSubType = currentUser.subType;
+   formDrafts.profWorkCategory = currentUser.workCategory;
+   formDrafts.profCity = currentUser.city;
+   formDrafts.profPin = currentUser.pincode;
    saveSessionCache(authUid, currentUser);
-   attachListeners();
    attachCallSignalingListener();
-   startAutomaticLocationWatch();
    rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
    renderUserPanel(true);
   } else {
    const cached = loadSavedSession();
-   if (cached && cached.uid && cached.user && !String(cached.uid).startsWith("guest_")) {
+   if (cached && cached.uid && cached.user) {
     authUid = cached.uid;
     currentUser = cached.user;
-    if (Array.isArray(currentUser.savedJobIds)) savedJobIds = currentUser.savedJobIds.map(String);
-    if (currentUser.shiftState && typeof currentUser.shiftState === "object") {
-     shiftState = { ...shiftState, ...currentUser.shiftState };
-     if (shiftState.active) ensureShiftTicker();
-    }
+    walletBalance = Number(currentUser.walletBalance ?? 0);
+    walletTransactions = Array.isArray(currentUser.walletTxns) ? currentUser.walletTxns : [];
+    activeSubscriptionPlan = currentUser.subscriptionPlan || "Free";
     attachCallSignalingListener();
+    rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
    }
-   attachListeners();
-   rebuildAdminChatThread(latestRawNotifs, latestRawReplies);
    renderUserPanel(true);
   }
  });
-} else {
- attachListeners();
- renderUserPanel(true);
 }
 
-if (shiftState && shiftState.active) ensureShiftTicker();
+if (authUid && currentUser) {
+ attachCallSignalingListener();
+}
+
 hydrateLocalVoiceUrls().then(() => renderUserPanel(true));
-attachListeners();
-startAutomaticLocationWatch();
+captureLiveGpsLocation(true);
+attachRealtimeListeners();
 renderUserPanel(true);
 </script>
 </body>
